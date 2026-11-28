@@ -75,6 +75,8 @@ public class MusicManager : MonoBehaviour {
     private int currentTrackIndex = -1;
     private int currentIntensity;
 
+    public int CurrentTrack => currentTrackIndex;
+
     private bool zoneAmbienceInitialized;
     private int currentZoneAmbience;
 

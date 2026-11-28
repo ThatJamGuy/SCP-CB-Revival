@@ -8,7 +8,9 @@ public class EVNT_SL : MonoBehaviour {
     [SerializeField] private EventReference taskComplete;
 
     public void ChangeMusicToSL() {
-        if (EntitySystem.AnyEntityChasingPlayer()) return;
+        // If the players is being chased or the music is already playing then don't change it
+        if (EntitySystem.AnyEntityChasingPlayer() || MusicManager.Instance.CurrentTrack == 4) return;
+
         MusicManager.Instance.SetTrack(MusicManager.MusicTrack.SL);
     }
 
