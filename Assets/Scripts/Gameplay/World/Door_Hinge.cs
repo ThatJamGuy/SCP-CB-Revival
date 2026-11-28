@@ -5,6 +5,7 @@ using UnityEngine.Events;
 
 public class Door_Hinge : MonoBehaviour {
     [Header("State")]
+    public bool isMoving;
     public bool isOpen;
     public bool locked;
     public bool requiresKeycard;
@@ -29,7 +30,6 @@ public class Door_Hinge : MonoBehaviour {
     [SerializeField] private Transform hinge;
     [SerializeField] private Animator handleAnimator;
 
-    private bool isMoving;
     private float targetAngle;
 
     #region Unity Lifecycle

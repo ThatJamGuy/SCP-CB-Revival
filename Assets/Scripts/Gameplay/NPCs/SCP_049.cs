@@ -357,16 +357,23 @@ public class SCP_049 : MonoBehaviour {
 
     private void CheckForDoors() {
         doorCheckElapsedTime += Time.deltaTime;
+        if (doorCheckElapsedTime < doorCheckInterval) return;
+        doorCheckElapsedTime = 0f;
 
-        if (doorCheckElapsedTime >= doorCheckInterval) {
-            doorCheckElapsedTime = 0;
+        int numColliders = Physics.OverlapSphereNonAlloc(
+            transform.position, doorOpenRadius, hitColliders, doorLayer, QueryTriggerInteraction.Collide);
 
-            int numColliders = Physics.OverlapSphereNonAlloc(transform.position, doorOpenRadius, hitColliders, doorLayer);
+        for (int i = 0; i < numColliders; i++) {
+            Collider col = hitColliders[i];
 
-            for (int i = 0; i < numColliders; i++) {
-                if (hitColliders[i].TryGetComponent<Door>(out Door door)) {
-                    if (!door.isLocked && !door.isBroken && door.requiredKeyLevel == 0 && !door.disableNPCUseage) door.OpenDoor();
-                    break;
+            if (col.TryGetComponent(out Door_Hinge hingeDoor)) {
+                if (!hingeDoor.isMoving && !hingeDoor.locked && !hingeDoor.requiresKeycard) hingeDoor.OpenDoor(true, transform);
+                continue; // hinge handled, don't also treat it as a Door
+            }
+
+            if (col.TryGetComponent(out Door door)) {
+                if (!door.isLocked && !door.isBroken && door.requiredKeyLevel == 0 && !door.disableNPCUseage) {
+                    door.OpenDoor();
                 }
             }
         }

@@ -253,7 +253,7 @@ public class SCP_173 : MonoBehaviour {
 
         // If currently hijacking an office door, always open it first try and ignore the rest
         // Will not open locked or keycard doors for balancing, but will likely introduce breaking for these too
-        if (nearestOfficeDoor != null && !nearestOfficeDoor.isOpen && !nearestOfficeDoor.requiresKeycard && !nearestOfficeDoor.locked && !isVisibleByPlayer) {
+        if (nearestOfficeDoor != null && !nearestOfficeDoor.isMoving && !nearestOfficeDoor.isOpen && !nearestOfficeDoor.requiresKeycard && !nearestOfficeDoor.locked && !isVisibleByPlayer) {
             nearestOfficeDoor.OpenDoor(true, transform);
             return;
         }
