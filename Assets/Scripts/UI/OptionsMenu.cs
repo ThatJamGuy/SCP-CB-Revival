@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -90,11 +89,18 @@ public class OptionsMenu : MonoBehaviour {
     // Also automatically applies the settings because they applications are linked to the OnValueChanged stuff
     private void InitializeSettingsUI() {
         int winIndex = Mathf.Clamp(localSettings.windowMode, 0, windowModes.Length - 1);
-        int resIndex = Array.FindIndex(resolutions, r => r.x == localSettings.resolutionWidth && r.y == localSettings.resolutionHeight);
-        if (resIndex < 0) resIndex = 0;
+
+        // resolutions is sorted largest to smallest, same order as the dropdown, so indices map 1:1
+        int resIndex = 0;
+        for (int i = 0; i < resolutions.Length; i++) {
+            if (resolutions[i].x == localSettings.resolutionWidth && resolutions[i].y == localSettings.resolutionHeight) {
+                resIndex = i;
+                break;
+            }
+        }
 
         // Graphics and VFX settings
-        resolutionDropdown.SetValueWithoutNotify(-resIndex); // Now a negative to support the new big to small dropdown
+        resolutionDropdown.SetValueWithoutNotify(resIndex);
         windowModeDropdown.SetValueWithoutNotify(winIndex);
         vSyncToggle.SetIsOnWithoutNotify(localSettings.vSync);
         frameLimitInput.SetTextWithoutNotify(localSettings.frameLimit.ToString());
@@ -158,7 +164,8 @@ public class OptionsMenu : MonoBehaviour {
             }
         }
 
-        uniqueResolutions.Sort((a, b) => a.x != b.x ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
+        // Sort largest to smallest so the array order matches the dropdown order exactly
+        uniqueResolutions.Sort((a, b) => a.x != b.x ? b.x.CompareTo(a.x) : b.y.CompareTo(a.y));
         resolutions = uniqueResolutions.ToArray();
 
         // Create a string list containing each resolution and display as something like (1920 [x] x 1080 [y])
@@ -166,9 +173,6 @@ public class OptionsMenu : MonoBehaviour {
         foreach (Vector2Int r in resolutions) {
             options.Add($"{r.x} x {r.y}");
         }
-
-        // Epic new feature: Reverse the resolution list so it goes from largest to smallest
-        options.Reverse();
 
         // Clear existing options before adding the new ones from options just to be safe
         resolutionDropdown.ClearOptions();
