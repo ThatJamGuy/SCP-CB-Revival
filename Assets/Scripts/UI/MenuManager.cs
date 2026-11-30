@@ -75,7 +75,7 @@ public class MenuManager : MonoBehaviour {
     private void ToggleMenu(Menu menu, bool? forceState = null) {
         // Allow closing an open menu, but block opening when another is already open
         bool open = forceState ?? !menu.isOpen;
-        if (open == menu.isOpen || cantFunction) return;
+        if (open == menu.isOpen || cantFunction || Player.Instance.isDead) return;
         if (open && anyMenuCurrentlyOpen) return;
         if (menu.requireConsoleToggle && !RevivalRuntimeEngine.SettingsData.consoleEnabled) return; // Prevent menu from opening if "Enable Console" is disabled
 
@@ -124,12 +124,12 @@ public class MenuManager : MonoBehaviour {
     #endregion
 
     /// <summary>
-    /// Publicly available method to toggle any menu via it's index and optionally force what state to toggle too
+    /// Publicly available method to toggle any menu via it's index and optionally force what state to toggle too. Always fails if player is dead
     /// </summary>
     /// <param name="menuIndex">Array index of the menu to control</param>
     /// <param name="forceState">Set this to force a menu on or off, but leave empty to just toggle it</param>
     public void ToggleMenu(int menuIndex, bool? forceState = null) {
-        if (menuIndex < 0 || menuIndex >= menuList.Length) return;
+        if (menuIndex < 0 || menuIndex >= menuList.Length || Player.Instance.isDead) return;
         ToggleMenu(menuList[menuIndex], forceState);
     }
 

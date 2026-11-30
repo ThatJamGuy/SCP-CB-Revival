@@ -58,7 +58,7 @@ public class EVNT_PostBreach : MonoBehaviour {
     }
 
     public void ShakeCameraLarge() {
-        RevivalRuntimeEngine.Instance.ShakeCamera(0.4f, 0, 5);
+        RevivalRuntimeEngine.Instance.ShakeCamera(0.3f, 0, 5);
     }
 
     public void ShakeCameraSmall() {
@@ -66,7 +66,8 @@ public class EVNT_PostBreach : MonoBehaviour {
     }
 
     public void ChangeMusicToLCZ() {
-        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.LCZ);
+        //MusicManager.Instance.SetTrack(MusicManager.MusicTrack.LCZ);
+        RevivalSessionEngine.SetGlobalAudioBasedOnZone();
     }
 
     private void HandleMarker(string marker) {

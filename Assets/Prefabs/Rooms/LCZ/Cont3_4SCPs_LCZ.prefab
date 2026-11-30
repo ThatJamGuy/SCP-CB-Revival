@@ -193,12 +193,12 @@ GameObject:
   - component: {fileID: 2270028045389221567}
   - component: {fileID: 7658917266526612492}
   m_Layer: 0
-  m_Name: Point Light (3)
+  m_Name: StartHidden_SCPLight_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2570440841776319175
 Transform:
   m_ObjectHideFlags: 0
@@ -207,12 +207,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 153205750673411114}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 2.2000003, y: 3.1, z: -6.7000003}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3207001580415852101}
+  m_Father: {fileID: 6643992838753178067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!108 &3045949103746688300
 Light:
@@ -272,7 +272,7 @@ Light:
   m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 0
+  m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
   m_ShapeRadius: 0.025
   m_ShadowAngle: 0
@@ -2140,6 +2140,39 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3293280007009999561
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6643992838753178067}
+  m_Layer: 0
+  m_Name: StartHiddenLights
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6643992838753178067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3293280007009999561}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2570440841776319175}
+  - {fileID: 5062666131373882381}
+  m_Father: {fileID: 3207001580415852101}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3546104183705528126
 GameObject:
   m_ObjectHideFlags: 0
@@ -2797,12 +2830,12 @@ GameObject:
   - component: {fileID: 7228628299067336496}
   - component: {fileID: 4184355705494077371}
   m_Layer: 0
-  m_Name: Point Light (4)
+  m_Name: StartHidden_SCPLight_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5062666131373882381
 Transform:
   m_ObjectHideFlags: 0
@@ -2811,12 +2844,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4784571068082512972}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 7.3, y: 3.1, z: -6.7000003}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3207001580415852101}
+  m_Father: {fileID: 6643992838753178067}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!108 &816641803324544838
 Light:
@@ -2876,7 +2909,7 @@ Light:
   m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 0
+  m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
   m_ShapeRadius: 0.025
   m_ShadowAngle: 0
@@ -3784,10 +3817,9 @@ Transform:
   m_Children:
   - {fileID: 1206606692444742016}
   - {fileID: 4826573003244806817}
-  - {fileID: 2570440841776319175}
-  - {fileID: 5062666131373882381}
   - {fileID: 1790553414053319120}
   - {fileID: 1875575725750329045}
+  - {fileID: 6643992838753178067}
   m_Father: {fileID: 5908507612276351034}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1 &5848101077858818846
@@ -7261,7 +7293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.1
+      value: -9.200001
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7467,7 +7499,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.3
+      value: -4.2000003
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7623,7 +7655,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -9.1
+      value: -9.200001
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10108,7 +10140,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0074376166
+      value: 0.00836955
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10116,7 +10148,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6
+      value: 1.8000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10955,7 +10987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.3
+      value: -4.2000003
       objectReference: {fileID: 0}
     - target: {fileID: 2714451165120958676, guid: b59a7a8a871c79a4f90c878689d250bc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11087,7 +11119,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0074376166
+      value: 0.008369188
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11095,7 +11127,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.6
+      value: 1.8000001
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7c67889945e40a2409e2910933ffaae6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -12087,12 +12119,20 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -12103,6 +12143,14 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 3293280007009999561}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 6697660407649218104}
@@ -12111,11 +12159,27 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6697660407649218104}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 3293280007009999561}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
@@ -12127,6 +12191,14 @@ PrefabInstance:
       value: OpenDoor
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: Door, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -12135,11 +12207,35 @@ PrefabInstance:
       value: Door, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorClosed.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorClosing.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
       propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581410477747496769, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}
+      propertyPath: onDoorOpening.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8589833224800164572, guid: 0d7d0b78c338f84469fa2e56607f3664, type: 3}

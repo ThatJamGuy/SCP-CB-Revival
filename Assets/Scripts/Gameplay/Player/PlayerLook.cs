@@ -15,7 +15,7 @@ public class PlayerLook : MonoBehaviour {
     [SerializeField] private Transform playerBody;
     [SerializeField] private Camera playerCamera;
 
-    private const float DEF_FOV = 60;
+    private const float DEF_FOV = 65;
 
     private InputAction lookAction;
     private InputAction zoomAction;
