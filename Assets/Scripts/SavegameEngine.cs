@@ -14,7 +14,7 @@ public static class SaveGameEngine {
     private static readonly char[] InvalidChars = Path.GetInvalidFileNameChars();
     private static readonly Dictionary<Type, object> cache = new Dictionary<Type, object>(8);
     private static readonly Dictionary<Type, string> paths = new Dictionary<Type, string>(8);
-    private static readonly List<ISaveable> saveables = new List<ISaveable>(16);
+    private static readonly HashSet<ISaveable> saveables = new HashSet<ISaveable>();
 
     private static string slotFolder; // IE. "Saves/D-9341" (Overwritten for the temporary singleslot)
 
@@ -138,27 +138,20 @@ public static class SaveGameEngine {
             return;
         }
 
-        for (int i = 0; i < saveables.Count; i++)
-            saveables[i].PrepareSaveableValues();
+        foreach (ISaveable saveable in saveables) saveable.PrepareSaveableValues();
 
         foreach (KeyValuePair<Type, object> pair in cache)
             DataSaver.Save(pair.Value, GetPath(pair.Key));
 
         CanvasInstance.Instance.HUD_QuickSave.SetTrigger("Quicksave");
-        AudioManager.PlayOneShot(
-            AudioManager.Instance.globalAudioContainer.quicksave01,
-            Player.Instance.transform.position);
+        AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.quicksave01, Player.Instance.transform.position);
     }
 
     // Register a class using ISaveable to the SavegameEngine
-    public static void Register(ISaveable saveable) {
-        if (!saveables.Contains(saveable)) saveables.Add(saveable);
-    }
+    public static void Register(ISaveable saveable) => saveables.Add(saveable);
 
     // Inverse of Register as one could probably guess
-    public static void Unregister(ISaveable saveable) {
-        saveables.Remove(saveable);
-    }
+    public static void Unregister(ISaveable saveable) => saveables.Remove(saveable);
 
     static void SetSlot(string folder) {
         slotFolder = folder;
@@ -196,6 +189,12 @@ public static class SaveGameEngine {
     }
 }
 
+[Serializable]
+public struct DoorSaveEntry {
+    public int id; // Door index
+    public bool isOpen; // is open state
+}
+
 // Combined all the save data into one file for convenience reasons for now
 // I may regret this decision later but right now it felt like the right thing to do
 [Serializable]
@@ -218,4 +217,39 @@ public class SaveData {
     public bool hasPosition;
 
     public Vector3 position;
+
+    public List<DoorSaveEntry> doors = new List<DoorSaveEntry>();
+    [NonSerialized] private Dictionary<int, int> doorLookup;
+
+    private void BuildDoorLookup() {
+        if (doorLookup != null) return;
+        if (doors == null) doors = new List<DoorSaveEntry>();
+
+        doorLookup = new Dictionary<int, int>(doors.Count + 16);
+        for (int i = 0; i < doors.Count; i++) doorLookup[doors[i].id] = i;
+    }
+
+    public bool TryGetDoorOpen(int id, out bool isOpen) {
+        BuildDoorLookup();
+
+        if (doorLookup.TryGetValue(id, out int index)) {
+            isOpen = doors[index].isOpen;
+            return true;
+        }
+
+        isOpen = false;
+        return false;
+    }
+
+    // Only adds a new entry when the door differs from its spawn state, which keeps the file small
+    public void SetDoorOpen(int id, bool isOpen, bool defaultOpen) {
+        BuildDoorLookup();
+
+        if (doorLookup.TryGetValue(id, out int index)) {
+            doors[index] = new DoorSaveEntry { id = id, isOpen = isOpen };
+        } else if (isOpen != defaultOpen) {
+            doorLookup[id] = doors.Count;
+            doors.Add(new DoorSaveEntry { id = id, isOpen = isOpen });
+        }
+    }
 }

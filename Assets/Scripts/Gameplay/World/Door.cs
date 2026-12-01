@@ -7,12 +7,12 @@ using UnityEngine.Events;
 /// <summary>
 /// Script to handle doors that follow the sliding left-right movements
 /// </summary>
-public class Door : MonoBehaviour {
+public class Door : MonoBehaviour, ISaveable {
     public enum Axis { X, Y, Z }
 
     [Header("Door Settings")]
     public bool startOpen;
-    [HideInInspector] public bool isOpen;
+    public bool isOpen;
     public bool isLocked;
     public bool isBroken;
     public bool noBusting;
@@ -45,6 +45,11 @@ public class Door : MonoBehaviour {
     private Vector3 door01InitialPos, door02InitialPos, door01Target, door02Target;
     private Vector3 offset;
 
+    // Some grouped vars for the save system
+    private SaveData saveData;
+    private int saveId;
+    private bool spawnOpen;
+
     private bool isTransitioning;
 
     #region Unity Lifecycle
@@ -58,12 +63,29 @@ public class Door : MonoBehaviour {
         door01Target = door01InitialPos + offset; // Determine the target position for the first door object
         door02Target = door02InitialPos - offset; // Determine the target position for the second door object
 
+        // Restore the saved state, if there is one, before the startOpen check below
+        spawnOpen = startOpen;
+        if (SaveGameEngine.HasActiveSave) {
+            saveData = SaveGameEngine.Session;
+            saveId = ComputeSaveId();
+            if (saveData.TryGetDoorOpen(saveId, out bool savedOpen)) startOpen = savedOpen;
+            SaveGameEngine.Register(this);
+        }
+
         // If the door is to start open, set the doors positions to the open spots and set variables
         if (!startOpen) return;
         doorPart01.transform.position = door01InitialPos + offset;
         doorPart02.transform.position = door02InitialPos - offset;
         isOpen = true;
     }
+
+    private void OnDestroy() {
+        if (saveData == null) return;
+        SaveGameEngine.Unregister(this);
+        // Keep the in-memory state current if the door unloads
+        saveData.SetDoorOpen(saveId, isOpen, spawnOpen);
+    }
+
     #endregion
 
     #region Private Methods
@@ -135,7 +157,24 @@ public class Door : MonoBehaviour {
     }
     #endregion
 
+    #region Private Extras
+
+    // Deterministic for a given map seed, since doors always generate in the same place
+    private int ComputeSaveId() {
+        Vector3 p = transform.position;
+        unchecked {
+            int hash = 17;
+            hash = hash * 31 + Mathf.RoundToInt(p.x * 10f);
+            hash = hash * 31 + Mathf.RoundToInt(p.y * 10f);
+            hash = hash * 31 + Mathf.RoundToInt(p.z * 10f);
+            return hash;
+        }
+    }
+
+    #endregion
+
     #region Public Methods
+
     public void ToggleLockState() => isLocked = !isLocked;
 
     public void ToggleDoorState() {
@@ -193,5 +232,10 @@ public class Door : MonoBehaviour {
 
         AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.doorExplode, transform.position);
     }
+
+    public void PrepareSaveableValues() {
+        if (saveData != null) saveData.SetDoorOpen(saveId, isOpen, spawnOpen);
+    }
+
     #endregion
 }
