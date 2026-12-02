@@ -65,12 +65,23 @@ public class Door : MonoBehaviour, ISaveable {
 
         // Restore the saved state, if there is one, before the startOpen check below
         spawnOpen = startOpen;
+        DoorSaveEntry saved = default;
+        bool hasSaved = false;
+
         if (SaveGameEngine.HasActiveSave) {
             saveData = SaveGameEngine.Session;
             saveId = ComputeSaveId();
-            if (saveData.TryGetDoorOpen(saveId, out bool savedOpen)) startOpen = savedOpen;
+            hasSaved = saveData.TryGetDoor(saveId, out saved);
             SaveGameEngine.Register(this);
         }
+
+        // A broken door skips the normal open/closed setup entirely
+        if (hasSaved && saved.isBroken) {
+            RestoreBroken(in saved);
+            return;
+        }
+
+        if (hasSaved) startOpen = saved.isOpen;
 
         // If the door is to start open, set the doors positions to the open spots and set variables
         if (!startOpen) return;
@@ -82,13 +93,13 @@ public class Door : MonoBehaviour, ISaveable {
     private void OnDestroy() {
         if (saveData == null) return;
         SaveGameEngine.Unregister(this);
-        // Keep the in-memory state current if the door unloads
-        saveData.SetDoorOpen(saveId, isOpen, spawnOpen);
+        WriteToSave();
     }
 
     #endregion
 
     #region Private Methods
+
     // Actually trigger the movement for the door, passing in targets for both doors and the onComplete event
     private void StartMove(Vector3 door1Target, Vector3 door2Target, UnityEvent onComplete) {
         if (moveRoutine != null) StopCoroutine(moveRoutine);
@@ -141,20 +152,57 @@ public class Door : MonoBehaviour, ISaveable {
     }
 
     private void ApplyExplosionForce(GameObject part, Vector3 direction, float force) {
-        // Constrain the direction of the force to the doors local z axis
         part.transform.position += direction * 0.7f;
         Physics.SyncTransforms();
 
-        Rigidbody rb = part.AddComponent<Rigidbody>();
-
-        rb.mass = 8;
-        rb.isKinematic = false;
-        rb.constraints = RigidbodyConstraints.None;
-        rb.interpolation = RigidbodyInterpolation.Interpolate;
-        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
-
+        Rigidbody rb = AddRigidbody(part);
         rb.AddForce(direction * force, ForceMode.Impulse);
     }
+
+    private void DisableObstacles() {
+        NavMeshObstacle obstacle1 = doorPart01.GetComponent<NavMeshObstacle>();
+        NavMeshObstacle obstacle2 = doorPart02.GetComponent<NavMeshObstacle>();
+
+        if (obstacle1 != null) obstacle1.enabled = false;
+        if (obstacle2 != null) obstacle2.enabled = false;
+    }
+
+    private void RestoreBroken(in DoorSaveEntry entry) {
+        isBroken = true;
+        isOpen = entry.isOpen;
+
+        DisableObstacles();
+
+        doorPart01.transform.SetPositionAndRotation(entry.part1Pos, entry.part1Rot);
+        doorPart02.transform.SetPositionAndRotation(entry.part2Pos, entry.part2Rot);
+        Physics.SyncTransforms();
+
+        // Adds rigidbodies manually so the parts settle naturally if they were saved mid air
+        AddRigidbody(doorPart01);
+        AddRigidbody(doorPart02);
+
+        // A destroyed door shouldn't block culling, thought it hasn't even bee working so may remove later
+        if (occlusionPortal != null) occlusionPortal.open = true;
+    }
+
+    private void WriteToSave() {
+        // If the parts are already gone (teardown order), keep whatever was last written
+        if (isBroken && (!doorPart01 || !doorPart02)) return;
+
+        DoorSaveEntry entry = new DoorSaveEntry {
+            id = saveId,
+            isOpen = isOpen,
+            isBroken = isBroken
+        };
+
+        if (isBroken) {
+            doorPart01.transform.GetPositionAndRotation(out entry.part1Pos, out entry.part1Rot);
+            doorPart02.transform.GetPositionAndRotation(out entry.part2Pos, out entry.part2Rot);
+        }
+
+        saveData.SetDoor(in entry, !isBroken && isOpen == spawnOpen);
+    }
+
     #endregion
 
     #region Private Extras
@@ -169,6 +217,17 @@ public class Door : MonoBehaviour, ISaveable {
             hash = hash * 31 + Mathf.RoundToInt(p.z * 10f);
             return hash;
         }
+    }
+
+    private Rigidbody AddRigidbody(GameObject part) {
+        Rigidbody rb = part.AddComponent<Rigidbody>();
+
+        rb.mass = 8;
+        rb.isKinematic = false;
+        rb.constraints = RigidbodyConstraints.None;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        return rb;
     }
 
     #endregion
@@ -234,7 +293,7 @@ public class Door : MonoBehaviour, ISaveable {
     }
 
     public void PrepareSaveableValues() {
-        if (saveData != null) saveData.SetDoorOpen(saveId, isOpen, spawnOpen);
+        if (saveData != null) WriteToSave();
     }
 
     #endregion

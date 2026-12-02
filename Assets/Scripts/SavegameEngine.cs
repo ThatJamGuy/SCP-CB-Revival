@@ -191,8 +191,13 @@ public static class SaveGameEngine {
 
 [Serializable]
 public struct DoorSaveEntry {
-    public int id; // Door index
-    public bool isOpen; // is open state
+    public int id;
+    public bool isOpen;
+    public bool isBroken;
+    public Vector3 part1Pos;
+    public Quaternion part1Rot;
+    public Vector3 part2Pos;
+    public Quaternion part2Rot;
 }
 
 // Combined all the save data into one file for convenience reasons for now
@@ -229,27 +234,24 @@ public class SaveData {
         for (int i = 0; i < doors.Count; i++) doorLookup[doors[i].id] = i;
     }
 
-    public bool TryGetDoorOpen(int id, out bool isOpen) {
+    public bool TryGetDoor(int id, out DoorSaveEntry entry) {
         BuildDoorLookup();
-
         if (doorLookup.TryGetValue(id, out int index)) {
-            isOpen = doors[index].isOpen;
+            entry = doors[index];
             return true;
         }
-
-        isOpen = false;
+        entry = default;
         return false;
     }
 
-    // Only adds a new entry when the door differs from its spawn state, which keeps the file small
-    public void SetDoorOpen(int id, bool isOpen, bool defaultOpen) {
+    // isDefaultState = door is closed/open exactly as it spawned and isn't broken, so there's nothing worth storing
+    public void SetDoor(in DoorSaveEntry entry, bool isDefaultState) {
         BuildDoorLookup();
-
-        if (doorLookup.TryGetValue(id, out int index)) {
-            doors[index] = new DoorSaveEntry { id = id, isOpen = isOpen };
-        } else if (isOpen != defaultOpen) {
-            doorLookup[id] = doors.Count;
-            doors.Add(new DoorSaveEntry { id = id, isOpen = isOpen });
+        if (doorLookup.TryGetValue(entry.id, out int index)) {
+            doors[index] = entry;
+        } else if (!isDefaultState) {
+            doorLookup[entry.id] = doors.Count;
+            doors.Add(entry);
         }
     }
 }
