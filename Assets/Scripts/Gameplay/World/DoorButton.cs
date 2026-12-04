@@ -52,7 +52,7 @@ public class DoorButton : MonoBehaviour, IInteractable {
         }
 
         // Player uses keycard, but the door is broken or locked
-        if (InventorySystem.Instance.currentlyHeldItem.chosenBehavior == PresetBehavior.Key && (linkedDoor.isBroken || linkedDoor.isLocked)) {
+        if (InventorySystem.Instance.currentlyHeldItem.chosenBehavior == PresetBehavior.Key && (linkedDoor.isBroken || linkedDoor.isLocked || linkedDoor.isBusted)) {
             RevivalSessionEngine.Instance.NotifyPlayer("The keycard was inserted into the slot, but nothing happend.");
             AudioManager.PlayOneShot(keycardFailedEvent, transform.position);
 

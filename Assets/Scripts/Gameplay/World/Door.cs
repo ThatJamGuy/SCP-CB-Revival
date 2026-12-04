@@ -15,6 +15,7 @@ public class Door : MonoBehaviour, ISaveable {
     public bool isOpen;
     public bool isLocked;
     public bool isBroken;
+    public bool isBusted;
     public bool noBusting;
     public bool requiresKeycard;
     public bool disableNPCUseage;
@@ -76,12 +77,16 @@ public class Door : MonoBehaviour, ISaveable {
         }
 
         // A broken door skips the normal open/closed setup entirely
-        if (hasSaved && saved.isBroken) {
+        if (hasSaved && saved.isBusted) {
             RestoreBroken(in saved);
             return;
         }
 
-        if (hasSaved) startOpen = saved.isOpen;
+        // If save data exists for this door, then set it's open or broken state
+        if (hasSaved) {
+            isBroken = saved.isBroken;
+            startOpen = saved.isOpen;
+        }
 
         // If the door is to start open, set the doors positions to the open spots and set variables
         if (!startOpen) return;
@@ -168,7 +173,7 @@ public class Door : MonoBehaviour, ISaveable {
     }
 
     private void RestoreBroken(in DoorSaveEntry entry) {
-        isBroken = true;
+        isBusted = true;
         isOpen = entry.isOpen;
 
         DisableObstacles();
@@ -187,20 +192,21 @@ public class Door : MonoBehaviour, ISaveable {
 
     private void WriteToSave() {
         // If the parts are already gone (teardown order), keep whatever was last written
-        if (isBroken && (!doorPart01 || !doorPart02)) return;
+        if (isBusted && (!doorPart01 || !doorPart02)) return;
 
         DoorSaveEntry entry = new DoorSaveEntry {
             id = saveId,
             isOpen = isOpen,
-            isBroken = isBroken
+            isBroken = isBroken,
+            isBusted = isBusted
         };
 
-        if (isBroken) {
+        if (isBusted) {
             doorPart01.transform.GetPositionAndRotation(out entry.part1Pos, out entry.part1Rot);
             doorPart02.transform.GetPositionAndRotation(out entry.part2Pos, out entry.part2Rot);
         }
 
-        saveData.SetDoor(in entry, !isBroken && isOpen == spawnOpen);
+        saveData.SetDoor(in entry, !isBusted && isOpen == spawnOpen);
     }
 
     #endregion
@@ -243,7 +249,7 @@ public class Door : MonoBehaviour, ISaveable {
 
     public void OpenDoor() {
         // If the door is already open, locked, or the move coroutine exists and is active already then do nothing
-        if (isOpen || isLocked || isBroken || moveRoutine != null || isTransitioning) return;
+        if (isOpen || isLocked || isBroken || isBusted || moveRoutine != null || isTransitioning) return;
 
         isTransitioning = true;
         isOpen = true;
@@ -256,7 +262,7 @@ public class Door : MonoBehaviour, ISaveable {
 
     public void CloseDoor() {
         // If the door is not open or the move coroutine exists and is active already then do nothing
-        if (!isOpen || isLocked || isBroken || moveRoutine != null || isTransitioning) return;
+        if (!isOpen || isLocked || isBroken || isBusted || moveRoutine != null || isTransitioning) return;
 
         isTransitioning = true;
         isOpen = false;
@@ -268,9 +274,9 @@ public class Door : MonoBehaviour, ISaveable {
     }
 
     public void ExplodeDoor(Transform explosionSource, float explosionForce) {
-        if (isBroken || noBusting || explosionSource == null) return;
+        if (isBroken || isBusted || noBusting || explosionSource == null) return;
 
-        isBroken = true;
+        isBusted = true;
 
         if (moveRoutine != null) {
             StopCoroutine(moveRoutine);

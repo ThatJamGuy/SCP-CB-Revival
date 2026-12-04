@@ -194,6 +194,7 @@ public struct DoorSaveEntry {
     public int id;
     public bool isOpen;
     public bool isBroken;
+    public bool isBusted;
     public Vector3 part1Pos;
     public Quaternion part1Rot;
     public Vector3 part2Pos;
