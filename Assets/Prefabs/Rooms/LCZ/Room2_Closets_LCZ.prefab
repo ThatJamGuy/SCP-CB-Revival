@@ -289,6 +289,39 @@ Transform:
   - {fileID: 1433170424474864943}
   m_Father: {fileID: 6333627125359332750}
   m_LocalEulerAnglesHint: {x: -11.329, y: -6.911, z: 27.152}
+--- !u!1 &1168468436323926270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1923836576876859928}
+  m_Layer: 0
+  m_Name: ChristmasStuff
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 0
+--- !u!4 &1923836576876859928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1168468436323926270}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2751006221833963148}
+  - {fileID: 5034178843445895512}
+  m_Father: {fileID: 5679531779272373136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1242422402265121518
 GameObject:
   m_ObjectHideFlags: 0
@@ -653,6 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1403530963879594022}
   - component: {fileID: 5022357455126259976}
+  - component: {fileID: 7594827992098166771}
   m_Layer: 0
   m_Name: Room2_Closets_LCZ
   m_TagString: Untagged
@@ -707,6 +741,23 @@ MonoBehaviour:
   - {fileID: 2807927041028251095}
   activateDistance: 25
   usePerLightCalculation: 0
+--- !u!114 &7594827992098166771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2276471874177308024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45910f461be5f3444ab69433f3b14acb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExecuteOnDate
+  affectedObject: {fileID: 1168468436323926270}
+  taskToExecute: 0
+  month: 12
+  day: -1
+  year: -1
 --- !u!1 &2487144964833056513
 GameObject:
   m_ObjectHideFlags: 0
@@ -1364,7 +1415,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7923085830979535606
 Transform:
   m_ObjectHideFlags: 0
@@ -1917,6 +1968,7 @@ Transform:
   - {fileID: 4736733966931566742}
   - {fileID: 4474140872638743433}
   - {fileID: 6485462494285193512}
+  - {fileID: 1923836576876859928}
   m_Father: {fileID: 1403530963879594022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4767450923314657795
@@ -4904,6 +4956,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5652266624707223425, guid: 531fd00ea0f2686449af3e2eda50fbf7, type: 3}
   m_PrefabInstance: {fileID: 3224196563735542864}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3382522429990245286
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1923836576876859928}
+    m_Modifications:
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.7000003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.60000014
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.79825693
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.47513416
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.28053674
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.24152127
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 38.539
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 56.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898394887670464533, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_Name
+      value: ChristmasLights (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+--- !u!4 &5034178843445895512 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+  m_PrefabInstance: {fileID: 3382522429990245286}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3384630387181141939
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5084,6 +5198,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3350659159921920098, guid: 58e1fca493e381c44b1736f036c99383, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 34ef808e9b8d98345a8734b629e25a9b, type: 2}
     - target: {fileID: 3526505983513621529, guid: 58e1fca493e381c44b1736f036c99383, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -5094,6 +5212,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5807936867464339508, guid: 58e1fca493e381c44b1736f036c99383, type: 3}
       propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6392540934582265448, guid: 58e1fca493e381c44b1736f036c99383, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6392540934582265448, guid: 58e1fca493e381c44b1736f036c99383, type: 3}
@@ -5763,6 +5885,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4463165816075666660, guid: 5a47586c4e885bd4a8b2066c3fedc3c5, type: 3}
   m_PrefabInstance: {fileID: 5478060493327645390}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5548528559052600434
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1923836576876859928}
+    m_Modifications:
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7548105
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.5025941
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.38233
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.1774377
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 38.539
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 56.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 7898394887670464533, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+      propertyPath: m_Name
+      value: ChristmasLights
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+--- !u!4 &2751006221833963148 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7723071682985669374, guid: 2b6285796ce936b468acb39d75ca54d9, type: 3}
+  m_PrefabInstance: {fileID: 5548528559052600434}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6032853823147175756
 PrefabInstance:

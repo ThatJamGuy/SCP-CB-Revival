@@ -19,13 +19,10 @@ public class ExecuteOnDate : MonoBehaviour {
 
     private void Start() {
         DateTime rightNow = DateTime.Now;
-        bool dateMatches = false;
 
-        if (month != -1) dateMatches &= (rightNow.Month == month);
-        if (day != -1) dateMatches &= (rightNow.Day == day);
-        if (year != -1) dateMatches &= (rightNow.Year == year);
-
-        if (!dateMatches) return;
+        if (month != -1 && rightNow.Month != month) return;
+        if (day != -1 && rightNow.Day != day) return;
+        if (year != -1 && rightNow.Year != year) return;
 
         switch (taskToExecute) {
             case TaskToExecute.EnabledOnDate:
