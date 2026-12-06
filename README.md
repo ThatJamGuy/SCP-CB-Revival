@@ -35,7 +35,7 @@ For any further questions or details you wish to provide (Or if you just want to
 - Anything I haven't already mentioned that would speed up development and help make a better game
 
 For code refactors/additions it's preferable that you can write code better than I can (Which probably isn't very hard), but anything helps as long as it won't be a headache to debug it later.
-Also, **No clanker code!** If you use AI you must yourself understand everything the AI wrote and make sure the final result is clean and consistent. I can understand it's use for monotonous tasks but otherwise it's highly recommended against.
+Also, **No clanker code!** May only be used to debug or improve what you've already written as long as you understand what it's doing and can improve it afterwards.
 
 ## FOR DEVELOPERS AND CONTRIBUTORS
 ### 1. PREREQUISITES
@@ -62,7 +62,18 @@ This step assumes you followed the first method of cloning the repository to you
 - Ensure you have both committed and pushed your changes to your fork of the repository
 - Upon returning the this primary repository you should be given the option to make a pull request to merge your fork with it
 - When submitting your PR, keep it detailed where applicable (Why did you make the pull request? What did you change? etc.)
-- Submit the PR and if approved it will be merged with the official SCP-CB-Revival. When credits are added you will be included.
+- Submit the PR and if approved it will be merged with the official SCP-CB-Revival. **_For crediting information please check below_**
+
+## Crediting Policy
+To prevent clutter, inauthenticity, and inaccuracy in the credits, I've created a crediting policy which you can find here.
+- **Programming credit is given only for SIGNIFICANT contributions.** Null checks are good and you can still PR them but that being enough to warrant a spot in the credits will clog it very quickly. Uncertainty regarding AI contributions will also negate credit, but is only partially allowed if you only use it to debug or improve what YOU already wrote, assuming you at least understand what it's giving you. AI is a tool, not your second brain.
+- **Credit will now only be given for assets and/or contributions currently being used in the game** and can be seen (Or things that will be in very soon), so things like translators won't be back in the credits until I actually add localization.
+- **YouTube shorts no longer count towards the video count** so there's not a bunch of random decimals in there.
+- **Generative AI is completely unacceptable.** Before further explanation, this is not the same as AI assistance in programming. See the first point for the policy on cogsucker code. Anyway, AI generated textures (Including AI upscales), models, music, sounds, writing, etc. will NOT be allowed into the repository. This is a human authentic project and if you contribute I want to see what YOU bring to the table.
+
+If you pass all these checks then welcome to the credits.
+
+If you are in the Discord server and have contributed, you will likely receive the Contributor role. If you had it prior but it was removed, this is only for cleanup due to the new crediting policy, but the fact that you had it prior probably means you will get it back when I finally get to using your contribution(s).
 
 ## Liscensing
 SCP - Containment Breach Revival and it's source code are licensed under [Creative Commons Attribution-ShareAlike 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/).
