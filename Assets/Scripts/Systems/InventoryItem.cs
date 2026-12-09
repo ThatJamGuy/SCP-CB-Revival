@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class InventoryItem : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler {
     public static InventoryItem itemBeingDragged { get; private set; }
-
     public InventorySlot invSlot { get; set; }
     public bool dropHandled { get; set; }
 
@@ -17,9 +16,6 @@ public class InventoryItem : MonoBehaviour, IPointerClickHandler, IBeginDragHand
     [SerializeField] private Image itemImageComponent;
 
     private Canvas screenCanvas;
-    //private Transform itemPreDragParent;
-
-    //private bool itemDroppedOnValidSlot;
 
     #region Unity Lifecycle
 
@@ -35,11 +31,6 @@ public class InventoryItem : MonoBehaviour, IPointerClickHandler, IBeginDragHand
         itemBeingDragged = null;
         itemImageComponent.raycastTarget = true;
         SnapToSlot();
-    }
-
-    private void DropItemIntoWorld() {
-        InventorySystem.Instance.RemoveItemFromInventory(itemData.itemIdentifier, true);
-        Destroy(gameObject);
     }
 
     #endregion

@@ -82,17 +82,6 @@ public class InventorySystem : MonoBehaviour, ISaveable {
 
     #region Private Methods
 
-    private GameObject CheckForEmptySlots() {
-        // For every slot in the inventorySlotObjects array...
-        foreach (GameObject slot in inventorySlotObjects) {
-            // If the child count is 2 (Only the outlines) then return the current slot as available
-            if (slot.transform.childCount == 2) return slot;
-        }
-
-        // Otherwise return null because the slot has something
-        return null;
-    }
-
     // The new replacement to CreateItemInSlot() by initializing the item via the item itself instead of here
     private void CreateItem(int index, ItemData itemData) {
         InventoryItem item = Instantiate(inventoryItemTemplate, slots[index].transform).GetComponent<InventoryItem>();
@@ -102,13 +91,6 @@ public class InventorySystem : MonoBehaviour, ISaveable {
     }
 
     private void OnRightClick(InputAction.CallbackContext context) => UnequipCurrentItem();
-
-    private void RemoveWornAt(int index, bool notify) {
-        WearableBehavior wearable = (WearableBehavior)currentWornItems[index].itemBehavior;
-        currentWornItems.RemoveAt(index);
-        wearable.SetWorn(false);
-        if (notify) wearable.OnPlayerRemoved();
-    }
 
     // TODO: MOVE THIS SOMEWHERE ELSE LATER
     // Maybe a player status effects script or something because this is a terrible place to manage stamina
@@ -186,26 +168,6 @@ public class InventorySystem : MonoBehaviour, ISaveable {
         slots[from].itemInSlot = null;
         slots[to].itemInSlot = item;
         item.invSlot = slots[to];
-    }
-
-    public void ToggleWearable(ItemData item) {
-        if (item.itemBehavior is not WearableBehavior wearable) return;
-
-        int wornIndex = currentWornItems.IndexOf(item);
-
-        if (wornIndex >= 0) RemoveWornAt(wornIndex, true);
-        else {
-            // Swap out anything already occupying the same body slot
-            for (int i = currentWornItems.Count - 1; i >= 0; i--) {
-                if (((WearableBehavior)currentWornItems[i].itemBehavior).slot == wearable.slot) {
-                    RemoveAt(i, false);
-                }
-            }
-
-            currentWornItems.Add(item);
-            wearable.SetWorn(true);
-            wearable.OnPlayerEquipped();
-        }
     }
 
     public void CloseInventory() {
@@ -286,6 +248,35 @@ public class InventorySystem : MonoBehaviour, ISaveable {
         AudioManager.PlayOneShot(currentlyHeldItem.useItemSound);
         currentlyHeldItem = null;
         UpdateDisplay();
+    }
+
+    public void ToggleWearable(ItemData item) {
+        if (item.itemBehavior is not WearableBehavior wearable) return;
+
+        int wornIndex = currentWornItems.IndexOf(item);
+
+        if (wornIndex >= 0) RemoveWornAt(wornIndex, true);
+        else {
+            // Swap out anything already occupying the same body slot
+            for (int i = currentWornItems.Count - 1; i >= 0; i--) {
+                if (((WearableBehavior)currentWornItems[i].itemBehavior).slot == wearable.slot) {
+                    RemoveAt(i, false);
+                }
+            }
+
+            currentWornItems.Add(item);
+            wearable.SetWorn(true);
+            wearable.OnPlayerEquipped();
+        }
+
+        RefreshStamina();
+    }
+
+    private void RemoveWornAt(int index, bool notify) {
+        WearableBehavior wearable = (WearableBehavior)currentWornItems[index].itemBehavior;
+        currentWornItems.RemoveAt(index);
+        wearable.SetWorn(false);
+        if (notify) wearable.OnPlayerRemoved();
     }
 
     public void UpdateDisplay() {
