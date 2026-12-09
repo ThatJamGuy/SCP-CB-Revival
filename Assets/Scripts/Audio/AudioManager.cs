@@ -194,10 +194,10 @@ public class AudioManager : MonoBehaviour {
 
         currentAmbience = ambience;
 
-        if (ambience.IsNull)
-            return;
+        if (ambience.IsNull) return;
 
         ambienceInstance = RuntimeManager.CreateInstance(ambience);
+        if (Player.Instance != null) { ambienceInstance.set3DAttributes(Player.Instance.transform.position.To3DAttributes()); }
         ambienceInstance.start();
     }
     #endregion

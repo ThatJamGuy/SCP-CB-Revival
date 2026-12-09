@@ -231,7 +231,8 @@ public class RevivalRuntimeEngine : MonoBehaviour {
 
     public void GiveAchievement(string achievementIdentifier) {
         if (achievements.Length > 0 && SettingsData.consoleEnabled) {
-            Debug.Log("<color=#ff0000>Tried to give you an achievement, but it looks like you have the console enabled!");
+            // Removed this for now because it kind of gets in the way when testing
+            //Debug.Log("<color=#ff0000>Tried to give you an achievement, but it looks like you have the console enabled!");
             return;
         }
 

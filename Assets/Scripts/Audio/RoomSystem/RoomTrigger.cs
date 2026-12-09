@@ -11,7 +11,4 @@ public class RoomTrigger : MonoBehaviour {
 
     public UnityEvent onRoomEnter;
     public UnityEvent onRoomExit;
-
-
-  
 }
