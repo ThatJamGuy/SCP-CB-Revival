@@ -1,25 +1,31 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// <summary>
-/// Script attached to every slot in the inventory to keep track of various things
-/// </summary>
 public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IDropHandler {
-    // If the slots child count is greater than 2 (More than the two outlines), set the variable to the third child
-    private GameObject currentItemInSlot => transform.childCount > 2 ? transform.GetChild(2).gameObject : null;
+    public int slotIndex { get; private set; }
+    public InventoryItem itemInSlot { get; set; }
 
     private GameObject slotOutline;
-    private GameObject equippedItemOutline;
+    //private GameObject equippedItemOutline;
 
-    #region Unity Callbacks
+    #region Unity Lifecycle
+
     private void Awake() {
         // Automatically get the various outlines on startup to make things easier
-        equippedItemOutline = transform.GetChild(0).gameObject;
+        //equippedItemOutline = transform.GetChild(0).gameObject;
         slotOutline = transform.GetChild(1).gameObject;
     }
 
     private void OnEnable() {
         slotOutline.SetActive(false);
+    }
+
+    #endregion
+
+    #region Public Methods
+
+    public void Init(int index) {
+        slotIndex = index;
     }
 
     public void OnPointerEnter(PointerEventData eventData) {
@@ -31,16 +37,16 @@ public class InventorySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     }
 
     public void OnDrop(PointerEventData eventData) {
-        var invItem = InventoryItem.itemBeingDragged?.GetComponent<InventoryItem>();
-        if (invItem == null) return;
+        InventoryItem dragged = InventoryItem.itemBeingDragged;
+        if (dragged == null) return;
 
-        // If the current slot is empty, accept this item and tell it to parent itself to this slot now
-        if (currentItemInSlot == null) invItem.SetNewValidParent(transform);
-        else {
-            // TODO: ACTUALLY IMPLEMENT THE CHECK LATER TO SEE IF ITEMS CAN BE COMBINED. NEED THIS FOR BATTERY THINGS
-            RevivalSessionEngine.Instance.NotifyPlayer("You cannot combine these two items.");
-            invItem.ResetToOriginalSlot();
-        }
+        // Finding it's way on top of a slot means it should in fact not be tossed into the world
+        dragged.dropHandled = true;
+
+        if (dragged.invSlot == this) return;
+
+        if (itemInSlot == null) InventorySystem.Instance.MoveItem(dragged.invSlot.slotIndex, slotIndex);
+        else RevivalSessionEngine.Instance.NotifyPlayer("You cannot combine these two items.");
     }
 
     #endregion

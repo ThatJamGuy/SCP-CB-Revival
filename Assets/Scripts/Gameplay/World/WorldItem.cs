@@ -3,10 +3,6 @@ using FMODUnity;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Script attached to the physical representations of items scattered around the world. Handles pickup logic
-/// </summary>
-
 [AddComponentMenu("SCP:CBR/World Item")]
 public class WorldItem : MonoBehaviour, IInteractable {
     public ItemData associatedItemData;

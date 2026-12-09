@@ -1,100 +1,121 @@
+using PixeLadder.EasyTooltip;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>
-/// Script attached to the inventory item template to handle various "What should I do here" situations
-/// </summary>
 public class InventoryItem : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler {
-    public static GameObject itemBeingDragged { get; private set; }
-    
+    public static InventoryItem itemBeingDragged { get; private set; }
+
+    public InventorySlot invSlot { get; set; }
+    public bool dropHandled { get; set; }
+
     // Hide this to avoid confusion as it will never ever be modified before runtime
     [HideInInspector] public ItemData itemData;
-    
-    [Header("Local References")]
+
+    [Header("References")]
     [SerializeField] private RectTransform itemRectTransform;
     [SerializeField] private Image itemImageComponent;
 
     private Canvas screenCanvas;
-    private Transform itemPreDragParent;
-    
-    private bool itemDroppedOnValidSlot;
+    //private Transform itemPreDragParent;
 
-    #region Unity Callbacks
+    //private bool itemDroppedOnValidSlot;
 
-    private void Start() {
-        if (CanvasInstance.Instance != null) screenCanvas = CanvasInstance.Instance.screensCanvas;
-    }
-    
-    // Handle double-clicking logic
-    public void OnPointerClick(PointerEventData eventData) {
-        if (eventData.clickCount == 2) {
-            switch (itemData.chosenBehavior) {
-                case PresetBehavior.None:
-                    break;
-                case PresetBehavior.Key:
-                    InventorySystem.Instance.EquipItem(itemData);
-                    break;
-                case PresetBehavior.Document:
-                    InventorySystem.Instance.EquipItem(itemData);
-                    break;
-                case PresetBehavior.Custom:
-                    itemData.itemBehavior.OnDoubleClick(itemData);
-                    break;
-            }
+    #region Unity Lifecycle
 
-            InventorySystem.Instance.CloseInventory();
-            AudioManager.PlayOneShot(itemData.useItemSound);
-        }
-    }
-
-    // Set some stuff up so clicking and dragging doesn't break everything
-    public void OnBeginDrag(PointerEventData eventData) {
-        itemDroppedOnValidSlot = false;
-        itemPreDragParent = transform.parent;
-        itemImageComponent.raycastTarget = false;
-        itemBeingDragged = gameObject;
-        
-        transform.SetParent(screenCanvas.transform);
-    }
-
-    // Handle the actual dragging, more or less keeping the item up with the cursor
-    public void OnDrag(PointerEventData eventData) {
-        itemRectTransform.anchoredPosition += eventData.delta;
-    }
-
-    // Stuff to do once the drag is completed. Handles slot changes, item dropping, combinations, etc.
-    public void OnEndDrag(PointerEventData eventData) {
-        itemBeingDragged = null;
-        itemImageComponent.raycastTarget = true;
-
-        if (itemDroppedOnValidSlot) transform.localPosition = Vector3.zero;
-        else DropItemIntoWorld();
+    private void OnDestroy() {
+        if (itemBeingDragged == this) itemBeingDragged = null;
     }
 
     #endregion
 
     #region Private Methods
 
+    private void EndDrag() {
+        itemBeingDragged = null;
+        itemImageComponent.raycastTarget = true;
+        SnapToSlot();
+    }
+
     private void DropItemIntoWorld() {
         InventorySystem.Instance.RemoveItemFromInventory(itemData.itemIdentifier, true);
         Destroy(gameObject);
     }
-    
+
     #endregion
-    
+
     #region Public Methods
-    
-    public void SetNewValidParent(Transform newParent) {
-        itemDroppedOnValidSlot = true;
-        transform.SetParent(newParent);
+
+    // Initial setup
+    public void Init(ItemData itmData) {
+        itemData = itmData;
+        itemImageComponent.sprite = itmData.itemInventoryIcon;
+
+        if (TryGetComponent(out TooltipTrigger tooltip)) {
+            tooltip.Title = itmData.itemName;
+            tooltip.Content = itmData.itemDescription;
+        }
     }
-    
-    public void ResetToOriginalSlot() {
-        transform.SetParent(itemPreDragParent);
+
+    // Stuff to do when the player double clicks on this item, usually toggling it's equipped state + other actions
+    public void OnPointerClick(PointerEventData eventData) {
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.clickCount != 2) return;
+
+        ItemData data = itemData;
+        bool playSound = true;
+
+        switch (data.chosenBehavior) {
+            case PresetBehavior.Key:
+            case PresetBehavior.Document:
+                InventorySystem.Instance.EquipItem(data);
+                break;
+            case PresetBehavior.Custom:
+                if (data.itemBehavior != null) data.itemBehavior.OnDoubleClick(data);
+                else playSound = false;
+                break;
+        }
+
+        InventorySystem.Instance.CloseInventory();
+        if (playSound) AudioManager.PlayOneShot(data.useItemSound);
+    }
+
+    public void OnBeginDrag(PointerEventData eventData) {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        if (screenCanvas == null) screenCanvas = CanvasInstance.Instance.screensCanvas;
+
+        itemBeingDragged = this;
+        dropHandled = false;
+        itemImageComponent.raycastTarget = false;
+        transform.SetParent(screenCanvas.transform);
+    }
+
+    // Handle the actual dragging, more or less keeping the item up with the cursor
+    public void OnDrag(PointerEventData eventData) {
+        if (itemBeingDragged != this) return;
+
+        // NEW FIX: Now stays under the mouse at different resolutions :D
+        itemRectTransform.anchoredPosition += eventData.delta / screenCanvas.scaleFactor;
+    }
+
+    // Stuff to do once the drag is completed. Handles slot changes, item dropping, combinations, etc.
+    public void OnEndDrag(PointerEventData eventData) {
+        if (itemBeingDragged != this) return;
+
+        if (dropHandled) EndDrag();
+        else {
+            itemBeingDragged = null;
+            InventorySystem.Instance.RemoveAt(invSlot.slotIndex, true);
+        }
+    }
+
+    public void SnapToSlot() {
+        transform.SetParent(invSlot.transform);
         transform.localPosition = Vector3.zero;
-        itemDroppedOnValidSlot = true;
     }
-    
+
+    public static void CancelDrag() {
+        if (itemBeingDragged != null) itemBeingDragged.EndDrag();
+    }
+
     #endregion
 }

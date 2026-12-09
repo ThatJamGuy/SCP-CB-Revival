@@ -211,6 +211,7 @@ public class SaveData {
     public string version;
 
     public string[] slotItems = new string[0]; // FOR INV: One entry per slot, null for empty slot
+    public string[] wornItems;
 
     public int difficulty;
     public int currentZone;
