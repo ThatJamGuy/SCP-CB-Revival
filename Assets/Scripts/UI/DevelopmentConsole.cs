@@ -85,15 +85,16 @@ public class DevelopmentConsole : MonoBehaviour {
     private void RegisterCommands() {
         Register("help", "Lists all available commands.", CMD_Help);
         Register("clear", "Clear all console outputs.", CMD_Clear);
-        Register("teleport", "Teleport the player to a room, taking in a <roomid> argument.", CMD_TeleportPlayer);
-        Register("spawnitem", "Spawn an item in front of the player, taking in an <itemid> argument.", CMD_SpawnItem);
-        Register("spawnentity", "Spawn an entity at the closest waypoint to the player, taking in <entityid>.", CMD_SpawnEntity);
-        Register("settrack", "Set the music track, taking in <trackindex> and optinally <intensity>.", CMD_SetTrack);
+        Register("teleport", "Teleports the player to a room, taking in a <roomid> argument.", CMD_TeleportPlayer);
+        Register("spawnitem", "Spawns an item in front of the player, taking in an <itemid> argument.", CMD_SpawnItem);
+        Register("spawnentity", "Spawns an entity at the closest waypoint to the player, taking in <entityid>.", CMD_SpawnEntity);
+        Register("settrack", "Sets the music track, taking in <trackindex> and optinally <intensity>.", CMD_SetTrack);
         Register("printlockdown", "Prints the current state of the LCZ lockdown.", CMD_PrintLockdown);
-        Register("disablelockdown", "Disabled the lockdown on the Light Containment Zone.", CMD_DisableLockdown);
-        Register("noclip", "Toggle noclip, optionally taking in <true/false> or <on/off> or <1/0>.", CMD_NoClip);
-        Register("forcesave", "Force a save. Developer only for now because it's still unstable.", CMD_ForceSave);
+        Register("disablelockdown", "Disables the lockdown on the Light Containment Zone.", CMD_DisableLockdown);
+        Register("noclip", "Toggles noclip, optionally taking in <true/false> or <on/off> or <1/0>.", CMD_NoClip);
+        Register("forcesave", "Forces a save. Developer only for now because it's still unstable.", CMD_ForceSave);
         Register("frametest", "Performs a 5 seconds test that ultimately prints out the average framerate.", CMD_TestFrames);
+        Register("printitems", "Prints all currently available inventory item IDs to the console.", CMD_ListItems);
     }
 
     private void Register(string name, string desc, CommandHandler handler) {
@@ -273,7 +274,7 @@ public class DevelopmentConsole : MonoBehaviour {
             }
         }
 
-        Debug.LogWarning("Could not find a room with that ID, or the room is not configured for teleporting.");
+        Debug.LogWarning("Could not find a room with that ID. The room is either not included in this generation or not configured for teleporting.");
     }
 
     private void CMD_NoClip(string[] args) {
@@ -308,6 +309,10 @@ public class DevelopmentConsole : MonoBehaviour {
 
     private void CMD_TestFrames(string[] args) {
         RevivalRuntimeEngine.Instance.fpsDisplay.TestAverageFramerate();
+    }
+
+    private void CMD_ListItems(string[] args) {
+        InventorySystem.Instance.DebugListItems();
     }
 
     #endregion

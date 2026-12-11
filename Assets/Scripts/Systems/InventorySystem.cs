@@ -233,6 +233,16 @@ public class InventorySystem : MonoBehaviour, ISaveable {
         Instantiate(item.itemWorldPrefab, cam.position + cam.forward * 0.7f, Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0));
     }
 
+    // Spawn an item at a very specific location and rotation
+    public void DebugSpawnItemSpecific(string itemIdentifier, Vector3 pos, Quaternion rot) {
+        if (!itemDataLookup.TryGetValue(itemIdentifier, out ItemData item)) {
+            Debug.LogWarning("An item with that identifier was not found.");
+            return;
+        }
+
+        Instantiate(item.itemWorldPrefab, pos, rot);
+    }
+
     #endregion
 
     #region Equipment Methods
