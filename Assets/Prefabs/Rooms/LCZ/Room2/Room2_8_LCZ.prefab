@@ -71,7 +71,7 @@ MonoBehaviour:
   onRoomEnter:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 669760842181138159}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
         m_MethodName: Play
         m_Mode: 1
@@ -86,7 +86,7 @@ MonoBehaviour:
   onRoomExit:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 669760842181138159}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
         m_MethodName: Stop
         m_Mode: 1
@@ -142,8 +142,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.809478
-  m_Range: 10
+  m_Intensity: 2.067975
+  m_Range: 11
   m_SpotAngle: 134.79866
   m_InnerSpotAngle: 111.96645
   m_CookieSize2D: {x: 10, y: 10}
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_ObsoleteContactShadows: 0
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
-  m_VolumetricDimmer: 5
+  m_VolumetricDimmer: 2
   m_FadeDistance: 25
   m_VolumetricFadeDistance: 25
   m_AffectDiffuse: 1
@@ -370,7 +370,6 @@ Transform:
   - {fileID: 1702742403543647177}
   - {fileID: 1595229148563712390}
   - {fileID: 9048644312899393926}
-  - {fileID: 1711998026042957941}
   - {fileID: 9116210001871933705}
   - {fileID: 2595786061177204392}
   m_Father: {fileID: 0}
@@ -437,8 +436,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.809478
-  m_Range: 10
+  m_Intensity: 2.067975
+  m_Range: 11
   m_SpotAngle: 134.79866
   m_InnerSpotAngle: 111.96645
   m_CookieSize2D: {x: 10, y: 10}
@@ -522,7 +521,7 @@ MonoBehaviour:
   m_ObsoleteContactShadows: 0
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
-  m_VolumetricDimmer: 5
+  m_VolumetricDimmer: 2
   m_FadeDistance: 25
   m_VolumetricFadeDistance: 25
   m_AffectDiffuse: 1
@@ -707,8 +706,8 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.809478
-  m_Range: 10
+  m_Intensity: 2.067975
+  m_Range: 11
   m_SpotAngle: 134.79866
   m_InnerSpotAngle: 111.96645
   m_CookieSize2D: {x: 10, y: 10}
@@ -792,7 +791,7 @@ MonoBehaviour:
   m_ObsoleteContactShadows: 0
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
-  m_VolumetricDimmer: 5
+  m_VolumetricDimmer: 2
   m_FadeDistance: 25
   m_VolumetricFadeDistance: 25
   m_AffectDiffuse: 1
@@ -902,38 +901,6 @@ MonoBehaviour:
   m_AreaLightEmissiveMeshShadowCastingMode: 0
   m_AreaLightEmissiveMeshMotionVectorGenerationMode: 0
   m_AreaLightEmissiveMeshLayer: -1
---- !u!1 &6883834195102471699
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1711998026042957941}
-  m_Layer: 0
-  m_Name: Dynamic Props
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1711998026042957941
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6883834195102471699}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1901463042006292690}
-  m_Father: {fileID: 4997657860467857865}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7355800026432554606
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,87 +1116,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7567417670462688643, guid: ed4f50d7470cbe64392351277e865f34, type: 3}
   m_PrefabInstance: {fileID: 236746695886134620}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &584058071947442278
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1711998026042957941}
-    m_Modifications:
-    - target: {fileID: 95009174090165897, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: EventPlayTrigger
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 4.7000003
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7500001165930581686, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_CullingMode
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8198800566550658307, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-      propertyPath: m_Name
-      value: IndustrialFan
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
---- !u!114 &669760842181138159 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 95009174090165897, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-  m_PrefabInstance: {fileID: 584058071947442278}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
---- !u!4 &1901463042006292690 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1331279020183118004, guid: 16740a357e730da459b5403f586f9ed6, type: 3}
-  m_PrefabInstance: {fileID: 584058071947442278}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &601743152083747567
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1429,7 +1315,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: d1768cc8827414740aea68ca2023c938, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: c07e036020cc43c40983b02a9d1f5cd1, type: 2}
+      objectReference: {fileID: 2100000, guid: b000ee5bd913fc74daeea8a06d8737a4, type: 2}
     - target: {fileID: -7511558181221131132, guid: d1768cc8827414740aea68ca2023c938, type: 3}
       propertyPath: 'm_Materials.Array.data[2]'
       value: 

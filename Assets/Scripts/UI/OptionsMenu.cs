@@ -22,8 +22,8 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private TMP_Dropdown windowModeDropdown;
     [SerializeField] private Toggle vSyncToggle;
-    [SerializeField] private GameObject frameLimitOption;
-    [SerializeField] private TMP_InputField frameLimitInput;
+    //[SerializeField] private GameObject frameLimitOption;
+    //[SerializeField] private TMP_InputField frameLimitInput;
     [SerializeField] private Toggle fpsCounterToggle;
     [SerializeField] private TMP_Dropdown qualityDropdown;
     [SerializeField] private TMP_Dropdown textureDropdown;
@@ -75,6 +75,10 @@ public class OptionsMenu : MonoBehaviour {
     private void Start() {
         localSettings = RevivalRuntimeEngine.SettingsData;
 
+        // TEMPORARY: Just to make sure nobody has their FPS stuck at low, manually put it to 9999
+        // Will remove this when a new target FPS implementation is ready, maybe along with resolution scaling
+        if (Application.targetFrameRate != 9999) Application.targetFrameRate = 9999;
+
         PopulateResolutions();
         PopulateWindowModes();
         InitializeSettingsUI();
@@ -103,7 +107,7 @@ public class OptionsMenu : MonoBehaviour {
         resolutionDropdown.SetValueWithoutNotify(resIndex);
         windowModeDropdown.SetValueWithoutNotify(winIndex);
         vSyncToggle.SetIsOnWithoutNotify(localSettings.vSync);
-        frameLimitInput.SetTextWithoutNotify(localSettings.frameLimit.ToString());
+        //frameLimitInput.SetTextWithoutNotify(localSettings.frameLimit.ToString());
         fpsCounterToggle.SetIsOnWithoutNotify(localSettings.fpsCounter);
         qualityDropdown.SetValueWithoutNotify(localSettings.qualityLevel);
         textureDropdown.SetValueWithoutNotify(localSettings.globalTextureMipmapLimit);
@@ -144,7 +148,7 @@ public class OptionsMenu : MonoBehaviour {
         // Advanced settings
         consoleToggle.SetIsOnWithoutNotify(localSettings.consoleEnabled);
 
-        frameLimitOption.SetActive(!localSettings.vSync);
+        //frameLimitOption.SetActive(!localSettings.vSync);
         fpsDisplayObj.SetActive(localSettings.fpsCounter);
         QualitySettings.vSyncCount = localSettings.vSync ? 1 : 0;
     }
@@ -216,15 +220,15 @@ public class OptionsMenu : MonoBehaviour {
         QualitySettings.vSyncCount = localSettings.vSync ? 1 : 0;
 
         // If V-Sync is off and the framelimit was set to something greater than 10 then apply it
-        if (!localSettings.vSync && localSettings.frameLimit >= 10) {
+        /*if (!localSettings.vSync && localSettings.frameLimit >= 10) {
             Application.targetFrameRate = int.TryParse(frameLimitInput.text, out int parsedFrameLimit)
                 ? parsedFrameLimit // Parsed input string to int
                 : localSettings.frameLimit; // Fallback to last valid from localSettings
-        }
+        }*/
 
         // Set the fps counter value and display the fps counter if necessary
-        localSettings.fpsCounter = fpsCounterToggle.isOn;
-        fpsDisplayObj.SetActive(localSettings.fpsCounter);
+        //localSettings.fpsCounter = fpsCounterToggle.isOn;
+        //fpsDisplayObj.SetActive(localSettings.fpsCounter);
 
         // Set Anti Aliasing value and broadcast to Remote Settings Loaders
         localSettings.antiAliasingMode = antiAliasingDropdown.value;

@@ -383,7 +383,6 @@ public class SCP_173 : MonoBehaviour {
             AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.statueHorrorNear, transform.position);
             Destroy(gameObject);
         }
-
     }
 
     #endregion

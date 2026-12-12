@@ -74,10 +74,20 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
         AudioManager.Instance.ResumeAllSFX();
     }
 
+    // Stop all music and show the death menu.
+    // Set the death cause to be based on the given cause as well as a dynamic build of factors
     public void ShowDeathScreen(string causeOfDeath) {
         MusicManager.Instance.StopAllMusic();
         CanvasInstance.Instance.deathMenu.SetActive(true);
-        CanvasInstance.Instance.deathMenuDeathCauseText.text = causeOfDeath;
+
+        // The currently available dynamic additions based on player state.
+        // MAKE SURE TO INCLUDE A SPACE BEFORE THEM!
+        string maskDeathMsg = Player.wearingGasMask ? " A Foundation Standard Gas Mask was also retrieved off of the subject's corpse." : "";
+        string ringDeathMsg = Player.wearing714 ?
+            " Additionally, SCP-714 was found on the index finger. It's indeterminable if it was worn to deter SCP-049's lethality or other memetic hazard."
+            : "";
+
+        CanvasInstance.Instance.deathMenuDeathCauseText.text = causeOfDeath + maskDeathMsg + ringDeathMsg;
         CanvasInstance.Instance.pauseMenu.RefreshLoadGameText();
         Player.SetCursorState(true);
     }
