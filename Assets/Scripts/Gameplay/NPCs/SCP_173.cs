@@ -10,7 +10,6 @@ using UnityEngine.AI;
 public class SCP_173 : MonoBehaviour {
     // Values pertaining to the max amount of failed door open attempts per difficulty
     // before a door is allowed to be downed on the next failure
-    // Will probably later make each door have it's own health value per difficulty instead
     private const int SAFE_DOOR_BASH_AMOUNT = 20;
     private const int EUCLID_DOOR_BASH_AMOUNT = 10;
     private const int KETER_DOOR_BASH_AMOUNT = 5;
@@ -314,6 +313,8 @@ public class SCP_173 : MonoBehaviour {
                 samplePoints[4] = mid - right;
 
                 for (int i = 0; i < SAMPLE_COUNT; i++) {
+                    if (!IsInView(samplePoints[i])) continue;
+
                     Vector3 dir = samplePoints[i] - origin;
                     float dist = dir.magnitude;
                     if (dist < 0.0001f) { isVisibleByPlayer = true; break; }
@@ -328,6 +329,16 @@ public class SCP_173 : MonoBehaviour {
         }
 
         if (isVisibleByPlayer && !wasVisible) OnBecameVisibleToPlayer();
+    }
+
+    private bool IsInView(Vector3 point) {
+        if (frustumPlanes[4].GetDistanceToPoint(point) < 0) return false;
+
+        for (int i = 0; i < 4; i++) {
+            if (frustumPlanes[i].GetDistanceToPoint(point) < -frustumPadding) return false;
+        }
+
+        return true;
     }
 
     private void OnBecameVisibleToPlayer() {

@@ -227,8 +227,8 @@ public class OptionsMenu : MonoBehaviour {
         }*/
 
         // Set the fps counter value and display the fps counter if necessary
-        //localSettings.fpsCounter = fpsCounterToggle.isOn;
-        //fpsDisplayObj.SetActive(localSettings.fpsCounter);
+        localSettings.fpsCounter = fpsCounterToggle.isOn;
+        fpsDisplayObj.SetActive(localSettings.fpsCounter);
 
         // Set Anti Aliasing value and broadcast to Remote Settings Loaders
         localSettings.antiAliasingMode = antiAliasingDropdown.value;
