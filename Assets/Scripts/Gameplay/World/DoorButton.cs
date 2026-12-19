@@ -75,7 +75,6 @@ public class DoorButton : MonoBehaviour, IInteractable {
         // Player has key and it's all good, so open the door
         if (InventorySystem.Instance.currentlyHeldItem.chosenBehavior == PresetBehavior.Key
             && (InventorySystem.Instance.currentlyHeldItem.clearance >= linkedDoor.requiredKeyLevel || InventorySystem.Instance.currentlyHeldItem.openAllCardDoors)) {
-            RevivalSessionEngine.Instance.NotifyPlayer("The keycard was inserted into the slot.");
             AudioManager.PlayOneShot(keycardGoodEvent, transform.position);
 
             InventorySystem.Instance.UnequipCurrentItem();
@@ -129,11 +128,13 @@ public class DoorButton : MonoBehaviour, IInteractable {
     #endregion
 
     #region Private Coroutines
+
     private IEnumerator Cooldown() {
         // Set it so that interaction is disabled for the duration of interactCooldown, then allow interaction again
         canInteract = false;
         yield return new WaitForSeconds(interactionCooldown);
         canInteract = true;
     }
+
     #endregion
 }

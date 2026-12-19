@@ -22,8 +22,6 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private TMP_Dropdown resolutionDropdown;
     [SerializeField] private TMP_Dropdown windowModeDropdown;
     [SerializeField] private Toggle vSyncToggle;
-    //[SerializeField] private GameObject frameLimitOption;
-    //[SerializeField] private TMP_InputField frameLimitInput;
     [SerializeField] private Toggle fpsCounterToggle;
     [SerializeField] private TMP_Dropdown qualityDropdown;
     [SerializeField] private TMP_Dropdown textureDropdown;
@@ -40,7 +38,6 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private Slider musicVolumeSlider;
     [SerializeField] private Slider sfxVolumeSlider;
     [SerializeField] private Slider voiceVolumeSlider;
-    [SerializeField] private TMP_Dropdown soundtrackDropdown;
 
     [Header("Gameplay Settings")]
     [SerializeField] private Slider lookSensSlider;
@@ -107,7 +104,6 @@ public class OptionsMenu : MonoBehaviour {
         resolutionDropdown.SetValueWithoutNotify(resIndex);
         windowModeDropdown.SetValueWithoutNotify(winIndex);
         vSyncToggle.SetIsOnWithoutNotify(localSettings.vSync);
-        //frameLimitInput.SetTextWithoutNotify(localSettings.frameLimit.ToString());
         fpsCounterToggle.SetIsOnWithoutNotify(localSettings.fpsCounter);
         qualityDropdown.SetValueWithoutNotify(localSettings.qualityLevel);
         textureDropdown.SetValueWithoutNotify(localSettings.globalTextureMipmapLimit);
@@ -119,7 +115,6 @@ public class OptionsMenu : MonoBehaviour {
         ssaoToggle.SetIsOnWithoutNotify(localSettings.enableSSAO);
 
         // Audio settings
-        soundtrackDropdown.SetValueWithoutNotify(localSettings.soundtrack);
         masterVolumeSlider.SetValueWithoutNotify(localSettings.masterVolume);
         musicVolumeSlider.SetValueWithoutNotify(localSettings.musicVolume);
         sfxVolumeSlider.SetValueWithoutNotify(localSettings.sfxVolume);
@@ -219,13 +214,6 @@ public class OptionsMenu : MonoBehaviour {
         localSettings.vSync = vSyncToggle.isOn;
         QualitySettings.vSyncCount = localSettings.vSync ? 1 : 0;
 
-        // If V-Sync is off and the framelimit was set to something greater than 10 then apply it
-        /*if (!localSettings.vSync && localSettings.frameLimit >= 10) {
-            Application.targetFrameRate = int.TryParse(frameLimitInput.text, out int parsedFrameLimit)
-                ? parsedFrameLimit // Parsed input string to int
-                : localSettings.frameLimit; // Fallback to last valid from localSettings
-        }*/
-
         // Set the fps counter value and display the fps counter if necessary
         localSettings.fpsCounter = fpsCounterToggle.isOn;
         fpsDisplayObj.SetActive(localSettings.fpsCounter);
@@ -301,14 +289,6 @@ public class OptionsMenu : MonoBehaviour {
         if ((uint)index >= windowModes.Length) return;
         Screen.fullScreenMode = windowModes[index];
         localSettings.windowMode = index;
-
-        RevivalRuntimeEngine.SaveSettingsData();
-    }
-
-    public void ApplyOtherAudioSettings() {
-        // Set the soundtrack to the dropdown value and apply it via MusicManager
-        localSettings.soundtrack = soundtrackDropdown.value;
-        MusicManager.Instance.SetSoundtrack(localSettings.soundtrack);
 
         RevivalRuntimeEngine.SaveSettingsData();
     }

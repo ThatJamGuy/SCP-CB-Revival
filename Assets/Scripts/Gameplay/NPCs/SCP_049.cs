@@ -331,12 +331,6 @@ public class SCP_049 : MonoBehaviour {
                 WalkTo(lastKnownTargetPos);
             }
         }
-
-        if (!agent.pathPending && agent.remainingDistance <= 1f) {
-            predicting = false;
-            checkElapsedTime = 0;
-            animator.SetBool(checkingBoolHash, true);
-        }
     }
 
     private void RoamingState() {
@@ -430,10 +424,11 @@ public class SCP_049 : MonoBehaviour {
     public void WalkTo(Vector3 position) {
         if (agent == null) return;
 
-        if ((agent.hasPath || agent.pathPending) &&
-            (position - lastRequestedDestination).sqrMagnitude < REPATH_DISTANCE_SQR) return;
+        // Commented out a bunch of this stuff to see if it helps with the suttering when paths are broken
+        //if ((agent.hasPath || agent.pathPending) &&
+        //    (position - lastRequestedDestination).sqrMagnitude < REPATH_DISTANCE_SQR) return;
 
-        lastRequestedDestination = position;
+        //lastRequestedDestination = position;
         agent.SetDestination(position);
     }
 

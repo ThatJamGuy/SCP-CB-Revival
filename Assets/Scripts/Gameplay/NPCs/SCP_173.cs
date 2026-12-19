@@ -22,7 +22,7 @@ public class SCP_173 : MonoBehaviour {
     private const float HORROR_SOUND_DISTANCE_THRESHOLD = 5f;
     private const float REPATH_DISTANCE_SQR = 0.25f;
     private const int MAX_DOOR_COLLIDERS = 32;
-    private const int SAMPLE_COUNT = 5;
+    private const int SAMPLE_COUNT = 3;
 
     [Header("Status")]
     public bool isVisibleByPlayer;
@@ -45,15 +45,16 @@ public class SCP_173 : MonoBehaviour {
     [SerializeField] private LayerMask obstructionMask;
     [SerializeField] private float visibilityCheckInterval = 0.1f;
     [SerializeField] private Vector3 eyeOffset = new Vector3(0, 1.5f, 0);
-    [SerializeField] private float frustumPadding = 0.3f;      // widens the "seen" area on screen
-    [SerializeField] private float lateralSampleRadius = 0.35f; // how far left/right of the body to sample
-    [SerializeField] private float lowSampleHeight = 0.3f;      // lower body sample height
+    [SerializeField] private float lowSampleHeight = 0.3f;
 
     [Header("Audio")]
     [SerializeField] private GameObject movementSource;
     [SerializeField] private StudioEventEmitter tensionEmitter;
     [SerializeField] private EventReference neckBreakSound;
+    [SerializeField] private EventReference idleCreakSound;
     [SerializeField] private float horrorSoundResetDelay = 1f;
+    [SerializeField] private float minCreakTime;
+    [SerializeField] private float maxCreakTime;
 
     private readonly Plane[] frustumPlanes = new Plane[6];
     private readonly Collider[] doorColliders = new Collider[MAX_DOOR_COLLIDERS];
@@ -75,6 +76,7 @@ public class SCP_173 : MonoBehaviour {
     private bool horrorSoundReady = true;
     private bool hasPlayedDistanceHorrorSound = false;
     private int currentDoorBang;
+    private float idleCreakWaitTime;
 
     #region Unity Lifecycle
 
@@ -107,8 +109,11 @@ public class SCP_173 : MonoBehaviour {
         playerTransform = Player.Instance.transform;
         roamTimer = ROAM_INTERVAL;
 
+        idleCreakWaitTime = Random.Range(minCreakTime, maxCreakTime);
+
         InvokeRepeating(nameof(CheckForDoors), doorCheckInterval, doorCheckInterval);
         InvokeRepeating(nameof(PlayRandomPose), 0.05f, 0.05f);
+        InvokeRepeating(nameof(HandleIdleCreaks), idleCreakWaitTime, idleCreakWaitTime);
     }
 
     private void Update() {
@@ -153,7 +158,7 @@ public class SCP_173 : MonoBehaviour {
             Roam();
         }
 
-        movementSource.SetActive(alreadySeenByPlayer && navMeshAgent.velocity.sqrMagnitude > 0.1f);
+        movementSource.SetActive(alreadySeenByPlayer && navMeshAgent.velocity.sqrMagnitude > 0.2f);
     }
 
     private float GetChaseSpeed() {
@@ -292,7 +297,6 @@ public class SCP_173 : MonoBehaviour {
 
         if (!Player.isBlinking) {
             Bounds bounds = meshRenderer.bounds;
-            bounds.Expand(frustumPadding);
 
             Matrix4x4 worldToProjectionMatrix = playerCamera.projectionMatrix * playerCamera.worldToCameraMatrix;
             GeometryUtility.CalculateFrustumPlanes(worldToProjectionMatrix, frustumPlanes);
@@ -304,20 +308,19 @@ public class SCP_173 : MonoBehaviour {
                 Vector3 toCenter = pos + eyeOffset - origin;
                 if (toCenter.sqrMagnitude > maxVisibilityRange * maxVisibilityRange) return;
 
-                Vector3 right = camTransform.right * lateralSampleRadius;
                 Vector3 mid = pos + eyeOffset * 0.5f;
                 samplePoints[0] = pos + eyeOffset;
                 samplePoints[1] = mid;
                 samplePoints[2] = pos + new Vector3(0f, lowSampleHeight, 0f);
-                samplePoints[3] = mid + right;
-                samplePoints[4] = mid - right;
 
                 for (int i = 0; i < SAMPLE_COUNT; i++) {
-                    if (!IsInView(samplePoints[i])) continue;
-
                     Vector3 dir = samplePoints[i] - origin;
                     float dist = dir.magnitude;
-                    if (dist < 0.0001f) { isVisibleByPlayer = true; break; }
+
+                    if (dist < 0.0001f) {
+                        isVisibleByPlayer = true;
+                        break;
+                    }
 
                     if (!Physics.Raycast(origin, dir / dist, out RaycastHit hit, dist, obstructionMask) ||
                         hit.transform.IsChildOf(transform)) {
@@ -329,16 +332,6 @@ public class SCP_173 : MonoBehaviour {
         }
 
         if (isVisibleByPlayer && !wasVisible) OnBecameVisibleToPlayer();
-    }
-
-    private bool IsInView(Vector3 point) {
-        if (frustumPlanes[4].GetDistanceToPoint(point) < 0) return false;
-
-        for (int i = 0; i < 4; i++) {
-            if (frustumPlanes[i].GetDistanceToPoint(point) < -frustumPadding) return false;
-        }
-
-        return true;
     }
 
     private void OnBecameVisibleToPlayer() {
@@ -422,6 +415,11 @@ public class SCP_173 : MonoBehaviour {
                 hasPlayedDistanceHorrorSound = true;
             }
         }
+    }
+
+    private void HandleIdleCreaks() {
+        AudioManager.PlayOneShot(idleCreakSound, transform.position);
+        idleCreakWaitTime = Random.Range(minCreakTime, maxCreakTime);
     }
 
     #endregion

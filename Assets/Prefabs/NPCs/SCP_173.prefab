@@ -174,6 +174,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   visibilityCheckInterval: 0.01
+  useVisibilityPadding: 0
   eyeOffset: {x: 0, y: 1.5, z: 0}
   frustumPadding: 0.3
   lateralSampleRadius: 0.35
@@ -186,8 +187,17 @@ MonoBehaviour:
       Data2: 1120095519
       Data3: 98583695
       Data4: -2144945124
-    Path: event:/SFX/SCP/173/NeckSnap
+    Path: event:/SFX/SCP/173/173-NeckSnap
+  idleCreakSound:
+    Guid:
+      Data1: -1358274991
+      Data2: 1139222388
+      Data3: -856348247
+      Data4: 1623265056
+    Path: event:/SFX/SCP/173/173-IdleCreaks
   horrorSoundResetDelay: 0.2
+  minCreakTime: 5
+  maxCreakTime: 15
 --- !u!95 &1122994404874656936
 Animator:
   serializedVersion: 7
@@ -977,11 +987,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: 16564908
-      Data2: 1276713865
-      Data3: 169117848
-      Data4: -123850921
-    Path: event:/SFX/SCP/173/Tense_Neo
+      Data1: 570412712
+      Data2: 1227335670
+      Data3: 2122666136
+      Data4: -759652319
+    Path: event:/SFX/SCP/173/173-Tense
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 12
@@ -1530,7 +1540,7 @@ MonoBehaviour:
       Data2: 1139074760
       Data3: -1148823656
       Data4: -1948403714
-    Path: event:/SFX/SCP/173/Move_Loop_Neo
+    Path: event:/SFX/SCP/173/173-Moving
   Event: 
   EventPlayTrigger: 11
   EventStopTrigger: 12

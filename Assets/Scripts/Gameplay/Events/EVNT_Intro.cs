@@ -102,7 +102,7 @@ public class EVNT_Intro : MonoBehaviour {
 
     private void Start() {
         saveData = SaveGameEngine.Get<SaveData>();
-       
+
         // Loaded a save from after the intro: rebuild the post-breach world and put the player at the saved checkpoint.
         // TriggerPostBreachEvent is deliberately NOT called here, it's the alarm cinematic and would replay on every load
         if (saveData.introCompleted) {
@@ -111,13 +111,13 @@ public class EVNT_Intro : MonoBehaviour {
             RoomManager.Instance.UpdateRegistry();
             RevivalRuntimeEngine.Instance.ChangeDiscordStatus("Roaming the facility");
             RevivalSessionEngine.SetGlobalAudioBasedOnZone(); // Restores ambience + music for the saved zone
- 
+
             return;
         }
 
         if (!skipIntro) {
             RevivalSessionEngine.SetZone(0, true, false);
-            MusicManager.Instance.SetTrack(MusicManager.MusicTrack.GeneralHorror01);
+            MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro, 0); // Subtle variant, IE the one that went unused
             RevivalRuntimeEngine.Instance.ChangeDiscordStatus("In the intro sequence");
             MenuManager.Instance.disableMenuToggling = true;
             EntitySystem.Instance.cached106Entity.disabled = true;
@@ -146,7 +146,7 @@ public class EVNT_Intro : MonoBehaviour {
             MarkIntroCompleted();
         }
 
-      
+
     }
 
     private void Update() {
@@ -270,7 +270,7 @@ public class EVNT_Intro : MonoBehaviour {
 
     private IEnumerator EscortEnd() {
         // Force intro track now, as the generic horror was forced earlier on for the video
-        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro);
+        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro, 1);
 
         if (playVideo) InventorySystem.Instance.AddItemToInventory("docori");
 
@@ -304,7 +304,7 @@ public class EVNT_Intro : MonoBehaviour {
     #region Chamber Sequence Start
 
     public void OnBeforeChamberEntered() {
-        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.GeneralHorror04); // Currently no music there, so using it as a fade out
+        MusicManager.Instance.StopAllMusic();
         AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.chamberStingerA);
     }
 

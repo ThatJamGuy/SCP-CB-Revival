@@ -3,17 +3,24 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
 
-[RequireComponent(typeof(NavMeshAgent), typeof(Animator))]
 public class SCP_106_New : MonoBehaviour {
     private enum State : byte {
-        Idle,        // Spawned, ChaseTarget() not called yet
-        Emerging,       // Emerging from the floor
+        Idle,
+        Emerging,
         Chasing,
         Attacking,
         CatchingUp,
-        Traversing,  // Passing through a wall / door
+        Traversing,
         Despawning
     }
+
+    private const float REPATH_DISTANCE_SQR = 0.25f;
+    private const float REPATH_RETRY_INTERVAL = 0.5f;
+    private const float NAV_SAMPLE_RADIUS = 15f;
+    private const float LANDING_SAMPLE_RADIUS = 2f;
+    private const float MIN_WALL_THICKNESS = 0.05f;
+    private const float LAUGH_MIN_INTERVAL = 10f;
+    private const float LAUGH_MAX_INTERVAL = 20f;
 
     [Header("Behavior")]
     [SerializeField] private float chaseDuration = 63f;
@@ -30,23 +37,19 @@ public class SCP_106_New : MonoBehaviour {
     [SerializeField] private float minDistanceForTraverse = 1f;
     [SerializeField] private float wallRayHeight = 0.5f;
     [SerializeField] private float exitOffset = 0.5f;
-    [Tooltip("Only traverse when the NavMesh route is this many times longer than the straight line (or doesn't exist). 0 = traverse whenever a wall is in the way.")]
     [SerializeField] private float minDetourRatio = 1.5f;
 
     [Header("Animation Timing")]
     [SerializeField] private float floorEmerge2AnimTime = 2.5f;
     [SerializeField] private float attackAnimTime = 2f;
     [SerializeField] private float despawnAnimTime = 2.6f;
-    [FormerlySerializedAs("TeslaShockAnimTime")]
     [SerializeField] private float teslaShockAnimTime = 5f;
-    [FormerlySerializedAs("CatchUpAnimTime")]
     [SerializeField] private float catchUpAnimTime = 1.25f;
     [SerializeField] private float wallTraverseAnimTime = 1f;
 
     [Header("FMOD Audio")]
     [SerializeField] private EventReference targetHitEvent;
     [FormerlySerializedAs("horror_106")]
-    [SerializeField] private EventReference horror106Event;
     [SerializeField] private EventReference randomLaughEvent;
     [SerializeField] private EventReference teslaRetreatSound;
     [FormerlySerializedAs("CatchUpEvent")]
@@ -63,15 +66,6 @@ public class SCP_106_New : MonoBehaviour {
     private static readonly int ShockHash = Animator.StringToHash("Shock");
     private static readonly int CatchUpHash = Animator.StringToHash("CatchUp");
     private static readonly int WallTraverseHash = Animator.StringToHash("WallTraverse");
-
-    private const string LOCAL_EVENT_PARAM = "LocalEventIndex";
-    private const float REPATH_DISTANCE_SQR = 0.25f;
-    private const float REPATH_RETRY_INTERVAL = 0.5f;
-    private const float NAV_SAMPLE_RADIUS = 15f;
-    private const float LANDING_SAMPLE_RADIUS = 2f;
-    private const float MIN_WALL_THICKNESS = 0.05f;
-    private const float LAUGH_MIN_INTERVAL = 10f;
-    private const float LAUGH_MAX_INTERVAL = 20f;
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -110,6 +104,8 @@ public class SCP_106_New : MonoBehaviour {
         // Automatically set the target to the player upon spawning for now, come back later when other targets are allowed
         SetTarget(Player.Instance.transform);
         ChaseTarget();
+
+        MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
     }
 
     private void Update() {
@@ -166,8 +162,7 @@ public class SCP_106_New : MonoBehaviour {
         chaseEndTime = now + chaseDuration;
         nextLaughTime = now;
 
-        AudioManager.PlayOneShot(horror106Event, LOCAL_EVENT_PARAM, 0);
-        MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
+        //MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
         EntitySystem.Instance.cached106Entity.chasingPlayer = true;
         RevivalRuntimeEngine.Instance.GiveAchievement("achv_106");
 
@@ -247,7 +242,7 @@ public class SCP_106_New : MonoBehaviour {
         state = State.Despawning;
 
         if (tesla) AudioManager.PlayOneShot(teslaRetreatSound, transform.position);
-        AudioManager.PlayOneShot(horror106Event, LOCAL_EVENT_PARAM, 1);
+        MusicManager.Instance.SetTrackParameter("LoopEndQueued", 1);
         MusicManager.Instance.ReleaseChaseTrack(this);
 
         activeTarget = null;

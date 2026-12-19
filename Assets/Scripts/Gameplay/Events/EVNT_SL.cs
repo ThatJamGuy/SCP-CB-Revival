@@ -21,8 +21,7 @@ public class EVNT_SL : MonoBehaviour {
     public void DisableLCZLockdown() {
         RevivalSessionEngine.lczUnlocked = true;
 
-        // Play stinger and fade out to silence
-        MusicManager.Instance.PlayStinger(taskComplete, MusicManager.MusicTrack.GeneralHorror04, instant: true);
+        //MusicManager.Instance.PlayStinger(taskComplete, MusicManager.MusicTrack.GeneralHorror04, instant: true);
 
         downDoor.OpenDoor();
         upDoor.CloseDoor();

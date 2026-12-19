@@ -12,19 +12,16 @@ public class MusicManager : MonoBehaviour {
     public enum MusicTrack {
         Menu = 0,
         Intro = 1,
-        LCZ = 2,
-        HCZ = 3,
-        SL = 4,
-        SCP_049 = 5,
-        SCP_096 = 6,
-        SCP_106 = 7,
-        SCP_173 = 8,
-        SCP_914 = 9,
-        GeneralHorror01 = 10,
-        GeneralHorror02 = 11,
-        GeneralHorror03 = 12,
-        GeneralHorror04 = 13,
-        Credits = 14
+        Breach = 2,
+        LCZ = 3,
+        HCZ = 4,
+        SL = 5,
+        SCP_049 = 6,
+        SCP_096 = 7,
+        SCP_106 = 8,
+        SCP_173 = 9,
+        SCP_914 = 10,
+        Credits = 11
     }
 
     private enum StingerState : byte { None, FadingOut, Playing, FadingIn }
@@ -38,6 +35,14 @@ public class MusicManager : MonoBehaviour {
         public MusicTrack track;
     }
 
+    public static int CurrentPursuit = -1;
+
+    private const string CURR_TRACK_PARAM = "CurrentTrack";
+    private const string CURR_INTENSITY_PARAM = "IntensityState";
+    private const string CURR_ZONE_AMB_PARAM = "CurrentZone";
+    private const float STINGER_FADE_OUT_TIME = 0.5f;
+    private const float STINGER_FADE_IN_TIME = 1.5f;
+
     [Header("Music Settings")]
     [SerializeField] private EventReference musicMasterEvent;
 
@@ -46,32 +51,15 @@ public class MusicManager : MonoBehaviour {
 
     public bool IsChaseActive => anyChaseActive;
 
-    public static int CurrentPursuit = -1;
-
-    private const string CURR_TRACK_PARAM = "CurrentTrack";
-    private const string CURR_INTENSITY_PARAM = "IntensityState";
-    private const string CURR_SOUNDTRACK_PARAM = "Soundtrack";
-
-    private const string CURR_ZONE_AMB_PARAM = "CurrentZone";
-
-    private const float STINGER_FADE_OUT_TIME = 0.5f;
-    private const float STINGER_FADE_IN_TIME = 1.5f;
-
     private readonly List<ChaseRequest> chaseRequests = new List<ChaseRequest>(3);
-
-    private SettingsData settingsData;
     private EventInstance musicInstance;
     private PARAMETER_ID trackParameterID;
     private PARAMETER_ID intensityParameterID;
-    private PARAMETER_ID soundtrackParameterID;
 
     private EventInstance zoneAmbienceInstance;
     private PARAMETER_ID zoneAmbienceParameterID;
 
-    private MusicTrack activeChaseTrack;
-
     private bool initialized;
-    private int currentSoundtrack;
     private int currentTrackIndex = -1;
     private int currentIntensity;
 
@@ -86,13 +74,10 @@ public class MusicManager : MonoBehaviour {
     // Chase music system vars
     private bool anyChaseActive;
     private int requestCounter;
-    private int activeChaseIntensity;
 
     // One shot musical stinger vars
     private EventInstance stingerInstance;
-    private bool stingerActive;
     private bool stingerHasNextTrack;
-    private bool instantStinger;
     private int stingerNextTrack;
     private int stingerNextIntensity;
     private StingerState stingerState;
@@ -104,8 +89,6 @@ public class MusicManager : MonoBehaviour {
     private void Awake() {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
-
-        settingsData = DataSaver.Load<SettingsData>("settings.json");
 
         CurrentPursuit = -1;
         chaseRequests.Clear();
@@ -151,15 +134,10 @@ public class MusicManager : MonoBehaviour {
         // Find the parameter that controls the current track, and create variable parameterDescription 
         eventDescription.getParameterDescriptionByName(CURR_TRACK_PARAM, out var parameterDescription);
         eventDescription.getParameterDescriptionByName(CURR_INTENSITY_PARAM, out var intensityParameterDescription);
-        eventDescription.getParameterDescriptionByName(CURR_SOUNDTRACK_PARAM, out var soundtrackParameterDescription);
 
         trackParameterID = parameterDescription.id; // Set trackParameterId to parameterDescription's ID
         intensityParameterID = intensityParameterDescription.id; // Do the same thing for intensityParameterID
-        soundtrackParameterID = soundtrackParameterDescription.id; // And of course the same for this long name guy
 
-        currentSoundtrack = settingsData.soundtrack; // Set the currentSoundtrack value to the one saved in settings
-
-        musicInstance.setParameterByID(soundtrackParameterID, currentSoundtrack);
         musicInstance.start(); // Start playing the default music track
         initialized = true; // Set initialized to true so the thing knows not to initialize again, though why would it
     }
@@ -225,16 +203,12 @@ public class MusicManager : MonoBehaviour {
         if (anyChaseActive && currentTrackIndex == (int)top.track && currentIntensity == top.intensity) return;
 
         anyChaseActive = true;
-        activeChaseTrack = top.track;
-        activeChaseIntensity = top.intensity;
-
         Instance.SetTrack(top.track, top.intensity);
     }
 
     private void ApplyCurrentTrack() {
         if (currentTrackIndex < 0) return;
 
-        musicInstance.setParameterByID(soundtrackParameterID, currentSoundtrack);
         musicInstance.setParameterByID(intensityParameterID, currentIntensity);
         musicInstance.setParameterByID(trackParameterID, currentTrackIndex);
     }
@@ -364,6 +338,15 @@ public class MusicManager : MonoBehaviour {
         SetTrack((int)trackIndex, intensity);
     }
 
+    public void SetTrackParameter(string parameterName, int value) {
+        musicInstance.setParameterByName(parameterName, value);
+
+        // If requesting the end of a track, immediately reset it so it doesn't interrupt other tracks
+        //if (parameterName == "LoopEndQueued") {
+        //    SetTrackParameter("LoopEndQueued", 0);
+        //}
+    }
+
     /// <summary>Plays a one-shot stinger, then resumes whichever track should be playing.</summary>
     public void PlayStinger(EventReference stinger) {
         StartStinger(stinger, false, 0, 0, false);
@@ -377,16 +360,6 @@ public class MusicManager : MonoBehaviour {
     public void SetZoneAmbience(int zone = 1) {
         if (!zoneAmbienceInitialized) InitZoneAmbience();
         zoneAmbienceInstance.setParameterByID(zoneAmbienceParameterID, zone);
-    }
-
-    public void SetSoundtrack(int soundtrackToUse) {
-        if (!initialized) Init(); // Ensure that there is a music instance available
-
-        currentSoundtrack = soundtrackToUse; // Set local currentSoundtrack to the new soundtrack integer
-        settingsData.soundtrack = soundtrackToUse; // Set global settingsData.soundtrack to new soundtrack integer
-        DataSaver.Save(settingsData, "settings.json"); // Save changes so they are ready on next launch
-
-        musicInstance.setParameterByID(soundtrackParameterID, currentSoundtrack); // Finally set the FMOD parameter
     }
 
     ///<summary>Request a chase track to play via a priority. Higher priorities play first, and lower priorities play after if still relevant.</summary>
