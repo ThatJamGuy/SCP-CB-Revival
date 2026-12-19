@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6803418808038968126}
   - component: {fileID: 2288957728804104833}
   - component: {fileID: 4713644608390504420}
-  - component: {fileID: 580206023136962052}
   m_Layer: 7
   m_Name: Regular Door
   m_TagString: Room
@@ -52,8 +51,10 @@ MonoBehaviour:
   isOpen: 0
   isLocked: 0
   isBroken: 0
+  isBusted: 0
   noBusting: 0
   requiresKeycard: 0
+  disableNPCUseage: 0
   requiredKeyLevel: 0
   openSpeed: 1.5
   openDistance: 1.9
@@ -101,16 +102,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!41 &580206023136962052
-OcclusionPortal:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 22545937952752559}
-  m_Open: 1
-  m_Center: {x: 0, y: 1.5, z: 0}
-  m_Size: {x: 2.13, y: 3.6, z: 0.5}
 --- !u!1 &340003224064398240
 GameObject:
   m_ObjectHideFlags: 0
@@ -530,6 +521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.2
   buttonPressSound:
@@ -560,6 +552,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 2288957728804104833}
   buttonAnimator: {fileID: 8115102916579988058}
 --- !u!1 &2261267099822938109
@@ -1064,6 +1062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.2
   buttonPressSound:
@@ -1094,6 +1093,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 2288957728804104833}
   buttonAnimator: {fileID: 6232956219378441257}
 --- !u!1 &8856700925445647793

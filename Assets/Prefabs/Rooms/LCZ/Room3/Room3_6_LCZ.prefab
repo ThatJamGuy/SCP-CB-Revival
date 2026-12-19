@@ -29,7 +29,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8639090389617229985}
   - {fileID: 6572627638399580505}
   - {fileID: 6145950128394093237}
   - {fileID: 8408020885922675720}
@@ -109,8 +108,8 @@ Transform:
   - {fileID: 3743745134322816150}
   - {fileID: 2309754142557672244}
   - {fileID: 4818486917906758826}
-  - {fileID: 3774783312751992180}
   - {fileID: 8422063554129398857}
+  - {fileID: 3774783312751992180}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5346685004062368613
@@ -710,7 +709,7 @@ GameObject:
   - component: {fileID: 2881293537717093615}
   - component: {fileID: 8206625234696344596}
   m_Layer: 2
-  m_Name: RoomZone
+  m_Name: ROOM_ZONE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -768,10 +767,58 @@ MonoBehaviour:
   roomConfig: {fileID: 11400000, guid: c297d0cb17fe5394eaaf841e276520a7, type: 2}
   onRoomEnter:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4407625735208890320}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6212441113645131034}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   onRoomExit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4407625735208890320}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6212441113645131034}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6319711031517086359
 GameObject:
   m_ObjectHideFlags: 0
@@ -1049,7 +1096,7 @@ MonoBehaviour:
       Data4: 1689677757
     Path: event:/SFX/General/Loops/Fan_02_Loop
   Event: 
-  EventPlayTrigger: 11
+  EventPlayTrigger: 0
   EventStopTrigger: 12
   AllowFadeout: 1
   TriggerOnce: 0
@@ -1415,96 +1462,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 1
   m_Center: {x: 3.5, y: 0, z: 3.5}
   m_TimeToStationary: 0.5
---- !u!1 &8782254115324621002
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8639090389617229985}
-  - component: {fileID: 5478481786270414}
-  - component: {fileID: 2756873087161636950}
-  m_Layer: 0
-  m_Name: WallLight01 (6)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
---- !u!4 &8639090389617229985
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8782254115324621002}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 3.9, z: 1.3000001}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3743745134322816150}
-  m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
---- !u!33 &5478481786270414
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8782254115324621002}
-  m_Mesh: {fileID: -4573351715359333950, guid: 451160fd6d05c1e4cb0a049804e7a40a, type: 3}
---- !u!23 &2756873087161636950
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8782254115324621002}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 1
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 1
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 3ca9502aea2dc1940910572614575cb9, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8977120017344063402
 GameObject:
   m_ObjectHideFlags: 0
@@ -1811,7 +1768,7 @@ MonoBehaviour:
       Data4: -1687609483
     Path: event:/SFX/Alarms/Alarm_16
   Event: 
-  EventPlayTrigger: 11
+  EventPlayTrigger: 0
   EventStopTrigger: 12
   AllowFadeout: 1
   TriggerOnce: 0
@@ -2097,8 +2054,28 @@ PrefabInstance:
       value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
+      propertyPath: EventReference.Path
+      value: event:/SFX/Misc/Radio_Idle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
       propertyPath: OverrideMaxDistance
-      value: 10
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
+      propertyPath: EventReference.Guid.Data1
+      value: -1501354241
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
+      propertyPath: EventReference.Guid.Data2
+      value: 1082758031
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
+      propertyPath: EventReference.Guid.Data3
+      value: -1615117387
+      objectReference: {fileID: 0}
+    - target: {fileID: 3449399445243609586, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
+      propertyPath: EventReference.Guid.Data4
+      value: 1740799576
       objectReference: {fileID: 0}
     - target: {fileID: 9021203082679171994, guid: 9c79563b44309a84c92d153be9923d04, type: 3}
       propertyPath: m_LocalPosition.x

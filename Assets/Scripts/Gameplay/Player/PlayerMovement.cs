@@ -7,6 +7,10 @@ using UnityEngine.UI;
 /// Player component that handles all the movement logic. Also pulls a bunch of values from the Player class.
 /// </summary>
 public class PlayerMovement : MonoBehaviour {
+    private const float GRAVITY = -9.81f;
+    private const float STANDING_HEIGHT = 2.45f;
+    private const float MAX_STAMINA = 1;
+
     [Header("Movement Status")]
     [SerializeField, Range(0, 1)] private float currentStamina = 1f;
 
@@ -29,6 +33,7 @@ public class PlayerMovement : MonoBehaviour {
 
     private static Player player => Player.Instance;
     private static RevivalRuntimeEngine runtimeEngine => RevivalRuntimeEngine.Instance;
+    private static CanvasInstance ci => CanvasInstance.Instance;
 
     private static readonly RaycastHit[] hitBuffer = new RaycastHit[4];
     private static int playerLayerMask = -1;
@@ -48,15 +53,14 @@ public class PlayerMovement : MonoBehaviour {
     private bool noclipActive;
 
     private Tween heightTween;
+    private Tween staminaBarFadeTween;
 
     private float currentSpeed;
     private float walkingSpeed;
     private float sprintSpeed;
     private float crouchSpeed;
 
-    private const float GRAVITY = -9.81f;
-    private const float STANDING_HEIGHT = 2.45f;
-    private const float MAX_STAMINA = 1;
+    private float currentTargetAlpha = -1;
 
     #endregion
 
@@ -124,6 +128,25 @@ public class PlayerMovement : MonoBehaviour {
         DetermineMovementSpeed();
         HandleMovement();
         HandleStamina();
+
+        // Fancy little thing to only show the stamina meter if it's currently relevant
+        if (ci != null) {
+            // 0 - currentStamina == MAX_STAMINA | 1 - currentStamina != MAX_STAMINA
+            float newTargetAlpha = currentStamina != MAX_STAMINA ? 1 : 0;
+
+            // Do nothing if the new alpha it wants is the same as the existing target alpha
+            // Otherwise set the existing target to the new target
+            if (newTargetAlpha == currentTargetAlpha) return;
+            currentTargetAlpha = newTargetAlpha;
+
+            // Stop the existing tween before starting a new one
+            staminaBarFadeTween.Stop();
+
+            // If the current stamina bar alpha is already what the system is aiming for do nothing
+            // Otherwise perform the tween
+            if (Mathf.Approximately(ci.sprintCanvasRevivalGroup.alpha, newTargetAlpha)) return;
+            staminaBarFadeTween = Tween.Alpha(ci.sprintCanvasRevivalGroup, newTargetAlpha, 1);
+        }
     }
 
     #endregion

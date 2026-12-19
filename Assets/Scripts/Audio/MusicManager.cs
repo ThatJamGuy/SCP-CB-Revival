@@ -340,11 +340,6 @@ public class MusicManager : MonoBehaviour {
 
     public void SetTrackParameter(string parameterName, int value) {
         musicInstance.setParameterByName(parameterName, value);
-
-        // If requesting the end of a track, immediately reset it so it doesn't interrupt other tracks
-        //if (parameterName == "LoopEndQueued") {
-        //    SetTrackParameter("LoopEndQueued", 0);
-        //}
     }
 
     /// <summary>Plays a one-shot stinger, then resumes whichever track should be playing.</summary>

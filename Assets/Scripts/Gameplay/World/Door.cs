@@ -39,7 +39,6 @@ public class Door : MonoBehaviour, ISaveable {
     [Header("Door Parts")]
     public GameObject doorPart01;
     public GameObject doorPart02;
-    public OcclusionPortal occlusionPortal;
 
     private Coroutine moveRoutine;
 
@@ -135,10 +134,6 @@ public class Door : MonoBehaviour, ISaveable {
         doorPart02.transform.position = target2;
         onComplete?.Invoke();
 
-        // Modify the occlusion portal to start culling stuff behind the door upon fully closing
-        // Edit: This method seems to only work on baked occ data which proc gen doesn't have, but I'm keeping this anyway
-        if (occlusionPortal != null) occlusionPortal.open = isOpen;
-
         moveRoutine = null;
     }
 
@@ -185,9 +180,6 @@ public class Door : MonoBehaviour, ISaveable {
         // Adds rigidbodies manually so the parts settle naturally if they were saved mid air
         AddRigidbody(doorPart01);
         AddRigidbody(doorPart02);
-
-        // A destroyed door shouldn't block culling, thought it hasn't even bee working so may remove later
-        if (occlusionPortal != null) occlusionPortal.open = true;
     }
 
     private void WriteToSave() {

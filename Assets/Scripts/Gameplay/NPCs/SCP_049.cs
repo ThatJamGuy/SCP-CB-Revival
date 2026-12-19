@@ -6,9 +6,12 @@ using UnityEngine.Animations.Rigging;
 public class SCP_049 : MonoBehaviour {
     private enum State { None, Roaming, Chasing, Checking };
 
+    private const string RMOTION_WALKING_BOOL = "walking_rmotion";
+
     [SerializeField] private State state = State.None;
     [SerializeField] private LayerMask obstructionLayers;
     [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private bool enableIK;
 
     [Header("AI Settings")]
     [SerializeField] private float wanderingRadius;
@@ -18,8 +21,6 @@ public class SCP_049 : MonoBehaviour {
     [SerializeField] private float maxPredictedSpeed = 8f;
     [SerializeField] private float killRadius;
     [SerializeField] private float maxSearchTime;
-    [SerializeField] private int minVoiceTime;
-    [SerializeField] private int maxVoiceTime;
 
     [Header("Detection")]
     [SerializeField] private float visibilityRange;
@@ -36,13 +37,6 @@ public class SCP_049 : MonoBehaviour {
     [Header("Audio")]
     [SerializeField] private EventReference spottedPlayerStinger;
     [SerializeField] private EventReference killedPlayerStinger;
-    [SerializeField] private EventReference spottedSpeech;
-    [SerializeField] private EventReference searchingSpeech;
-
-    [Header("Animation")]
-    [SerializeField] private string rmotionWalkingBool = "walking_rmotion";
-    [SerializeField] private string checkingBool = "checking";
-    [SerializeField] private float checkAnimationTimer;
 
     [Header("References")]
     [SerializeField] private Transform voiceSource;
@@ -53,7 +47,6 @@ public class SCP_049 : MonoBehaviour {
     private const float IK_DISTANCE_SQR = IK_DISTANCE * IK_DISTANCE;
     private const float IK_BLEND_SPEED = 5f;
     private const int MAX_COLLIDERS = 5;
-    private const float REPATH_DISTANCE_SQR = 0.25f;
 
     private Animator animator;
     private NavMeshAgent agent;
@@ -65,18 +58,15 @@ public class SCP_049 : MonoBehaviour {
     private Vector3 lastKnownTargetPos;
     private Vector3 previousTargetPos;
     private Vector3 lastKnownVelocity;
-    private Vector3 lastRequestedDestination;
 
     private bool isMoving;
     private bool predicting;
     private bool hasRootMotionBinding;
     private bool searchMusicActive;
     private int rmotionWalkingBoolHash;
-    private int checkingBoolHash;
     private float doorCheckElapsedTime;
     private float wanderTimer;
     private float lostSightTime;
-    private float checkElapsedTime;
     private float predictionElapsedTime;
     private float sqrDistanceToPlayer;
     private float visibilityRangeSqr;
@@ -96,8 +86,7 @@ public class SCP_049 : MonoBehaviour {
 
     private void Start() {
         // hash some animator bools for optimization I guess
-        rmotionWalkingBoolHash = Animator.StringToHash(rmotionWalkingBool);
-        checkingBoolHash = Animator.StringToHash(checkingBool);
+        rmotionWalkingBoolHash = Animator.StringToHash(RMOTION_WALKING_BOOL);
         hasRootMotionBinding = animator != null && agent != null;
 
         // setup some visibility and range values
@@ -117,10 +106,12 @@ public class SCP_049 : MonoBehaviour {
     private void Update() {
         if (playerCamera == null || agent == null) return;
 
-        if (state != State.None)
+        if (state != State.None) {
             sqrDistanceToPlayer = (playerCamera.transform.position - transform.position).sqrMagnitude;
+        }
 
-        masterIKComponent.enableHeadIK = state == State.Chasing;
+        if (enableIK)
+            masterIKComponent.enableHeadIK = state == State.Chasing;
 
         CheckForDoors();
 
@@ -132,7 +123,7 @@ public class SCP_049 : MonoBehaviour {
             case State.Chasing:
                 ChasingState();
                 if (state == State.None) return;
-                UpdateHandIK();
+                if (enableIK) UpdateHandIK();
                 break;
 
             case State.Checking:
@@ -251,12 +242,6 @@ public class SCP_049 : MonoBehaviour {
         predicting = true;
         predictionElapsedTime = 0f;
         searchElapsedTime = 0f;
-        checkElapsedTime = 0f;
-
-        if (!searchMusicActive) {
-            searchMusicActive = true;
-            MusicManager.Instance.RequestChaseTrack(this, 1, MusicManager.MusicTrack.SCP_049);
-        }
     }
 
     private void CheckingState() {
@@ -269,7 +254,6 @@ public class SCP_049 : MonoBehaviour {
         if (CanSeePlayer()) {
             lostSightTime = 0f;
             LeaveSearching(State.Chasing);
-            searchMusicActive = false; // chase track takes over below
             On049SawPlayer();
             return;
         }
@@ -281,20 +265,19 @@ public class SCP_049 : MonoBehaviour {
             return;
         }
 
+        // Stops chase music
+        MusicManager.Instance.ReleaseChaseTrack(this);
+
         if (predicting) {
             PredictTargetPosition();
             return;
         }
 
-        checkElapsedTime += Time.deltaTime;
-        if (checkElapsedTime >= checkAnimationTimer) {
-            LeaveSearching(State.Roaming); // now resets music + chasingPlayer
-        }
+        LeaveSearching(State.Roaming);
     }
 
     private void LeaveSearching(State nextState) {
         predicting = false;
-        animator.SetBool(checkingBoolHash, false);
 
         if (nextState == State.Roaming) {
             wanderTimer = 0f;
@@ -305,11 +288,9 @@ public class SCP_049 : MonoBehaviour {
     }
 
     private void EndSearchAudio() {
-        EntitySystem entitySystem = EntitySystem.Instance;
-        if (entitySystem != null) entitySystem.cached049Entity.chasingPlayer = false;
-
-        if (!searchMusicActive) return;
-        searchMusicActive = false;
+        if (EntitySystem.Instance != null) {
+            EntitySystem.Instance.cached049Entity.chasingPlayer = false;
+        }
 
         MusicManager.Instance.ReleaseChaseTrack(this);
     }
@@ -423,12 +404,6 @@ public class SCP_049 : MonoBehaviour {
 
     public void WalkTo(Vector3 position) {
         if (agent == null) return;
-
-        // Commented out a bunch of this stuff to see if it helps with the suttering when paths are broken
-        //if ((agent.hasPath || agent.pathPending) &&
-        //    (position - lastRequestedDestination).sqrMagnitude < REPATH_DISTANCE_SQR) return;
-
-        //lastRequestedDestination = position;
         agent.SetDestination(position);
     }
 

@@ -9,7 +9,7 @@ public class EVNT_SL : MonoBehaviour {
 
     public void ChangeMusicToSL() {
         // If the players is being chased or the music is already playing then don't change it
-        if (EntitySystem.AnyEntityChasingPlayer() || MusicManager.Instance.CurrentTrack == 4) return;
+        if (EntitySystem.AnyEntityChasingPlayer() || MusicManager.Instance.CurrentTrack == 5) return;
 
         MusicManager.Instance.SetTrack(MusicManager.MusicTrack.SL);
     }
@@ -20,8 +20,8 @@ public class EVNT_SL : MonoBehaviour {
 
     public void DisableLCZLockdown() {
         RevivalSessionEngine.lczUnlocked = true;
-
-        //MusicManager.Instance.PlayStinger(taskComplete, MusicManager.MusicTrack.GeneralHorror04, instant: true);
+        MusicManager.Instance.StopAllMusic();
+        AudioManager.PlayOneShot(taskComplete);
 
         downDoor.OpenDoor();
         upDoor.CloseDoor();

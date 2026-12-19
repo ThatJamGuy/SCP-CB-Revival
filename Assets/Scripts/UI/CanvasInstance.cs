@@ -35,6 +35,7 @@ public class CanvasInstance : MonoBehaviour {
     public Slider legacySprintSlider;
     public Sprite revivalInteractIcon;
     public Sprite legacyInteractIcon;
+    public CanvasGroup sprintCanvasRevivalGroup;
 
     public Image interactIcon;
     [HideInInspector] public Slider currBlinkSlider;

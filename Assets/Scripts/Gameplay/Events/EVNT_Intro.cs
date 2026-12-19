@@ -117,7 +117,6 @@ public class EVNT_Intro : MonoBehaviour {
 
         if (!skipIntro) {
             RevivalSessionEngine.SetZone(0, true, false);
-            MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro, 0); // Subtle variant, IE the one that went unused
             RevivalRuntimeEngine.Instance.ChangeDiscordStatus("In the intro sequence");
             MenuManager.Instance.disableMenuToggling = true;
             EntitySystem.Instance.cached106Entity.disabled = true;
@@ -270,7 +269,7 @@ public class EVNT_Intro : MonoBehaviour {
 
     private IEnumerator EscortEnd() {
         // Force intro track now, as the generic horror was forced earlier on for the video
-        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro, 1);
+        MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Intro);
 
         if (playVideo) InventorySystem.Instance.AddItemToInventory("docori");
 

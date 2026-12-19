@@ -72,7 +72,7 @@ SkinnedMeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 518507506819745398}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -588,7 +588,6 @@ Transform:
   - {fileID: 322398013718201326}
   - {fileID: 7153537814505201280}
   - {fileID: 7924525270557162742}
-  - {fileID: 6884229977058675002}
   - {fileID: 2977359661118097287}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -611,15 +610,14 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
+  enableIK: 0
   wanderingRadius: 100
   wanderingTime: 5
   predictionUpdateInterval: 0.4
   maxPredictionLookahead: 2
   maxPredictedSpeed: 8
   killRadius: 4
-  maxSearchTime: 0
-  minVoiceTime: 0
-  maxVoiceTime: 0
+  maxSearchTime: 5
   visibilityRange: 25
   visibilityConeAngle: 90
   headTransform: {fileID: 3194224646949992825}
@@ -632,35 +630,18 @@ MonoBehaviour:
   doorOpenRadius: 2
   spottedPlayerStinger:
     Guid:
-      Data1: 572903973
-      Data2: 1239443995
-      Data3: -1222149961
-      Data4: 2017087579
+      Data1: -1046157530
+      Data2: 1316422123
+      Data3: -1001855869
+      Data4: 1955719672
     Path: event:/SFX/Horror/Horror_049Chase
   killedPlayerStinger:
     Guid:
-      Data1: -1351904580
-      Data2: 1279846600
-      Data3: -3494011
-      Data4: 1219151819
+      Data1: -101897791
+      Data2: 1335815355
+      Data3: -1397258599
+      Data4: 230854267
     Path: event:/SFX/Horror/Horror_049Kill
-  spottedSpeech:
-    Guid:
-      Data1: 1157670264
-      Data2: 1157613486
-      Data3: -132576079
-      Data4: -1036810346
-    Path: event:/SFX/SCP/049/049_Spotted
-  searchingSpeech:
-    Guid:
-      Data1: -1470864767
-      Data2: 1170452355
-      Data3: -1535242842
-      Data4: 402978789
-    Path: event:/SFX/SCP/049/049_Searching
-  rmotionWalkingBool: walking_rmotion
-  checkingBool: checking
-  checkAnimationTimer: 5
   voiceSource: {fileID: 3194224646949992825}
   handIKConstraint: {fileID: 8879930472989412342}
   ikHandTarget: {fileID: 6982424146750772949}
@@ -671,7 +652,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998921358069091522}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fcdbf8a6a1ab4fd4ebd1925d13e707ff, type: 3}
   m_Name: 
@@ -704,11 +685,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NPC_StepSound
   stepSoundSet:
     Guid:
-      Data1: 1018380044
-      Data2: 1220951583
-      Data3: 542800271
-      Data4: -1783637341
-    Path: event:/SFX/SCP/049/Step_049
+      Data1: -1443094481
+      Data2: 1337701932
+      Data3: -1070926700
+      Data4: 119537598
+    Path: event:/SFX/SCP/049/049-Steps
 --- !u!136 &245703920964240416
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -748,7 +729,7 @@ Animator:
   m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
-  m_AnimatePhysics: 1
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -783,7 +764,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998921358069091522}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fff0960ef4ea6e04eac66b4a7fd2189d, type: 3}
   m_Name: 
@@ -987,7 +968,7 @@ SkinnedMeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2577067140231679339}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1176,7 +1157,7 @@ SkinnedMeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2746045204970126074}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -2041,7 +2022,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7080802742089415569}
   m_Layer: 4
-  m_Name: mixamorig:RightLeg
+  m_Name: Holiday_Christmas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2103,7 +2084,7 @@ SkinnedMeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7079896735762751864}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -2350,69 +2331,6 @@ Transform:
   - {fileID: 7800437036234870882}
   m_Father: {fileID: 926927423013811230}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7693664126034455719
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6884229977058675002}
-  - component: {fileID: 6899298434498769435}
-  m_Layer: 4
-  m_Name: VoiceSource
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6884229977058675002
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7693664126034455719}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.4606, z: 0.2276}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7993035376382527187}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6899298434498769435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7693664126034455719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioEventEmitter
-  CollisionTag: 
-  EventReference:
-    Guid:
-      Data1: 1157670264
-      Data2: 1157613486
-      Data3: -132576079
-      Data4: -1036810346
-    Path: event:/SFX/SCP/049/049_Spotted
-  Event: 
-  EventPlayTrigger: 0
-  EventStopTrigger: 12
-  AllowFadeout: 1
-  TriggerOnce: 0
-  Preload: 0
-  NonRigidbodyVelocity: 0
-  Params: []
-  OverrideAttenuation: 0
-  OverrideMinDistance: 1
-  OverrideMaxDistance: 15
 --- !u!1 &7754278637956185528
 GameObject:
   m_ObjectHideFlags: 0
@@ -2429,7 +2347,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7153537814505201280
 Transform:
   m_ObjectHideFlags: 0
@@ -2673,7 +2591,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7924525270557162742
 Transform:
   m_ObjectHideFlags: 0

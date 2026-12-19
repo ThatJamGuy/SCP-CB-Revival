@@ -302,11 +302,11 @@ MonoBehaviour:
   CollisionTag: 
   EventReference:
     Guid:
-      Data1: -676782065
-      Data2: 1186320859
-      Data3: -370646880
-      Data4: 1931670340
-    Path: event:/SFX/Door/Door_LCZ
+      Data1: -176935843
+      Data2: 1264309231
+      Data3: 1506802877
+      Data4: 1080606537
+    Path: event:/SFX/Machines/Doors/Door_LCZ_CB
   Event: 
   EventPlayTrigger: 0
   EventStopTrigger: 12
@@ -385,6 +385,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.5
   buttonPressSound:
@@ -415,6 +416,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 5042124297846984419}
   buttonAnimator: {fileID: 8915240643392142056}
 --- !u!1 &3875118733273141681
@@ -700,6 +707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.5
   buttonPressSound:
@@ -730,6 +738,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 5042124297846984419}
   buttonAnimator: {fileID: 1732429861933404865}
 --- !u!1 &6692333063286819807
@@ -1021,8 +1035,10 @@ MonoBehaviour:
   isOpen: 0
   isLocked: 0
   isBroken: 0
+  isBusted: 0
   noBusting: 0
   requiresKeycard: 0
+  disableNPCUseage: 0
   requiredKeyLevel: 0
   openSpeed: 1.5
   openDistance: 1.8

@@ -1,7 +1,6 @@
 using FMODUnity;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Serialization;
 
 public class SCP_106_New : MonoBehaviour {
     private enum State : byte {
@@ -16,14 +15,18 @@ public class SCP_106_New : MonoBehaviour {
 
     private const float REPATH_DISTANCE_SQR = 0.25f;
     private const float REPATH_RETRY_INTERVAL = 0.5f;
-    private const float NAV_SAMPLE_RADIUS = 15f;
-    private const float LANDING_SAMPLE_RADIUS = 2f;
+    private const float NAV_SAMPLE_RADIUS = 15;
+    private const float LANDING_SAMPLE_RADIUS = 2;
     private const float MIN_WALL_THICKNESS = 0.05f;
-    private const float LAUGH_MIN_INTERVAL = 10f;
-    private const float LAUGH_MAX_INTERVAL = 20f;
+    private const float LAUGH_MIN_INTERVAL = 10;
+    private const float LAUGH_MAX_INTERVAL = 20;
+    private const float EXTEND_CHASE_DIST = 15;
+
+    // Automatic sqr calculation based on the provided EXTEND_CHASE_IN_DIST value
+    private const float EXTEND_CHASE_DIST_SQR = EXTEND_CHASE_DIST * EXTEND_CHASE_DIST;
 
     [Header("Behavior")]
-    [SerializeField] private float chaseDuration = 63f;
+    [SerializeField] private float chaseDuration = 30f;
     [SerializeField] private float catchUpDistance = 15f;
     [SerializeField] private float catchUpBehindDistance = 2f;
     [SerializeField] private float catchUpRetryDelay = 1f;
@@ -49,13 +52,11 @@ public class SCP_106_New : MonoBehaviour {
 
     [Header("FMOD Audio")]
     [SerializeField] private EventReference targetHitEvent;
-    [FormerlySerializedAs("horror_106")]
     [SerializeField] private EventReference randomLaughEvent;
     [SerializeField] private EventReference teslaRetreatSound;
-    [FormerlySerializedAs("CatchUpEvent")]
     [SerializeField] private EventReference catchUpEvent;
-    [FormerlySerializedAs("WallTraverseEvent")]
     [SerializeField] private EventReference wallTraverseEvent;
+    [SerializeField] private EventReference teleportEvent;
 
     [Header("References")]
     [SerializeField] private GameObject despawnGoodPrefab;
@@ -77,11 +78,11 @@ public class SCP_106_New : MonoBehaviour {
     private bool needsRepath;
 
     private float stateEndTime;
-    private float chaseEndTime;
     private float nextLaughTime;
     private float nextTraverseTime;
     private float nextCatchUpTime;
     private float nextRepathTime;
+    private float elapsedChaseTime;
 
     private float catchUpDistanceSqr;
     private float attackRangeSqr;
@@ -101,14 +102,19 @@ public class SCP_106_New : MonoBehaviour {
     }
 
     private void Start() {
-        // Automatically set the target to the player upon spawning for now, come back later when other targets are allowed
         SetTarget(Player.Instance.transform);
         ChaseTarget();
 
-        MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
+        AudioManager.PlayOneShot(teleportEvent, transform.position);
+
+        // Immediately start playing the chase music event if the target is the player
+        if (activeTarget == Player.Instance.transform) {
+            MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
+        }
     }
 
     private void Update() {
+        elapsedChaseTime += Time.deltaTime;
         float now = Time.time;
 
         switch (state) {
@@ -116,14 +122,21 @@ public class SCP_106_New : MonoBehaviour {
             case State.Despawning:
                 return;
             case State.Emerging:
+                transform.LookAt(activeTarget);
                 if (now >= stateEndTime) StartChasing(now);
                 return;
         }
 
-        // Timers that run for the whole chase regardless of sub-state
-        if (now >= chaseEndTime) {
-            Despawn();
-            return;
+        // Get the distance between SCP-106 and his current target, using SQR for optimization
+        if (activeTarget != null) {
+            sqrDistanceToTarget = (activeTarget.position - transform.position).sqrMagnitude;
+        }
+
+        // If SCP-106 is close to the player (<= 20) and the chase time is up reset it
+        // Otherwise, if the chase time is up then despawn SCP-106
+        if (elapsedChaseTime >= chaseDuration) {
+            if (sqrDistanceToTarget <= EXTEND_CHASE_DIST_SQR) elapsedChaseTime = 0;
+            else { Despawn(); return; }
         }
 
         UpdateLaugh(now);
@@ -159,10 +172,8 @@ public class SCP_106_New : MonoBehaviour {
     #region State Logic
 
     private void StartChasing(float now) {
-        chaseEndTime = now + chaseDuration;
         nextLaughTime = now;
 
-        //MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
         EntitySystem.Instance.cached106Entity.chasingPlayer = true;
         RevivalRuntimeEngine.Instance.GiveAchievement("achv_106");
 
@@ -181,7 +192,6 @@ public class SCP_106_New : MonoBehaviour {
 
         Vector3 targetPosition = activeTarget.position;
         Vector3 toTarget = targetPosition - transform.position;
-        sqrDistanceToTarget = toTarget.sqrMagnitude;
 
         UpdateDestination(now, targetPosition);
 
@@ -226,7 +236,7 @@ public class SCP_106_New : MonoBehaviour {
         Vector3 desiredPosition = targetPosition - activeTarget.forward * catchUpBehindDistance;
 
         if (!TryFindNavMeshPosition(desiredPosition, targetPosition, out Vector3 validPosition) ||
-            !TeleportAgent(validPosition, targetPosition - validPosition)) {
+            !CanTeleportAgent(validPosition, targetPosition - validPosition)) {
             nextCatchUpTime = now + catchUpRetryDelay;
             return;
         }
@@ -235,6 +245,9 @@ public class SCP_106_New : MonoBehaviour {
         state = State.CatchingUp;
         stateEndTime = now + catchUpAnimTime;
         animator.SetTrigger(CatchUpHash);
+
+        AudioManager.PlayOneShot(teleportEvent, transform.position);
+        AudioManager.PlayOneShot(catchUpEvent, transform.position);
     }
 
     private void BeginDespawn(int animHash, float duration, bool tesla) {
@@ -293,7 +306,7 @@ public class SCP_106_New : MonoBehaviour {
     }
 
     private bool StartTraverse(float now, Vector3 exitPosition, Vector3 forward) {
-        if (!TeleportAgent(exitPosition, forward)) return false;
+        if (!CanTeleportAgent(exitPosition, forward)) return false;
 
         state = State.Traversing;
         stateEndTime = now + wallTraverseAnimTime;
@@ -314,7 +327,7 @@ public class SCP_106_New : MonoBehaviour {
 
     #region Private Utilities
 
-    private bool TeleportAgent(Vector3 position, Vector3 forward) {
+    private bool CanTeleportAgent(Vector3 position, Vector3 forward) {
         agent.ResetPath();
         agent.velocity = Vector3.zero;
 
