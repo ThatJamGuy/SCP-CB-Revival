@@ -66,10 +66,12 @@ This step assumes you followed the first method of cloning the repository to you
 
 ## Crediting Policy
 To prevent clutter, inauthenticity, and inaccuracy in the credits, I've created a crediting policy which you can find here.
+The following is for those that want to end up in the unique categories of the credits section. Smaller but still used contributions now have their own "CONTRIBUTIONS" category with what you did listed.
 - **Programming credit is given only for SIGNIFICANT contributions.** Null checks are good and you can still PR them but that being enough to warrant a spot in the credits will clog it very quickly. Uncertainty regarding AI contributions will also negate credit, but is only partially allowed if you only use it to debug or improve what YOU already wrote, assuming you at least understand what it's giving you. AI is a tool, not your second brain.
 - **Credit will now only be given for assets and/or contributions currently being used in the game** and can be seen (Or things that will be in very soon), so things like translators won't be back in the credits until I actually add localization.
 - **YouTube shorts no longer count towards the video count** so there's not a bunch of random decimals in there.
 - **Generative AI is completely unacceptable.** Before further explanation, this is not the same as AI assistance in programming. See the first point for the policy on cogsucker code. Anyway, AI generated textures (Including AI upscales), models, music, sounds, writing, etc. will NOT be allowed into the repository. This is a human authentic project and if you contribute I want to see what YOU bring to the table.
+- **You must either have done multiple things** or must be semi-available for future requests, sort of like a sudo team member without actually being on a development team.
 
 If you pass all these checks then welcome to the credits.
 
