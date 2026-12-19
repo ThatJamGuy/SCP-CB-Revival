@@ -26,8 +26,8 @@ public class SCP_106_New : MonoBehaviour {
     private const float EXTEND_CHASE_DIST_SQR = EXTEND_CHASE_DIST * EXTEND_CHASE_DIST;
 
     [Header("Behavior")]
-    [SerializeField] private float chaseDuration = 30f;
-    [SerializeField] private float catchUpDistance = 15f;
+    [SerializeField] private float chaseDuration;
+    [SerializeField] private float catchUpDistance;
     [SerializeField] private float catchUpBehindDistance = 2f;
     [SerializeField] private float catchUpRetryDelay = 1f;
     [SerializeField] private float attackRange = 2f;
@@ -61,6 +61,7 @@ public class SCP_106_New : MonoBehaviour {
     [Header("References")]
     [SerializeField] private GameObject despawnGoodPrefab;
 
+    // Hash these animator values for mild optimization
     private static readonly int WalkHash = Animator.StringToHash("Walk");
     private static readonly int AttackHash = Animator.StringToHash("Attack");
     private static readonly int Despawn1Hash = Animator.StringToHash("Despawn1");
@@ -102,9 +103,11 @@ public class SCP_106_New : MonoBehaviour {
     }
 
     private void Start() {
+        // Until additional targets are implemented, 106 chases the player as the sole target immediately
         SetTarget(Player.Instance.transform);
         ChaseTarget();
 
+        // Immediately play the teleport event regardless of target for that THICC sound design
         AudioManager.PlayOneShot(teleportEvent, transform.position);
 
         // Immediately start playing the chase music event if the target is the player
@@ -122,6 +125,7 @@ public class SCP_106_New : MonoBehaviour {
             case State.Despawning:
                 return;
             case State.Emerging:
+                // Look at the active target while emerging, and start chasing once done
                 transform.LookAt(activeTarget);
                 if (now >= stateEndTime) StartChasing(now);
                 return;
@@ -188,8 +192,10 @@ public class SCP_106_New : MonoBehaviour {
     }
 
     private void UpdateChasing(float now) {
+        // Return if there is not active target or walking isn't allowed
         if (activeTarget == null || !walkingAllowed) return;
 
+        // Retrieve the active targets position and the distance to that target
         Vector3 targetPosition = activeTarget.position;
         Vector3 toTarget = targetPosition - transform.position;
 
@@ -360,37 +366,61 @@ public class SCP_106_New : MonoBehaviour {
 
     #region Public Methods
 
+    /// <summary>
+    /// Sets the active target for SCP-106, taking in a transform.
+    /// </summary>
+    /// <param name="target">Transform of the new intended target.</param>
     public void SetTarget(Transform target) { activeTarget = target; }
 
+    /// <summary> 
+    /// Tells SCP-106 to being emerging and set's the global state end time 
+    /// to the current time + the emerging animation time
+    /// </summary>
     public void ChaseTarget() {
+        // Return if there is no target or the state isn't IDLE
         if (activeTarget == null || state != State.Idle) return;
 
+        // Set the state to EMERGING and set the global state end time to
+        // the current time + the emerging animation time
         state = State.Emerging;
         stateEndTime = Time.time + floorEmerge2AnimTime;
     }
 
+    /// <summary>
+    /// Allows or Disallows SCP-106 from walking.
+    /// </summary>
+    /// <param name="allowWalking">Should SCP-106 be able to walk?</param>
     public void AllowWalking(bool allowWalking) {
         walkingAllowed = allowWalking;
         if (state == State.Chasing) agent.isStopped = !allowWalking;
     }
 
-    // Triggered via the animation event on the SCP-106 model
+    /// <summary>
+    /// Triggered via animation event on the SCP-106 model. Checks if he can kill the target.
+    /// </summary>
     public void AttackTargetCheck() {
         if (activeTarget == null || state != State.Attacking) return;
         if (sqrDistanceToTarget > attackRangeSqr) return;
 
-        if (Player.Instance.isDead) {
+        // If the player is the target and he's already dead when attempting to attack
+        // consider him captured and move on with our life (despawn)
+        if (activeTarget == Player.Instance.transform && Player.Instance.isDead) {
             currentTargetCaptured = true;
+            Despawn();
             return;
         }
 
+        // Looks like SCP-106 is the one to kill the player,
+        // so trigger the capture sound and call KillPlayer();
         AudioManager.PlayOneShot(targetHitEvent, transform.position);
         Player.Instance.KillPlayer(3, 0.2f, 0, "Subject D-9341. Body partially decomposed by what is assumed to be SCP-106's \"corrosion\" effect. Body disposed of via incineration.");
 
+        // Active target is now "captured," we can despawn now
         currentTargetCaptured = true;
         Despawn();
     }
 
+    // Public despawning methods, one for regular and one for the tesla
     public void Despawn() { BeginDespawn(Despawn1Hash, despawnAnimTime, false); }
     public void DespawnTesla() { BeginDespawn(ShockHash, teslaShockAnimTime, true); }
 
