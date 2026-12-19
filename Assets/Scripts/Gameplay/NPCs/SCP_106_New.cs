@@ -111,7 +111,9 @@ public class SCP_106_New : MonoBehaviour {
         AudioManager.PlayOneShot(teleportEvent, transform.position);
 
         // Immediately start playing the chase music event if the target is the player
+        // Also in this case resets LoopEndQueued in case it was left true from a previous chase
         if (activeTarget == Player.Instance.transform) {
+            MusicManager.Instance.SetTrackParameter("LoopEndQueued", 0);
             MusicManager.Instance.RequestChaseTrack(this, 10, MusicManager.MusicTrack.SCP_106);
         }
     }
@@ -252,6 +254,10 @@ public class SCP_106_New : MonoBehaviour {
         stateEndTime = now + catchUpAnimTime;
         animator.SetTrigger(CatchUpHash);
 
+        // Place a decal on the spot SCP-106 teleported to for some environmental coolness
+        Instantiate(despawnGoodPrefab, transform.position, Quaternion.Euler(90f, 0f, 0f));
+
+        // Play both the gerduh-uh-uh-uh goop sounds and the new teleport one once teleported
         AudioManager.PlayOneShot(teleportEvent, transform.position);
         AudioManager.PlayOneShot(catchUpEvent, transform.position);
     }
