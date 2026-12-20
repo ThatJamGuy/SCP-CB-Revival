@@ -398,9 +398,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2796174498792591510}
   - component: {fileID: 6334468712509065949}
+  - component: {fileID: 257242362416446787}
   - component: {fileID: 6915905209020144940}
   - component: {fileID: 5835967748460578399}
-  - component: {fileID: 257242362416446787}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -483,6 +483,19 @@ MonoBehaviour:
     hudDesign: 0
     hudFunctionality: 0
     scp173Model: 0
+--- !u!114 &257242362416446787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6033358741291658909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e1ca0d6705b3d47b66451d6d6b1b02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomListener
+  activeRoom: {fileID: 0}
 --- !u!143 &6915905209020144940
 CharacterController:
   m_ObjectHideFlags: 0
@@ -531,19 +544,6 @@ CapsuleCollider:
   m_Height: 2.45
   m_Direction: 1
   m_Center: {x: 0, y: 1.2, z: 0}
---- !u!114 &257242362416446787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6033358741291658909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19e1ca0d6705b3d47b66451d6d6b1b02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoomListener
-  activeRoom: {fileID: 0}
 --- !u!1 &8034423973430074073
 GameObject:
   m_ObjectHideFlags: 0

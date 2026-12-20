@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 1372043291737897396}
   - component: {fileID: 3391780779362476588}
   - component: {fileID: 4467444525899784242}
-  m_Layer: 0
+  - component: {fileID: 7831493741883551589}
+  m_Layer: 8
   m_Name: Item_Flashlight
-  m_TagString: Untagged
+  m_TagString: Interact
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -113,6 +114,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.13442254, y: 0.13505523, z: 0.5769752}
   m_Center: {x: 0.0006187223, y: 0.067400046, z: -0.28897238}
+--- !u!114 &7831493741883551589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3593496604457935429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccc1865efa6069448c922fe2b1f0ce3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GenericButton
+  useInteractMessage: 1
+  interactionCooldown: 0.2
+  interactMessage: Check back in at a later update when I get around to adding the flashlight.
+  messageDuration: 5
+  messageFadeDuration: 2
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5448554250386491620
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,7 +145,7 @@ GameObject:
   - component: {fileID: 6407584874180771809}
   - component: {fileID: 2824782266927686891}
   - component: {fileID: 6834748673897349497}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -243,7 +264,7 @@ MonoBehaviour:
   m_SpotIESCutoffPercent: 100
   m_LightDimmer: 1
   m_VolumetricDimmer: 1
-  m_FadeDistance: 10
+  m_FadeDistance: 30
   m_VolumetricFadeDistance: 10
   m_AffectDiffuse: 1
   m_AffectSpecular: 1

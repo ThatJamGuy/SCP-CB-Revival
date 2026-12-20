@@ -26,7 +26,8 @@ public class SCP_106_New : MonoBehaviour {
     private const float EXTEND_CHASE_DIST_SQR = EXTEND_CHASE_DIST * EXTEND_CHASE_DIST;
 
     [Header("Behavior")]
-    [SerializeField] private float chaseDuration;
+    [SerializeField] private float minChaseDuration;
+    [SerializeField] private float chaseExtendTime;
     [SerializeField] private float catchUpDistance;
     [SerializeField] private float catchUpBehindDistance = 2f;
     [SerializeField] private float catchUpRetryDelay = 1f;
@@ -138,10 +139,12 @@ public class SCP_106_New : MonoBehaviour {
             sqrDistanceToTarget = (activeTarget.position - transform.position).sqrMagnitude;
         }
 
-        // If SCP-106 is close to the player (<= 20) and the chase time is up reset it
+        // When the chase timer reaches the minimum chase duration (65 seconds)
+        // if the target is still within the extend distance (15) subtract the elapsed time by chaseExtendTime
+        // This will ensure the chase goes for at least a minute but extends only a little if necessary
         // Otherwise, if the chase time is up then despawn SCP-106
-        if (elapsedChaseTime >= chaseDuration) {
-            if (sqrDistanceToTarget <= EXTEND_CHASE_DIST_SQR) elapsedChaseTime = 0;
+        if (elapsedChaseTime >= minChaseDuration) {
+            if (sqrDistanceToTarget <= EXTEND_CHASE_DIST_SQR) elapsedChaseTime -= chaseExtendTime;
             else { Despawn(); return; }
         }
 
@@ -241,18 +244,24 @@ public class SCP_106_New : MonoBehaviour {
 
     private void TryStartCatchUp(float now) {
         Vector3 targetPosition = activeTarget.position;
-        Vector3 desiredPosition = targetPosition - activeTarget.forward * catchUpBehindDistance;
+        Vector3 desiredPositionBehind = targetPosition - activeTarget.forward * catchUpBehindDistance;
+        Vector3 desiredPositionForward = targetPosition + activeTarget.forward * 5;
+        Vector3 finalDesiredPos;
 
-        if (!TryFindNavMeshPosition(desiredPosition, targetPosition, out Vector3 validPosition) ||
+        // 50/50 chance SCP-106 will teleport catchUpBehindDistance behind the player or 5 in front
+        if (Random.Range(0, 2) == 0) finalDesiredPos = desiredPositionBehind;
+        else finalDesiredPos = desiredPositionForward;
+
+        catchUpSoundPosition = finalDesiredPos;
+        state = State.CatchingUp;
+        stateEndTime = now + catchUpAnimTime;
+        animator.SetTrigger(CatchUpHash);
+
+        if (!TryFindNavMeshPosition(finalDesiredPos, targetPosition, out Vector3 validPosition) ||
             !CanTeleportAgent(validPosition, targetPosition - validPosition)) {
             nextCatchUpTime = now + catchUpRetryDelay;
             return;
         }
-
-        catchUpSoundPosition = desiredPosition;
-        state = State.CatchingUp;
-        stateEndTime = now + catchUpAnimTime;
-        animator.SetTrigger(CatchUpHash);
 
         // Place a decal on the spot SCP-106 teleported to for some environmental coolness
         Instantiate(despawnGoodPrefab, transform.position, Quaternion.Euler(90f, 0f, 0f));

@@ -48,7 +48,7 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     }
 
     private void Start() {
-        EntitySystem.Instance.cached049Entity.disabled = !lczUnlocked;
+        //EntitySystem.Instance.cached049Entity.disabled = !lczUnlocked;
     }
 
     private void OnDestroy() {
@@ -163,9 +163,5 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
         saveData.lczUnlocked = lczUnlocked;
         saveData.event049Triggered = event049Triggered;
         saveData.enteredNukeRoom = nukeRoomEntered;
-    }
-
-    public void DebugDispalyZone() {
-        Debug.Log("Current estimated zone: " + currentZone);
     }
 }

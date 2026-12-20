@@ -252,6 +252,7 @@ public class EntitySystem : MonoBehaviour {
             }
         }
 
+        //Debug.Log("<color=yellow>Could not find a valid spawn point for SCP-106 this iteration.</color>");
         return false;
     }
 

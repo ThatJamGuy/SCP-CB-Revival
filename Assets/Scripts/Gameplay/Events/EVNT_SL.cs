@@ -31,8 +31,9 @@ public class EVNT_SL : MonoBehaviour {
     public void TempSpawn049() {
         if (RevivalSessionEngine.event049Triggered || !RevivalSessionEngine.lczUnlocked) return;
 
-        EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached049Entity, temp049Spawn);
-        EntitySystem.Instance.cached049Entity.disabled = false;
+        EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached173Entity, temp049Spawn);
+        //EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached049Entity, temp049Spawn);
+        //EntitySystem.Instance.cached049Entity.disabled = false;
 
         upDoor.isBroken = true;
         downDoor.isBroken = true;
@@ -45,7 +46,7 @@ public class EVNT_SL : MonoBehaviour {
         if (RevivalSessionEngine.lczUnlocked == false) {
             RevivalSessionEngine.lczUnlocked = true;
             RevivalSessionEngine.event049Triggered = true;
-            EntitySystem.Instance.cached049Entity.disabled = false;
+            //EntitySystem.Instance.cached049Entity.disabled = false;
             Debug.Log("<color=#00ffff>Light Containment Zone lockdown has been lifted.</color>");
         }
 

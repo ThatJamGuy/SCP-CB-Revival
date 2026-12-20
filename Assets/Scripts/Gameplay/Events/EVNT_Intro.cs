@@ -117,6 +117,7 @@ public class EVNT_Intro : MonoBehaviour {
 
         if (!skipIntro) {
             RevivalSessionEngine.SetZone(0, true, false);
+            MusicManager.Instance.StopAllMusic();
             RevivalRuntimeEngine.Instance.ChangeDiscordStatus("In the intro sequence");
             MenuManager.Instance.disableMenuToggling = true;
             EntitySystem.Instance.cached106Entity.disabled = true;
