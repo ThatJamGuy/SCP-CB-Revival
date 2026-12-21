@@ -148,6 +148,14 @@ public class SCP_106_New : MonoBehaviour {
             else { Despawn(); return; }
         }
 
+        // If the player is the target and he's already dead at any point in the chase
+        // consider him captured and move on with our life (despawn)
+        if (activeTarget == Player.Instance.transform && Player.Instance.isDead) {
+            currentTargetCaptured = true;
+            Despawn();
+            return;
+        }
+
         UpdateLaugh(now);
 
         switch (state) {
@@ -416,14 +424,6 @@ public class SCP_106_New : MonoBehaviour {
     public void AttackTargetCheck() {
         if (activeTarget == null || state != State.Attacking) return;
         if (sqrDistanceToTarget > attackRangeSqr) return;
-
-        // If the player is the target and he's already dead when attempting to attack
-        // consider him captured and move on with our life (despawn)
-        if (activeTarget == Player.Instance.transform && Player.Instance.isDead) {
-            currentTargetCaptured = true;
-            Despawn();
-            return;
-        }
 
         // Looks like SCP-106 is the one to kill the player,
         // so trigger the capture sound and call KillPlayer();

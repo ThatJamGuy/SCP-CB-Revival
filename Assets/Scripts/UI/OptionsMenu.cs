@@ -9,10 +9,14 @@ using UnityEngine.UI;
 /// Heavily Canvas based (Lot's of references to UI Objects)
 /// </summary>
 public class OptionsMenu : MonoBehaviour {
+    // singleton fella
     public static OptionsMenu Instance { get; private set; }
+
+    // homies for the RemoteSettingsLoader
     public static UnityEvent<int> OnMinorGraphicsChanged = new UnityEvent<int>();
     public static UnityEvent<int> OnMajorGraphicsChanged = new UnityEvent<int>();
     public static UnityEvent<float> OnBrightnessChanged = new UnityEvent<float>();
+    public static UnityEvent<bool> OnFogChanged = new UnityEvent<bool>();
     public static UnityEvent<bool> OnBloomChanged = new UnityEvent<bool>();
     public static UnityEvent<bool> OnSSRChanged = new UnityEvent<bool>();
     public static UnityEvent<bool> OnSSAOChanged = new UnityEvent<bool>();
@@ -29,6 +33,7 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private TMP_Dropdown shadowQualityDropdown;
     [SerializeField] private Slider brightnessSlider;
     [SerializeField] private TextMeshProUGUI brightnessText;
+    [SerializeField] private Toggle fogToggle;
     [SerializeField] private Toggle bloomToggle;
     [SerializeField] private Toggle ssrToggle;
     [SerializeField] private Toggle ssaoToggle;
@@ -110,6 +115,7 @@ public class OptionsMenu : MonoBehaviour {
         antiAliasingDropdown.SetValueWithoutNotify(localSettings.antiAliasingMode);
         shadowQualityDropdown.SetValueWithoutNotify(localSettings.shadowQualityMode);
         brightnessSlider.SetValueWithoutNotify((localSettings.brightness * 25f) + 50f);
+        fogToggle.SetIsOnWithoutNotify(localSettings.enableFog);
         bloomToggle.SetIsOnWithoutNotify(localSettings.enableBloom);
         ssrToggle.SetIsOnWithoutNotify(localSettings.enableSSR);
         ssaoToggle.SetIsOnWithoutNotify(localSettings.enableSSAO);
@@ -246,10 +252,12 @@ public class OptionsMenu : MonoBehaviour {
     // NOTE: Specifically for things NOT slider related to prevent constant updates!
     // Tis why the brightness setting is it's own ApplyBrightness() method
     public void ApplyVFXSettings() {
+        localSettings.enableFog = fogToggle.isOn;
         localSettings.enableBloom = bloomToggle.isOn;
         localSettings.enableSSR = ssrToggle.isOn;
         localSettings.enableSSAO = ssaoToggle.isOn;
 
+        OnFogChanged.Invoke(localSettings.enableFog);
         OnBloomChanged.Invoke(localSettings.enableBloom);
         OnSSRChanged.Invoke(localSettings.enableSSR);
         OnSSAOChanged.Invoke(localSettings.enableSSAO);

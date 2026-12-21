@@ -12,6 +12,7 @@ public class SettingsData {
     public bool vSync = true;
     public int frameLimit = 60;
     public float brightness = 0; // 0 (50 on slider) - Default factory brightness (What I see when making the game)
+    public bool enableFog = true;
     public bool enableBloom = true;
     public bool enableSSR = true;
     public bool enableSSAO = false;

@@ -31,7 +31,7 @@ public class EVNT_SL : MonoBehaviour {
     public void TempSpawn049() {
         if (RevivalSessionEngine.event049Triggered || !RevivalSessionEngine.lczUnlocked) return;
 
-        EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached173Entity, temp049Spawn);
+        //EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached173Entity, temp049Spawn);
         //EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached049Entity, temp049Spawn);
         //EntitySystem.Instance.cached049Entity.disabled = false;
 

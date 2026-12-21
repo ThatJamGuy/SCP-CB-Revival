@@ -7,13 +7,14 @@ using UnityEngine.Rendering.HighDefinition;
 /// IE. Allows the camera to adjust it's anti-aliasing mode on start by loading data from the save file if it exists.
 /// </summary>
 public class RemoteSettingsLoader : MonoBehaviour {
-    private enum SettingPreset { AntiAliasing, ShadowQuality, Brightness, Bloom, SSR, SSAO };
+    private enum SettingPreset { AntiAliasing, ShadowQuality, Brightness, Fog, Bloom, SSR, SSAO };
 
     [SerializeField] private SettingPreset[] settingToRetreive;
 
     private HDAdditionalCameraData playerCameraData;
     private HDAdditionalLightData lightData;
     private ColorAdjustments colAdj;
+    private Fog fog;
     private Bloom bloom;
     private ScreenSpaceReflection ssr;
     private ScreenSpaceAmbientOcclusion ssao;
@@ -32,6 +33,7 @@ public class RemoteSettingsLoader : MonoBehaviour {
                     lightData = GetComponent<HDAdditionalLightData>();
                     break;
                 case SettingPreset.Brightness:
+                case SettingPreset.Fog:
                 case SettingPreset.Bloom:
                 case SettingPreset.SSR:
                 case SettingPreset.SSAO:
@@ -58,6 +60,9 @@ public class RemoteSettingsLoader : MonoBehaviour {
                     case SettingPreset.Brightness:
                         UpdateBrightness(RevivalRuntimeEngine.SettingsData.brightness);
                         break;
+                    case SettingPreset.Fog:
+                        UpdateFog(RevivalRuntimeEngine.SettingsData.enableFog);
+                        break;
                     case SettingPreset.Bloom:
                         UpdateBloom(RevivalRuntimeEngine.SettingsData.enableBloom);
                         break;
@@ -74,6 +79,7 @@ public class RemoteSettingsLoader : MonoBehaviour {
         OptionsMenu.OnMinorGraphicsChanged.AddListener(UpdateAntiAliasing);
         OptionsMenu.OnMajorGraphicsChanged.AddListener(UpdateShadowQuality);
         OptionsMenu.OnBrightnessChanged.AddListener(UpdateBrightness);
+        OptionsMenu.OnFogChanged.AddListener(UpdateFog);
         OptionsMenu.OnBloomChanged.AddListener(UpdateBloom);
         OptionsMenu.OnSSRChanged.AddListener(UpdateSSR);
         OptionsMenu.OnSSAOChanged.AddListener(UpdateSSAO);
@@ -83,6 +89,7 @@ public class RemoteSettingsLoader : MonoBehaviour {
         OptionsMenu.OnMinorGraphicsChanged.RemoveListener(UpdateAntiAliasing);
         OptionsMenu.OnMajorGraphicsChanged.RemoveListener(UpdateShadowQuality);
         OptionsMenu.OnBrightnessChanged.RemoveListener(UpdateBrightness);
+        OptionsMenu.OnFogChanged.RemoveListener(UpdateFog);
         OptionsMenu.OnBloomChanged.RemoveListener(UpdateBloom);
         OptionsMenu.OnSSRChanged.RemoveListener(UpdateSSR);
         OptionsMenu.OnSSAOChanged.RemoveListener(UpdateSSAO);
@@ -100,6 +107,7 @@ public class RemoteSettingsLoader : MonoBehaviour {
         if (volume == null || volume.profile == null) return;
 
         volume.profile.TryGet(out colAdj);
+        volume.profile.TryGet(out fog);
         volume.profile.TryGet(out bloom);
         volume.profile.TryGet(out ssr);
         volume.profile.TryGet(out ssao);
@@ -134,6 +142,10 @@ public class RemoteSettingsLoader : MonoBehaviour {
 
     private void UpdateBrightness(float value) {
         if (colAdj != null) colAdj.postExposure.value = value;
+    }
+
+    private void UpdateFog(bool enabled) {
+        if (fog != null) fog.active = enabled;
     }
 
     // Turns out bloom wasn't doing much, so using the intensity value at 0
