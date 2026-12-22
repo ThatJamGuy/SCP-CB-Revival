@@ -26,7 +26,7 @@ public class SettingsData {
     // General
     public float mouseSensitivity = 25f;
     public float mouseSmoothing = 85f;
-    public int lang = 0; // With what I know so far about Unity localalization it will default to the system language
+    public int lang = -1; // Edit: nvmd it's in alphabetical order so I'm setting this to -1 now
 
     // Advanced
     public bool consoleEnabled = false;

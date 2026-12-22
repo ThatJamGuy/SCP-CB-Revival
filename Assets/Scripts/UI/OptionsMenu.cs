@@ -190,25 +190,44 @@ public class OptionsMenu : MonoBehaviour {
         windowModeDropdown.AddOptions(options);
     }
 
-    // PURPOSE: Populates the language dropdown automatically based on available locales
-    // Also I think it's funny because Init is easier to type than initialize but it sounds so british
-    // NOTE: WILL CAUSE AN ERROR WHEN THE DEFAULT LANGUAGE IS ANYTHING OTHER THAN ENGLISH FOR SOME REASON
-    // BUT IT DOESN'T SEEM TO BREAK THE LOCALIZATION FUNCTIONALITY SO TOO BAD
+    // haha init like british hahaahah im gonna get stabbed
     private void PopulateAndInitLangDropdown() {
+        // Once we're all good with init on the localization settings set up the dropdown
+        LocalizationSettings.InitializationOperation.Completed += _ => SetUpLangDropdown();
+    }
+
+    // PURPOSE: Gee I wonder what this does other than be a fat piece of work
+    private void SetUpLangDropdown() {
+        if (this == null) return;
+
+        // Get available locales and if there are none then give up
         List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
+        int count = locales.Count;
+        if (count == 0) return;
 
-        langDropdown.ClearOptions();
-
-        // Add each found locale to the dropdown
-        foreach (Locale locale in locales) {
-            langDropdown.options.Add(new TMP_Dropdown.OptionData(locale.LocaleName));
+        // Create an options list the size of the # of available locales and fill it with them
+        List<TMP_Dropdown.OptionData> options = new List<TMP_Dropdown.OptionData>(count);
+        for (int i = 0; i < count; i++) {
+            options.Add(new TMP_Dropdown.OptionData(locales[i].LocaleName));
         }
 
-        // Subscribe the selected locale to this dropdown so it updates automatically
+        // Refresh and add the options
+        langDropdown.ClearOptions();
+        langDropdown.AddOptions(options);
+
+        int index = localSettings.lang;
+        bool needsDefault = (uint)index >= (uint)count;
+        if (needsDefault) index = GetDefaultLocaleIndex(locales);
+
+        langDropdown.SetValueWithoutNotify(index);
+        langDropdown.RefreshShownValue();
+        LocalizationSettings.SelectedLocale = locales[index];
         langDropdown.onValueChanged.AddListener(i => LocalizationSettings.SelectedLocale = locales[i]);
 
-        // Set the default value to the one in the settings file (0 by default)
-        langDropdown.value = localSettings.lang;
+        if (needsDefault) {
+            localSettings.lang = index;
+            RevivalRuntimeEngine.SaveSettingsData();
+        }
     }
 
     // PURPOSE: What do you think
@@ -216,6 +235,46 @@ public class OptionsMenu : MonoBehaviour {
         brightnessText.text = brightnessSlider.value.ToString();
         lookSensText.text = lookSensSlider.value.ToString();
         lookSmoothText.text = lookSmoothSlider.value.ToString();
+    }
+
+    // PURPOSE: Get your computers language so that can be used as the default
+    // and if it can't get that for whatever reason use english instead
+    private static int GetDefaultLocaleIndex(List<Locale> locales) {
+        LocaleIdentifier system = Application.systemLanguage;
+
+        int index = GetLocaleFromCode(locales, system.Code);
+        if (index < 0) index = GetLocaleFromCode(locales, "en");
+        return index < 0 ? 0 : index;
+    }
+
+    // PURPOSE: Attempt to retrieve a language from locales based on a string
+    // Also I just fucking hate this
+    private static int GetLocaleFromCode(List<Locale> locales, string code) {
+        if (string.IsNullOrEmpty(code)) return -1;
+
+        int langMatch = -1;
+        int langLength = GetLangLength(code);
+
+        for (int i = 0; i < locales.Count; i++) {
+            string other = locales[i].Identifier.Code;
+
+            // If an exact match for the locale that is being looked for is found then return that
+            if (string.Equals(other, code, System.StringComparison.OrdinalIgnoreCase)) return i;
+
+            // Otherwise remember the first language match and return that one instead
+            if (langMatch < 0 && GetLangLength(other) == langLength
+                && string.Compare(other, 0, code, 0, langLength, System.StringComparison.OrdinalIgnoreCase) == 0) {
+                langMatch = i;
+            }
+        }
+
+        return langMatch;
+    }
+
+    // PURPOSE: Get's the total length of a language without the hyphon in it
+    private static int GetLangLength(string code) {
+        int hyphon = code.IndexOf('-');
+        return hyphon < 0 ? code.Length : hyphon;
     }
 
     #endregion
