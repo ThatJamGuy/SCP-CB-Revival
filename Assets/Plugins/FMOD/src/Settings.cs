@@ -6,6 +6,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine.Serialization;
 using System.Runtime.CompilerServices;
+using Unity.Scripting.LifecycleManagement;
+
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.Build;
@@ -91,6 +93,7 @@ namespace FMODUnity
     // This class stores all of the FMOD for Unity cross-platform settings, as well as a collection
     // of Platform objects that hold the platform-specific settings. The Platform objects are stored
     // in the same asset as the Settings object using AssetDatabase.AddObjectToAsset.
+    [NoAutoStaticsCleanup]
     public class Settings : ScriptableObject
     {
 #if UNITY_EDITOR
@@ -103,6 +106,7 @@ namespace FMODUnity
 
         private static Settings instance = null;
         private static IEditorSettings editorSettings = null;
+
         private static bool isInitializing = false;
 
         [SerializeField]
@@ -610,8 +614,24 @@ namespace FMODUnity
 
             PopulatePlatformsFromAsset();
 
-            DefaultPlatform = Platforms.FirstOrDefault(platform => platform is PlatformDefault);
-            PlayInEditorPlatform = Platforms.FirstOrDefault(platform => platform is PlatformPlayInEditor);
+            DefaultPlatform = null;
+            foreach (Platform platform in Platforms)
+            {
+                if (platform is PlatformDefault)
+                {
+                    DefaultPlatform = platform;
+                    break;
+                }
+            }
+            PlayInEditorPlatform = null;
+            foreach (Platform platform in Platforms)
+            {
+                if (platform is PlatformPlayInEditor)
+                {
+                    PlayInEditorPlatform = platform;
+                    break;
+                }
+            }
 
 #if UNITY_EDITOR
             if (editorSettings != null)

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -102,6 +103,7 @@ namespace FMODUnity
             }
         }
 
+        [NoAutoStaticsCleanup]
         private static OutputType[] sValidOutputTypes = {
            new OutputType() { displayName = "JavaScript webaudio output", outputType = FMOD.OUTPUTTYPE.WEBAUDIO },
         };

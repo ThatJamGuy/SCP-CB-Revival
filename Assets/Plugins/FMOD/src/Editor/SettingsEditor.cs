@@ -8,6 +8,7 @@ using System.IO;
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_6000_2_OR_NEWER
 using TreeView = UnityEditor.IMGUI.Controls.TreeView<int>;
@@ -18,6 +19,7 @@ using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
 namespace FMODUnity
 {
     [CustomEditor(typeof(Settings))]
+    [NoAutoStaticsCleanup]
     public class SettingsEditor : Editor
     {
         private static readonly string[] ToggleDisplay = new string[] { L10n.Tr("Disabled"), L10n.Tr("Enabled"), L10n.Tr("Development Build Only"), };
@@ -1922,6 +1924,7 @@ namespace FMODUnity
             }
         }
 
+        [NoAutoStaticsCleanup]
         private class PlatformsView : TreeView
         {
             private const float RowPadding = 2;

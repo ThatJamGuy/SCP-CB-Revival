@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
@@ -26,7 +27,15 @@ namespace FMODUnity
 #if UNITY_PHYSICS2D_EXIST
         private Rigidbody2D rigidBody2D;
 #endif
+
+        [NoAutoStaticsCleanup]
         private static List<StudioListener> listeners = new List<StudioListener>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void OnBeforeSceneLoad()
+        {
+            listeners = new List<StudioListener>();
+        }
 
         private string objectName = null;
 

@@ -138,7 +138,7 @@ namespace FMODUnity
 
             if (!isConnected)
             {
-                this.ShowNotification(new GUIContent("FMOD Studio not running"));
+                this.ShowNotification(new GUIContent("Failed to connect to an \nFMOD Studio instance.\n\nIn FMOD Studio the scripting server may be \ndisabled under \nPreferences -> Interface -> Scripting Server\nOr Studio may be closed."));
                 return;
             }
 

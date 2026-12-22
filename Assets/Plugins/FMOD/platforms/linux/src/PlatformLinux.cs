@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -81,7 +82,14 @@ namespace FMODUnity
 
         internal override string GetPluginPath(string pluginName)
         {
-            return string.Format("{0}/lib{1}.so", GetPluginBasePath(), pluginName);
+            string pluginPath = string.Format("{0}/{1}/lib{2}.so", GetPluginBasePath(), RuntimeUtils.GetPluginArchitectureFolder(), pluginName);
+#if !UNITY_6000_5_OR_NEWER
+            if (!System.IO.File.Exists(pluginPath))
+            {
+                pluginPath = string.Format("{0}/lib{1}.so", GetPluginBasePath(), pluginName);
+            }
+#endif
+            return pluginPath;
         }
 
 #if UNITY_EDITOR
@@ -93,6 +101,7 @@ namespace FMODUnity
             }
         }
 
+        [NoAutoStaticsCleanup]
         private static OutputType[] sValidOutputTypes = {
            new OutputType() { displayName = "Pulse Audio", outputType = FMOD.OUTPUTTYPE.PULSEAUDIO },
            new OutputType() { displayName = "Advanced Linux Sound Architecture", outputType = FMOD.OUTPUTTYPE.ALSA },
@@ -101,6 +110,7 @@ namespace FMODUnity
 
         internal override List<CodecChannelCount> DefaultCodecChannels { get { return staticCodecChannels; } }
 
+        [NoAutoStaticsCleanup]
         private static List<CodecChannelCount> staticCodecChannels = new List<CodecChannelCount>()
         {
             new CodecChannelCount { format = CodecType.FADPCM, channels = 0 },

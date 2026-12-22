@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_URP_EXIST
 using UnityEngine.Rendering.Universal;
@@ -23,11 +24,14 @@ using UnityEditor;
 namespace FMODUnity
 {
     [AddComponentMenu("")]
-    public class RuntimeManager : MonoBehaviour
+    public partial class RuntimeManager : MonoBehaviour
     {
         public const string BankStubPrefix = "bank stub:";
 
+        [AutoStaticsCleanup]
         private static SystemNotInitializedException initException = null;
+
+        [AutoStaticsCleanup]
         private static RuntimeManager instance;
 
         private Platform currentPlatform;
@@ -62,8 +66,13 @@ namespace FMODUnity
 
         private int loadingBanksRef = 0;
 
+        [NoAutoStaticsCleanup]
         private static byte[] masterBusPrefix;
+
+        [NoAutoStaticsCleanup]
         private static byte[] eventSet3DAttributes;
+
+        [NoAutoStaticsCleanup]
         private static byte[] systemGetBus;
 
         // Arbitrary value to ensure no collisions with any user windows
@@ -88,6 +97,13 @@ namespace FMODUnity
             systemGetBus = encoding.GetBytes("System::getBus");
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void OnBeforeSceneLoad()
+        {
+            initException = null;
+
+            instance = null;
+        }
 
         public static bool IsMuted
         {
@@ -310,7 +326,7 @@ namespace FMODUnity
 
             currentPlatform.PreSystemCreate(CheckInitResult);
 
-            #if UNITY_EDITOR || DEVELOPMENT_BUILD
+            #if UNITY_EDITOR || DEBUG
             debugCallback = new FMOD.DEBUG_CALLBACK(DEBUG_CALLBACK);
             result = FMOD.Debug.Initialize(fmodSettings.LoggingLevel, FMOD.DEBUG_MODE.CALLBACK, debugCallback, null);
             if(result == FMOD.RESULT.ERR_UNSUPPORTED)
@@ -745,7 +761,7 @@ retry:
                     debugDisplayString.Append("%\n");
 
                     int currentAlloc, maxAlloc;
-                    FMOD.Memory.GetStats(out currentAlloc, out maxAlloc);
+                    FMOD.Memory.GetStats(out currentAlloc, out maxAlloc, false);
                     debugDisplayString.Append("MEMORY: cur = ");
                     debugDisplayString.Append(currentAlloc >> 20);
                     debugDisplayString.Append("MB, max = ");
@@ -826,7 +842,7 @@ retry:
 
         private void HandlePlayModeStateChange(PlayModeStateChange state)
         {
-            if (state == PlayModeStateChange.ExitingEditMode || state == PlayModeStateChange.EnteredEditMode)
+            if (state == PlayModeStateChange.ExitingEditMode || state == PlayModeStateChange.EnteredEditMode || state == PlayModeStateChange.ExitingPlayMode)
             {
                 if (state == PlayModeStateChange.ExitingEditMode && EditorSettings.enterPlayModeOptionsEnabled &&
                     (EditorSettings.enterPlayModeOptions | EnterPlayModeOptions.DisableDomainReload) != 0)

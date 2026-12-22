@@ -18,12 +18,14 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using FMODUnity;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnityResonance
 {
     /// This is the main Resonance Audio class that communicates with the FMOD Unity integration. Native
     /// functions of the system can only be called through this class to preserve the internal system
     /// functionality.
+    [NoAutoStaticsCleanup]
     public static class FmodResonanceAudio
     {
         /// Maximum allowed gain value in decibels.

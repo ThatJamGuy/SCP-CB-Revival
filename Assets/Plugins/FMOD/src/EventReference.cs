@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
@@ -14,6 +15,7 @@ namespace FMODUnity
 #endif
         public string Path;
 
+        [NoAutoStaticsCleanup]
         public static Func<string, FMOD.GUID> GuidLookupDelegate;
 
         public override string ToString()

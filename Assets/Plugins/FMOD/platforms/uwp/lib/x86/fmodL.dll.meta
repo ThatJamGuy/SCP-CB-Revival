@@ -1,59 +1,50 @@
 fileFormatVersion: 2
 guid: 243e8fba07980f74b8d49ef345dadd64
-timeCreated: 1457408139
-licenseType: Store
 PluginImporter:
+  externalObjects: {}
   serializedVersion: 2
   iconMap: {}
   executionOrder: {}
+  defineConstraints: []
   isPreloaded: 0
+  isOverridable: 0
+  isExplicitlyReferenced: 0
+  validateReferences: 1
   platformData:
-    Android:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    Any:
+  - first:
+      : 
+    second:
       enabled: 0
       settings: {}
-    Editor:
+  - first:
+      : Any
+    second:
       enabled: 0
       settings:
-        CPU: AnyCPU
+        Exclude Android: 1
+        Exclude Editor: 1
+        Exclude Linux64: 1
+        Exclude OSXUniversal: 1
+        Exclude Win: 1
+        Exclude Win64: 1
+        Exclude WindowsStoreApps: 1
+  - first:
+      Editor: Editor
+    second:
+      enabled: 0
+      settings:
         DefaultValueInitialized: true
-        OS: AnyOS
-    Linux:
+  - first:
+      Windows Store Apps: WindowsStoreApps
+    second:
       enabled: 0
       settings:
         CPU: x86
-    Linux64:
-      enabled: 0
-      settings:
-        CPU: x86_64
-    OSXIntel:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    OSXIntel64:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    Win:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    Win64:
-      enabled: 0
-      settings:
-        CPU: AnyCPU
-    WindowsStoreApps:
-      enabled: 1
-      settings:
-        CPU: X86
-        DontProcess: False
+        DontProcess: false
         PlaceholderPath: 
         SDK: UWP
         ScriptingBackend: AnyScriptingBackend
-  userData: 
+userData:
   assetBundleName: 
   assetBundleVariant: 
 AssetOrigin:
@@ -62,4 +53,4 @@ AssetOrigin:
   packageName: FMOD for Unity (2.03)
   packageVersion: 2.03.15
   assetPath: Assets/Plugins/FMOD/platforms/uwp/lib/x86/fmodL.dll
-  uploadId: 1007396
+  uploadId: 1085354

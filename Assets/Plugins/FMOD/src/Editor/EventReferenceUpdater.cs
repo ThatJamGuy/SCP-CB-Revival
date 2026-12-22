@@ -9,9 +9,13 @@ using UnityEditor.Experimental.SceneManagement;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_INPUTSYSTEM_EXIST
 using UnityEngine.InputSystem;
 #endif
+
+using UnityEditorInternal;
+using FMOD;
 
 #if UNITY_6000_2_OR_NEWER
 using TreeView = UnityEditor.IMGUI.Controls.TreeView<int>;
@@ -21,9 +25,10 @@ using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class EventReferenceUpdater : EditorWindow
     {
-        public const string MenuPath = "FMOD/Update Event References";
+        public const string MenuPath = EditorSettings.FMODMenu + "Update Event References";
 
         private const int EventReferenceTransitionVersion = 0x00020200;
 
@@ -32,9 +37,11 @@ namespace FMODUnity
         private static readonly string HelpText =
             string.Format(L10n.Tr("Click Scan to search your project for obsolete event references."));
 
-        private readonly string[] SearchFolders = {
-            "Assets",
-        };
+        private string searchFolder = "Assets";
+        private List<string> searchFolders = new List<string>() { "Assets" };
+        private readonly List<string> displaySearchFolders;
+
+        private ReorderableList searchFoldersView;
 
         private SceneSetup[] sceneSetup;
 
@@ -72,6 +79,11 @@ namespace FMODUnity
         private static GUIContent AssetContent = new GUIContent(L10n.Tr("Asset"));
         private static GUIContent ComponentTypeContent = new GUIContent(L10n.Tr("Component Type"));
         private static GUIContent GameObjectContent = new GUIContent(L10n.Tr("Game Object"));
+
+        private static bool searchPrefabs = true;
+        private static bool searchScenes = true;
+        private static bool searchScriptableObjects = true;
+        private static int nestedObjDepth = 8;
 
         private string ExecuteButtonText()
         {
@@ -206,19 +218,31 @@ namespace FMODUnity
 
         private IEnumerator<string> SearchProject()
         {
-            string[] prefabGuids = AssetDatabase.FindAssets("t:GameObject", SearchFolders);
-            string[] sceneGuids = AssetDatabase.FindAssets("t:Scene", SearchFolders);
-            string[] scriptableObjectGuids =
-                AssetDatabase.FindAssets("t:ScriptableObject", SearchFolders).Distinct().ToArray();
+            IEnumerable<string> results = Enumerable.Empty<string>();
 
-            prefabProgress = new SearchProgress(prefabGuids.Length);
-            sceneProgress = new SearchProgress(sceneGuids.Length);
-            scriptableObjectProgress = new SearchProgress(scriptableObjectGuids.Length);
+            if (searchPrefabs)
+            {
+                string[] prefabGuids = AssetDatabase.FindAssets("t:GameObject", searchFolders.ToArray());
+                results = results.Concat(SearchPrefabs(prefabGuids));
+                prefabProgress = new SearchProgress(prefabGuids.Length);
+            }
 
-            return SearchPrefabs(prefabGuids)
-                .Concat(SearchScriptableObjects(scriptableObjectGuids))
-                .Concat(SearchScenes(sceneGuids))
-                .GetEnumerator();
+            if (searchScenes)
+            {
+                string[] sceneGuids = AssetDatabase.FindAssets("t:Scene", searchFolders.ToArray());
+                results = results.Concat(SearchScenes(sceneGuids));
+                sceneProgress = new SearchProgress(sceneGuids.Length);
+            }
+
+            if (searchScriptableObjects)
+            {
+                string[] scriptableObjectGuids =
+                    AssetDatabase.FindAssets("t:ScriptableObject", searchFolders.ToArray()).Distinct().ToArray();
+                results = results.Concat(SearchScriptableObjects(scriptableObjectGuids));
+                scriptableObjectProgress = new SearchProgress(scriptableObjectGuids.Length);
+            }
+
+            return results.GetEnumerator();
         }
 
         private IEnumerable<string> SearchPrefabs(string[] guids)
@@ -314,7 +338,7 @@ namespace FMODUnity
                     {
                         if (assetIndex < 0)
                         {
-                            assetIndex = AddAsset(AssetType.Scene,  path);
+                            assetIndex = AddAsset(AssetType.Scene, path);
                         }
 
                         task.AssetIndex = assetIndex;
@@ -338,6 +362,23 @@ namespace FMODUnity
 
             foreach (MonoBehaviour behaviour in behaviours)
             {
+                // Early bail in case MonoBehaviour is invalid e.g. empty script
+                if (behaviour == null)
+                {
+                    continue;
+                }
+
+                // If this component is part of a prefab instance in a scene, skip it unless
+                // it actually has overrides. The source prefab asset will be scanned separately.
+                if (PrefabUtility.IsPartOfPrefabInstance(behaviour))
+                {
+                    UnityEngine.Object source = PrefabUtility.GetCorrespondingObjectFromSource(behaviour);
+                    PropertyModification[] modifications = PrefabUtility.GetPropertyModifications(behaviour);
+                    bool hasOverrides = modifications != null && modifications.Any(m => m.target == source);
+                    if (!hasOverrides)
+                        continue;
+                }
+
                 int componentIndex = -1;
 
                 foreach (Task task in GetUpdateTasks(behaviour))
@@ -523,8 +564,16 @@ namespace FMODUnity
 
         private static readonly Assembly SystemAssembly = typeof(object).Assembly;
 
-        private static IEnumerable<Task> GetGenericUpdateTasks(object target, string subObjectPath = null, IEnumerable<object> parents = null)
+        private static IEnumerable<Task> GetGenericUpdateTasks(object target, string subObjectPath = null, HashSet<object> visitedSet = null, int depth = 0)
         {
+            if (depth > nestedObjDepth)
+                yield break;
+
+            if (visitedSet == null)
+                visitedSet = new HashSet<object>(ReferenceEqualityComparer.Instance);
+            if (!target.GetType().IsValueType && !visitedSet.Add(target))
+                yield break;
+
             Type targetType = target.GetType();
             FieldInfo[] fields = targetType.GetFields(DefaultBindingFlags);
 
@@ -555,7 +604,7 @@ namespace FMODUnity
             int initialOldFieldCount = oldFields.Count;
 
             // Remove empty [EventRef] fields
-            for (int i = 0; i < oldFields.Count; )
+            for (int i = 0; i < oldFields.Count;)
             {
                 FieldInfo oldField = oldFields[i];
 
@@ -591,7 +640,7 @@ namespace FMODUnity
 
             // Handle [EventRef] fields with MigrateTo set
 #pragma warning disable 0618 // Suppress a warning about using the obsolete EventRefAttribute class
-            for (int i = 0; i < oldFields.Count; )
+            for (int i = 0; i < oldFields.Count;)
             {
                 FieldInfo oldField = oldFields[i];
 
@@ -679,12 +728,7 @@ namespace FMODUnity
             // Check sub-object fields
             if (subObjectFields.Any())
             {
-                if (parents == null)
-                {
-                    parents = Enumerable.Empty<object>();
-                }
 
-                parents = parents.Append(target);
 
                 foreach (FieldInfo subObjectField in subObjectFields)
                 {
@@ -694,7 +738,7 @@ namespace FMODUnity
                         continue;
                     }
 
-                    if (subObjectField.FieldType.IsValueType || !parents.Contains(value))
+                    if (subObjectField.FieldType.IsValueType || !visitedSet.Contains(value))
                     {
                         if (value is System.Collections.IEnumerable && !(value is string))
                         {
@@ -711,7 +755,7 @@ namespace FMODUnity
                                 continue;
                             }
 
-                            for (;;)
+                            for (; ; )
                             {
                                 object item = null;
                                 try
@@ -726,10 +770,10 @@ namespace FMODUnity
                                 {
                                     break;
                                 }
-                                if (item != null && !item.GetType().IsPrimitive && !parents.Contains(item)
+                                if (item != null && !item.GetType().IsPrimitive && !visitedSet.Contains(item)
                                     && item.GetType().Namespace != "UnityEngine.InputSystem")
                                 {
-                                    foreach (Task t in GetGenericUpdateTasks(item, FieldPath(subObjectPath, subObjectField.Name, index), parents))
+                                    foreach (Task t in GetGenericUpdateTasks(item, FieldPath(subObjectPath, subObjectField.Name, index), visitedSet, depth + 1))
                                     {
                                         yield return t;
                                     }
@@ -739,7 +783,7 @@ namespace FMODUnity
                         }
                         else
                         {
-                            foreach (Task t in GetGenericUpdateTasks(value, FieldPath(subObjectPath, subObjectField.Name), parents))
+                            foreach (Task t in GetGenericUpdateTasks(value, FieldPath(subObjectPath, subObjectField.Name), visitedSet, depth + 1))
                             {
                                 yield return t;
                             }
@@ -803,6 +847,15 @@ namespace FMODUnity
             }
         }
 
+        [NoAutoStaticsCleanup]
+        internal sealed class ReferenceEqualityComparer : System.Collections.Generic.IEqualityComparer<object>
+        {
+            public static readonly ReferenceEqualityComparer Instance = new ReferenceEqualityComparer();
+            private ReferenceEqualityComparer() { }
+            public new bool Equals(object x, object y) => ReferenceEquals(x, y);
+            public int GetHashCode(object obj) => System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(obj);
+        }
+
         private enum EnableState
         {
             Enabled,
@@ -828,6 +881,7 @@ namespace FMODUnity
         }
 
         [Serializable]
+        [NoAutoStaticsCleanup]
         private class Task
         {
             public bool Enabled = true;
@@ -1004,7 +1058,8 @@ namespace FMODUnity
                 ExecuteDelegate Execute,
                 ManualInstructionsDelegate ManualInstructions = null)
             {
-                Implementations[(int)type] = new Delegates() {
+                Implementations[(int)type] = new Delegates()
+                {
                     Description = Description,
                     IsValid = IsValid,
                     Execute = Execute,
@@ -1722,7 +1777,8 @@ namespace FMODUnity
 
         private int AddAsset(AssetType type, string path)
         {
-            Asset asset = new Asset() {
+            Asset asset = new Asset()
+            {
                 Type = type,
                 Path = path,
             };
@@ -1736,7 +1792,8 @@ namespace FMODUnity
         {
             MonoScript script = MonoScript.FromMonoBehaviour(behaviour);
 
-            Component component = new Component() {
+            Component component = new Component()
+            {
                 GameObjectID = GlobalObjectId.GetGlobalObjectIdSlow(behaviour.gameObject),
                 Type = behaviour.GetType().Name,
                 Path = EditorUtils.GameObjectPath(behaviour, root),
@@ -1752,7 +1809,8 @@ namespace FMODUnity
         {
             MonoScript script = MonoScript.FromScriptableObject(scriptableObject);
 
-            Component component = new Component() {
+            Component component = new Component()
+            {
                 Type = scriptableObject.GetType().Name,
                 ScriptPath = AssetDatabase.GetAssetPath(script),
             };
@@ -1800,6 +1858,8 @@ namespace FMODUnity
             taskView.taskDoubleClicked += OnTaskDoubleClicked;
             taskView.taskEnableStateChanged += OnTaskEnableStateChanged;
             taskView.assetEnableStateChanged += ApplyAssetEnableStateToTasks;
+
+            searchFoldersView = new ReorderableList(searchFolders);
 
             EditorApplication.update += UpdateProcessing;
         }
@@ -1888,6 +1948,7 @@ namespace FMODUnity
             UpdateExecutableTaskCount();
         }
 
+        [NoAutoStaticsCleanup]
         private class Styles
         {
             public static GUIStyle RichText;
@@ -1909,6 +1970,7 @@ namespace FMODUnity
             }
         }
 
+        [NoAutoStaticsCleanup]
         private class Icons
         {
             public static Texture2D Scene;
@@ -1976,119 +2038,219 @@ namespace FMODUnity
             status = new GUIContent(text, EditorGUIUtility.IconContent("console.infoicon.sml").image);
         }
 
+        private class ReorderableList : UnityEditorInternal.ReorderableList
+        {
+            private const float ElementPadding = 2;
+            public ReorderableList(List<string> list)
+                : base(list, list.GetType(), true, false, false, true)
+            {
+                headerHeight = 3;
+                elementHeight = EditorGUIUtility.singleLineHeight + ElementPadding;
+                drawElementCallback = DrawElement;
+            }
+            public void DrawLayout()
+            {
+                Rect rect = EditorGUILayout.GetControlRect(false, GetHeight());
+                rect = EditorGUI.IndentedRect(rect);
+                DoList(rect);
+            }
+            private void DrawElement(Rect rect, int index, bool active, bool focused)
+            {
+                using (new NoIndentScope())
+                {
+                    rect.height -= ElementPadding;
+                    EditorGUI.LabelField(rect, list[index].ToString(), EditorStyles.textField);
+                }
+            }
+        }
+
         private void OnGUI()
         {
             Styles.Affirm();
 
             float buttonHeight = EditorGUIUtility.singleLineHeight * 2;
 
-            // Task List
-            using (var scope = new EditorGUILayout.VerticalScope(GUILayout.ExpandHeight(true)))
-            {
-                taskView.DrawLayout(scope.rect);
-            }
-
-            // Selected Task
-            if (selectedTask != null)
-            {
-                Asset asset = assets[selectedTask.AssetIndex];
-                Component component = components[selectedTask.ComponentIndex];
-
-                DrawSelectableLabel(selectedTask.PlainDescription(), EditorStyles.wordWrappedLabel);
-
-                using (new EditorGUI.IndentLevelScope())
-                {
-                    EditorGUILayout.LabelField(AssetContent,
-                        new GUIContent(asset.Path, Icons.GetAssetIcon(asset.Type)));
-                    EditorGUILayout.LabelField(ComponentTypeContent,
-                        new GUIContent(component.Type, Icons.GetComponentIcon(component)));
-
-                    if (!string.IsNullOrEmpty(component.Path))
-                    {
-                        EditorGUILayout.LabelField(GameObjectContent, new GUIContent(component.Path, Icons.GameObject));
-                    }
-
-                    if (selectedTask.IsManual())
-                    {
-                        Rect buttonsRect = EditorGUILayout.GetControlRect(false, buttonHeight);
-                        buttonsRect = EditorGUI.IndentedRect(buttonsRect);
-
-                        GUIContent openScriptContent = new GUIContent(L10n.Tr("Open ") + component.ScriptPath);
-
-                        Rect openScriptRect = buttonsRect;
-                        openScriptRect.width = GUI.skin.button.CalcSize(openScriptContent).x;
-
-                        if (GUI.Button(openScriptRect, openScriptContent))
-                        {
-                            MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(component.ScriptPath);
-                            AssetDatabase.OpenAsset(script);
-                        }
-
-                        GUIContent viewDocumentationContent = new GUIContent(L10n.Tr("View Documentation"));
-
-                        Rect viewDocumentationRect = buttonsRect;
-                        viewDocumentationRect.x = openScriptRect.xMax + GUI.skin.button.margin.left;
-                        viewDocumentationRect.width = GUI.skin.button.CalcSize(viewDocumentationContent).x;
-
-                        if (GUI.Button(viewDocumentationRect, viewDocumentationContent))
-                        {
-                            EditorUtils.OpenOnlineDocumentation("unity", "tools", "manual-tasks");
-                        }
-
-                        using (var scope = new EditorGUILayout.ScrollViewScope(manualDescriptionScrollPosition, GUILayout.Height(100)))
-                        {
-                            manualDescriptionScrollPosition = scope.scrollPosition;
-
-                            DrawSelectableLabel(selectedTask.ManualInstructions(component), EditorStyles.wordWrappedLabel);
-                        }
-                    }
-                    else
-                    {
-                        GUIContent buttonContent = new GUIContent(L10n.Tr("Execute"));
-
-                        Rect buttonRect = EditorGUILayout.GetControlRect(false, buttonHeight);
-                        buttonRect.width = EditorGUIUtility.labelWidth;
-                        buttonRect = EditorGUI.IndentedRect(buttonRect);
-
-                        if (GUI.Button(buttonRect, buttonContent))
-                        {
-                            ExecuteTask(selectedTask, SavePolicy.AskToSave);
-                        }
-                    }
-                }
-            }
-
-            // Status
-            if (IsProcessing)
-            {
-                DrawProgressBar(L10n.Tr("Prefabs"), prefabProgress);
-                DrawProgressBar(L10n.Tr("ScriptableObjects"), scriptableObjectProgress);
-                DrawProgressBar(L10n.Tr("Scenes"), sceneProgress);
-            }
-
-            GUILayout.Label(status, Styles.RichTextBox);
-
-            // Buttons
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button(L10n.Tr("Cancel"), GUILayout.Height(buttonHeight)))
-                {
-                    Cancel();
-                }
 
-                using (new EditorGUI.DisabledScope(IsProcessing))
+                using (new EditorGUILayout.VerticalScope())
                 {
-                    if (GUILayout.Button(L10n.Tr("Scan"), GUILayout.Height(buttonHeight)))
+                    // Task List
+                    using (var scope = new EditorGUILayout.VerticalScope(GUILayout.ExpandHeight(true)))
                     {
-                        BeginSearching();
+                        taskView.DrawLayout(scope.rect);
                     }
 
-                    using (new EditorGUI.DisabledScope(executableTaskCount == 0))
+                    // Status
+                    GUILayout.Label(status, Styles.RichTextBox);
+                    if (IsProcessing)
                     {
-                        if (GUILayout.Button(ExecuteButtonText(), GUILayout.Height(buttonHeight)))
+                        DrawProgressBar(L10n.Tr("Prefabs"), prefabProgress);
+                        DrawProgressBar(L10n.Tr("ScriptableObjects"), scriptableObjectProgress);
+                        DrawProgressBar(L10n.Tr("Scenes"), sceneProgress);
+                    }
+
+                    // Buttons
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        if (GUILayout.Button(L10n.Tr("Cancel"), GUILayout.Height(buttonHeight)))
                         {
-                            BeginExecuting();
+                            Cancel();
                         }
+
+                        using (new EditorGUI.DisabledScope(IsProcessing && searchFolders.Count > 0 || !(searchPrefabs || searchScenes || searchScriptableObjects)))
+                        {
+                            if (GUILayout.Button(L10n.Tr("Scan"), GUILayout.Height(buttonHeight)))
+                            {
+                                BeginSearching();
+                            }
+
+                            using (new EditorGUI.DisabledScope(executableTaskCount == 0))
+                            {
+                                if (GUILayout.Button(ExecuteButtonText(), GUILayout.Height(buttonHeight)))
+                                {
+                                    BeginExecuting();
+                                }
+                            }
+                        }
+                    }
+
+                    // Selected Task
+                    if (selectedTask != null)
+                    {
+                        Asset asset = assets[selectedTask.AssetIndex];
+                        Component component = components[selectedTask.ComponentIndex];
+
+                        DrawSelectableLabel(selectedTask.PlainDescription(), EditorStyles.wordWrappedLabel);
+
+                        using (new EditorGUI.IndentLevelScope())
+                        {
+                            EditorGUILayout.LabelField(AssetContent,
+                                new GUIContent(asset.Path, Icons.GetAssetIcon(asset.Type)));
+                            EditorGUILayout.LabelField(ComponentTypeContent,
+                                new GUIContent(component.Type, Icons.GetComponentIcon(component)));
+
+                            if (!string.IsNullOrEmpty(component.Path))
+                            {
+                                EditorGUILayout.LabelField(GameObjectContent, new GUIContent(component.Path, Icons.GameObject));
+                            }
+
+                            if (selectedTask.IsManual())
+                            {
+                                Rect buttonsRect = EditorGUILayout.GetControlRect(false, buttonHeight);
+                                buttonsRect = EditorGUI.IndentedRect(buttonsRect);
+
+                                GUIContent openScriptContent = new GUIContent(L10n.Tr("Open ") + component.ScriptPath);
+
+                                Rect openScriptRect = buttonsRect;
+                                openScriptRect.width = GUI.skin.button.CalcSize(openScriptContent).x;
+
+                                if (GUI.Button(openScriptRect, openScriptContent))
+                                {
+                                    MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(component.ScriptPath);
+                                    AssetDatabase.OpenAsset(script);
+                                }
+
+                                GUIContent viewDocumentationContent = new GUIContent(L10n.Tr("View Documentation"));
+
+                                Rect viewDocumentationRect = buttonsRect;
+                                viewDocumentationRect.x = openScriptRect.xMax + GUI.skin.button.margin.left;
+                                viewDocumentationRect.width = GUI.skin.button.CalcSize(viewDocumentationContent).x;
+
+                                if (GUI.Button(viewDocumentationRect, viewDocumentationContent))
+                                {
+                                    EditorUtils.OpenOnlineDocumentation("unity", "tools", "manual-tasks");
+                                }
+
+                                using (var scope = new EditorGUILayout.ScrollViewScope(manualDescriptionScrollPosition, GUILayout.Height(100)))
+                                {
+                                    manualDescriptionScrollPosition = scope.scrollPosition;
+
+                                    DrawSelectableLabel(selectedTask.ManualInstructions(component), EditorStyles.wordWrappedLabel);
+                                }
+                            }
+                            else
+                            {
+                                GUIContent buttonContent = new GUIContent(L10n.Tr("Execute"));
+
+                                Rect buttonRect = EditorGUILayout.GetControlRect(false, buttonHeight);
+                                buttonRect.width = EditorGUIUtility.labelWidth;
+                                buttonRect = EditorGUI.IndentedRect(buttonRect);
+
+                                if (GUI.Button(buttonRect, buttonContent))
+                                {
+                                    ExecuteTask(selectedTask, SavePolicy.AskToSave);
+                                }
+                            }
+                        }
+                    }
+
+                    if (searchFolders.Count == 0)
+                    {
+                        searchFolder = "Assets";
+                        searchFolders.Add(searchFolder);
+                    }
+                }
+
+                // Search options side panel
+                using (new EditorGUILayout.VerticalScope(GUILayout.MinWidth(250)))
+                {
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        // Folder picker
+                        if (GUILayout.Button(L10n.Tr("Browse for Folder…")))
+                        {
+                            string selected = EditorUtility.OpenFolderPanel(
+                                L10n.Tr("Select Folder to Scan"), searchFolder, string.Empty);
+
+                            if (!string.IsNullOrEmpty(selected))
+                            {
+                                // Convert absolute path to project-relative (must start with "Assets")
+                                if (selected.StartsWith(Application.dataPath))
+                                {
+                                    searchFolders.Add("Assets" + selected.Substring(Application.dataPath.Length));
+                                }
+                                else
+                                {
+                                    EditorUtility.DisplayDialog(
+                                        L10n.Tr("Invalid Folder"),
+                                        L10n.Tr("Please select a folder inside the project's Assets directory."),
+                                        L10n.Tr("OK"));
+                                }
+                            }
+                        }
+
+                        if (GUILayout.Button(L10n.Tr("Reset")))
+                        {
+                            searchFolder = "Assets";
+                            searchFolders.Clear();
+                            searchFolders.Add(searchFolder);
+                        }
+                    }
+
+                    // Folder list
+                    searchFoldersView.DrawLayout();
+
+                    // Search options
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        GUILayout.Label(L10n.Tr("Scan Prefabs"));
+                        searchPrefabs = EditorGUILayout.Toggle(searchPrefabs, GUILayout.Width(15));
+                    }
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        GUILayout.Label(L10n.Tr("Scan Scenes"));
+                        searchScenes = EditorGUILayout.Toggle(searchScenes, GUILayout.Width(15));
+                    }
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        GUILayout.Label(L10n.Tr("Scan ScriptableObjects"));
+                        searchScriptableObjects = EditorGUILayout.Toggle(searchScriptableObjects, GUILayout.Width(15));
+                    }
+                    using (new EditorGUILayout.HorizontalScope())
+                    {
+                        GUILayout.Label(L10n.Tr("Nested Object Search Depth"));
+                        nestedObjDepth = Mathf.Clamp(EditorGUILayout.IntField(nestedObjDepth, GUILayout.ExpandWidth(true)), 0, 512);
                     }
                 }
             }
@@ -2214,7 +2376,8 @@ namespace FMODUnity
 
                         if (assetItem == null || assetItem.asset != asset)
                         {
-                            assetItem = new AssetItem() {
+                            assetItem = new AssetItem()
+                            {
                                 id = index++,
                                 asset = asset,
                                 displayName = asset.Path,
@@ -2224,7 +2387,8 @@ namespace FMODUnity
                             root.AddChild(assetItem);
                         }
 
-                        TreeViewItem taskItem = new TaskItem() {
+                        TreeViewItem taskItem = new TaskItem()
+                        {
                             id = index++,
                             task = task,
                         };

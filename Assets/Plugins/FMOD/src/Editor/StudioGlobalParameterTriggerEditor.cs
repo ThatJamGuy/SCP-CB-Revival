@@ -4,10 +4,12 @@ using System.Linq;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
     [CustomEditor(typeof(StudioGlobalParameterTrigger))]
+    [NoAutoStaticsCleanup]
     public class StudioGlobalParameterTriggerEditor : Editor
     {
         private SerializedProperty param;

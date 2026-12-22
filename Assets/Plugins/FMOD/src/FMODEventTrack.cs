@@ -65,6 +65,11 @@ namespace FMODUnity
                 ScriptPlayable<FMODEventPlayableBehavior> inputPlayable = (ScriptPlayable<FMODEventPlayableBehavior>)playable.GetInput(i);
                 FMODEventPlayableBehavior input = inputPlayable.GetBehaviour();
 
+                // Potential for input to be null if failed to play a valid event. Error will be logged on event play.
+                if (input == null)
+                {
+                    return;
+                }
                 input.UpdateBehavior(time, volume);
             }
         }

@@ -48,26 +48,4 @@ public class CanvasInstance : MonoBehaviour {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }
-
-    private void Start() {
-        // Set up which HUD Designs to use so other scripts don't have to think about it
-        switch (RevivalRuntimeEngine.SettingsData.hudDesign) {
-            case 0:
-                revivalBarStyleParent.SetActive(true);
-                legacyBarStyleParent.SetActive(false);
-
-                currBlinkSlider = revivalBlinkSlider;
-                currSprintSlider = revivalSprintSlider;
-                interactIcon.sprite = revivalInteractIcon;
-                break;
-            case 1:
-                revivalBarStyleParent.SetActive(false);
-                legacyBarStyleParent.SetActive(true);
-
-                currBlinkSlider = legacyBlinkSlider;
-                currSprintSlider = legacySprintSlider;
-                interactIcon.sprite = legacyInteractIcon;
-                break;
-        }
-    }
 }

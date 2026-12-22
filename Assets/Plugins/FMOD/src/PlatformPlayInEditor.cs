@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -125,6 +126,7 @@ namespace FMODUnity
 
         internal override List<CodecChannelCount> DefaultCodecChannels { get { return staticCodecChannels; } }
 
+        [NoAutoStaticsCleanup]
         private static List<CodecChannelCount> staticCodecChannels = new List<CodecChannelCount>()
         {
             new CodecChannelCount { format = CodecType.FADPCM, channels = 0 },

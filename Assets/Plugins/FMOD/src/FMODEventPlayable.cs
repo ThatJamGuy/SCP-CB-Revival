@@ -97,7 +97,15 @@ namespace FMODUnity
         {
             if (Application.isPlaying)
             {
-                LinkParameters(RuntimeManager.GetEventDescription(EventReference));
+                try
+                {
+                    LinkParameters(RuntimeManager.GetEventDescription(EventReference));
+                }
+                catch (EventNotFoundException e)
+                {
+                    RuntimeUtils.DebugLogError($"{e.Message} on a Timeline, potentially linked to an unloaded bank.");
+                    return Playable.Null;
+                }
             }
             else
             {

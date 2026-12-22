@@ -8,25 +8,29 @@ using UnityEditor.Build;
 using System.Reflection;
 using UnityEditor.Build.Reporting;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
     [InitializeOnLoad]
-    public class EventManager : MonoBehaviour
+    public partial class EventManager : MonoBehaviour
     {
         private const string FMODLabel = "FMOD";
 
         private const string AssetsFolderName = "Assets";
 
         private const string CacheAssetName = "FMODStudioCache";
+        [AutoStaticsCleanup]
         public static string CacheAssetFullName = EditorUtils.WritableAssetPath(CacheAssetName);
+
+        [AutoStaticsCleanup]
         private static EventCache eventCache;
 
         private const string StringBankExtension = "strings.bank";
         private const string BankExtension = "bank";
 
 #if UNITY_EDITOR
-        [MenuItem("FMOD/Refresh Banks", priority = 1)]
+        [MenuItem(EditorSettings.FMODMenu + "Refresh Banks", priority = 1)]
         public static void RefreshBanks()
         {
             string result = UpdateCache();
@@ -148,7 +152,17 @@ namespace FMODUnity
                 return string.Format("Directory {0} doesn't contain any banks.\nBuild the banks in Studio or check the path in the settings.", defaultBankFolder);
             }
 
-            DateTime lastWriteTime = bankFileNames.Max(fileName => File.GetLastWriteTime(fileName));
+            DateTime lastWriteTime = DateTime.MinValue;
+
+            foreach (string fileName in bankFileNames)
+            {
+                DateTime currentWriteTime = File.GetLastWriteTime(fileName);
+
+                if (currentWriteTime > lastWriteTime)
+                {
+                    lastWriteTime = currentWriteTime;
+                }
+            }
 
             // Exit early if cache is up to date
             if (lastWriteTime == eventCache.CacheTime)
@@ -665,17 +679,17 @@ namespace FMODUnity
             if (!string.IsNullOrEmpty(emitter.Event))
 #pragma warning restore 0618
             {
-                RuntimeUtils.DebugLogWarningFormat("FMOD: A Studio Event Emitter in scene '{0}' on GameObject '{1}' is using the "
+                RuntimeUtils.DebugLogWarning(string.Format("FMOD: A Studio Event Emitter in scene '{0}' on GameObject '{1}' is using the "
                     + "obsolete Event field. {2}",
-                    scene.name, EditorUtils.GameObjectPath(emitter), UpdaterInstructions);
+                    scene.name, EditorUtils.GameObjectPath(emitter), UpdaterInstructions));
             }
 
             bool changed;
             if (!ValidateEventReference(ref emitter.EventReference, emitter, scene, out changed))
             {
-                RuntimeUtils.DebugLogWarningFormat(
+                RuntimeUtils.DebugLogWarning(string.Format(
                     "FMOD: A Studio Event Emitter in scene '{0}' on GameObject '{1}' has an invalid event reference: {2}",
-                    scene.name, EditorUtils.GameObjectPath(emitter), emitter.EventReference);
+                    scene.name, EditorUtils.GameObjectPath(emitter), emitter.EventReference));
             }
         }
 
@@ -795,7 +809,7 @@ namespace FMODUnity
 
             if (platform == Settings.Instance.DefaultPlatform)
             {
-                RuntimeUtils.DebugLogWarningFormat("FMOD Studio: copy banks for platform {0} : Unsupported platform", buildTarget);
+                RuntimeUtils.DebugLogWarning(string.Format("FMOD Studio: copy banks for platform {0} : Unsupported platform"));
                 return;
             }
 
@@ -905,7 +919,7 @@ namespace FMODUnity
 
             if (platform == Settings.Instance.DefaultPlatform)
             {
-                Debug.LogWarningFormat("FMOD: Updating bank stubs: Unsupported platform {0}", buildTarget);
+                Debug.LogWarningFormat(string.Format("FMOD: Updating bank stubs: Unsupported platform {0}", buildTarget));
                 return;
             }
 

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour {
@@ -11,7 +12,7 @@ public class MainMenuController : MonoBehaviour {
     [SerializeField] private TMP_InputField seedInputField;
     [SerializeField] private Toggle[] modeToggles; // 0 - Safe, 1 - Euclid, 2 - Keter
     [SerializeField] private TextMeshProUGUI diffDesc;
-    [SerializeField, TextArea] private string safeDesc, euclidDesc, keterDesc;
+    [SerializeField] private LocalizedString safeDesc, euclidDesc, keterDesc;
     [SerializeField] private Toggle skipIntroToggle;
 
     [Header("Menu Shakes")]
@@ -29,6 +30,18 @@ public class MainMenuController : MonoBehaviour {
     private const string CHARACTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     #region Unity Lifecycle
+
+    private void OnEnable() {
+        safeDesc.StringChanged += RefreshStrings;
+        euclidDesc.StringChanged += RefreshStrings;
+        keterDesc.StringChanged += RefreshStrings;
+    }
+
+    private void OnDisable() {
+        safeDesc.StringChanged -= RefreshStrings;
+        euclidDesc.StringChanged -= RefreshStrings;
+        keterDesc.StringChanged -= RefreshStrings;
+    }
 
     private void Start() {
         MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Menu);
@@ -119,7 +132,10 @@ public class MainMenuController : MonoBehaviour {
             "ValorantIsTRASH",
             "NoUlgrinIDontHaveAGFStopAsking",
             "youloveteslagates",
-            "weloveteslagates"
+            "weloveteslagates",
+            "Clanker Free Game",
+            "No Gen-AI Here",
+            "Made by a human"
         };
 
         seedInputField.text = presetSeeds[Random.Range(0, presetSeeds.Length)];
@@ -155,6 +171,11 @@ public class MainMenuController : MonoBehaviour {
             .Perform();
     }
 
+    // Hacky fix to get difficulty descriptions to update when changing langs
+    private void RefreshStrings(string s) {
+        SetDifficulty(0);
+    }
+
     #endregion
 
     #region Private Utilities
@@ -186,8 +207,6 @@ public class MainMenuController : MonoBehaviour {
         if (string.IsNullOrEmpty(nameInputField.text)) return;
         if (!SaveGameEngine.NewGame(nameInputField.text, seedInputField.text, GetDifficulty(), skipIntroToggle.isOn)) return;
 
-        //Debug.Log("Starting game with name: " + nameInputField.text + " and seed: " + seedInputField.text);
-
         LoadSessionEnvironments();
     }
 
@@ -201,17 +220,17 @@ public class MainMenuController : MonoBehaviour {
             case 0:
                 modeToggles[1].SetIsOnWithoutNotify(false);
                 modeToggles[2].SetIsOnWithoutNotify(false);
-                diffDesc.text = safeDesc;
+                diffDesc.text = safeDesc.GetLocalizedString();
                 break;
             case 1:
                 modeToggles[0].SetIsOnWithoutNotify(false);
                 modeToggles[2].SetIsOnWithoutNotify(false);
-                diffDesc.text = euclidDesc;
+                diffDesc.text = euclidDesc.GetLocalizedString();
                 break;
             case 2:
                 modeToggles[0].SetIsOnWithoutNotify(false);
                 modeToggles[1].SetIsOnWithoutNotify(false);
-                diffDesc.text = keterDesc;
+                diffDesc.text = keterDesc.GetLocalizedString();
                 break;
         }
 

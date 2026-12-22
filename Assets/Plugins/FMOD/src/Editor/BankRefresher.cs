@@ -2,9 +2,11 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class BankRefresher
     {
         private static string currentWatchPath;

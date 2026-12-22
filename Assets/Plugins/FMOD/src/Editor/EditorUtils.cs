@@ -17,9 +17,11 @@ using UnityEditor.SceneManagement;
 using System.IO;
 using System.Text;
 using System.Net.Sockets;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class EditorUtils : MonoBehaviour
     {
         public const string BuildFolder = "Build";
@@ -667,31 +669,31 @@ namespace FMODUnity
             }
         }
 
-        [MenuItem("FMOD/Help/Getting Started", priority = 2)]
+        [MenuItem(EditorSettings.FMODMenu + "Help/Getting Started", priority = 2)]
         private static void OnlineGettingStarted()
         {
             OpenOnlineDocumentation("unity", "user-guide");
         }
 
-        [MenuItem("FMOD/Help/Integration Manual", priority = 3)]
+        [MenuItem(EditorSettings.FMODMenu + "Help/Integration Manual", priority = 3)]
         public static void OnlineManual()
         {
             OpenOnlineDocumentation("unity");
         }
 
-        [MenuItem("FMOD/Help/API Manual", priority = 4)]
+        [MenuItem(EditorSettings.FMODMenu + "Help/API Manual", priority = 4)]
         private static void OnlineAPIDocs()
         {
             OpenOnlineDocumentation("api");
         }
 
-        [MenuItem("FMOD/Help/Support Forum", priority = 16)]
+        [MenuItem(EditorSettings.FMODMenu + "Help/Support Forum", priority = 16)]
         private static void OnlineQA()
         {
             Application.OpenURL("https://qa.fmod.com/");
         }
 
-        [MenuItem("FMOD/Help/Revision History", priority = 5)]
+        [MenuItem(EditorSettings.FMODMenu + "Help/Revision History", priority = 5)]
         private static void OnlineRevisions()
         {
             OpenOnlineDocumentation("api", "welcome-revision-history");
@@ -722,7 +724,7 @@ namespace FMODUnity
             Application.OpenURL(url);
         }
 
-        [MenuItem("FMOD/About Integration", priority = 7)]
+        [MenuItem(EditorSettings.FMODMenu + "About Integration", priority = 7)]
         public static void About()
         {
             FMOD.System lowlevel;
@@ -1374,6 +1376,7 @@ namespace FMODUnity
 #endif
     }
 
+    [NoAutoStaticsCleanup]
     public class StagingSystem
     {
         private static string PlatformsFolder => $"{RuntimeUtils.PluginBasePath}/platforms";
@@ -1381,12 +1384,12 @@ namespace FMODUnity
         private const string AnyCPU = "AnyCPU";
 
         private static readonly LibInfo[] LibrariesToUpdate = {
-            new LibInfo() {cpu = "x86", os = "Windows",  lib = "fmodstudioL.dll", platform = "win", setPlatformCPU = false, buildTarget = BuildTarget.StandaloneWindows},
-            new LibInfo() {cpu = "x86_64", os = "Windows", lib = "fmodstudioL.dll", platform = "win", setPlatformCPU = false, buildTarget = BuildTarget.StandaloneWindows64},
-            new LibInfo() {cpu = "x86_64", os = "Linux", lib = "libfmodstudioL.so", platform = "linux", setPlatformCPU = false, buildTarget = BuildTarget.StandaloneLinux64},
-            new LibInfo() {cpu = AnyCPU, os = "OSX", lib = "fmodstudioL.bundle", platform = "mac", setPlatformCPU = true, buildTarget = BuildTarget.StandaloneOSX},
+            new LibInfo() {cpu = "x86", os = "Windows",  lib = "fmodstudioL.dll", platform = "win", buildTarget = BuildTarget.StandaloneWindows},
+            new LibInfo() {cpu = "x86_64", os = "Windows", lib = "fmodstudioL.dll", platform = "win", buildTarget = BuildTarget.StandaloneWindows64},
+            new LibInfo() {cpu = "x86_64", os = "Linux", lib = "libfmodstudioL.so", platform = "linux", buildTarget = BuildTarget.StandaloneLinux64},
+            new LibInfo() {cpu = AnyCPU, os = "OSX", lib = "fmodstudioL.bundle", platform = "mac", buildTarget = BuildTarget.StandaloneOSX},
 #if UNITY_2023_1_OR_NEWER
-            new LibInfo() {cpu = "ARM64", os = "Windows", lib = "fmodstudioL.dll", platform = "win", setPlatformCPU = true, buildTarget = BuildTarget.StandaloneWindows64},
+            new LibInfo() {cpu = "ARM64", os = "Windows", lib = "fmodstudioL.dll", platform = "win", buildTarget = BuildTarget.StandaloneWindows64},
 #endif
         };
 
@@ -1416,7 +1419,6 @@ namespace FMODUnity
             public string os;
             public string lib;
             public string platform;
-            public bool setPlatformCPU;
             public BuildTarget buildTarget;
         };
 
@@ -1609,15 +1611,15 @@ namespace FMODUnity
                         if (pluginImporter != null)
                         {
                             pluginImporter.ClearSettings();
+
                             pluginImporter.SetCompatibleWithEditor(true);
                             pluginImporter.SetCompatibleWithAnyPlatform(false);
-                            pluginImporter.SetCompatibleWithPlatform(libInfo.buildTarget, true);
                             pluginImporter.SetEditorData("CPU", libInfo.cpu);
                             pluginImporter.SetEditorData("OS", libInfo.os);
-                            if (libInfo.setPlatformCPU)
-                            {
-                                pluginImporter.SetPlatformData(libInfo.buildTarget, "CPU", libInfo.cpu);
-                            }
+
+                            pluginImporter.SetCompatibleWithPlatform(libInfo.buildTarget, false);
+                            pluginImporter.SetPlatformData(libInfo.buildTarget, "CPU", libInfo.cpu);
+
                             EditorUtility.SetDirty(pluginImporter);
                             pluginImporter.SaveAndReimport();
                         }
@@ -1799,6 +1801,7 @@ namespace FMODUnity
         }
     }
 
+    [NoAutoStaticsCleanup]
     public class BuildStatusWatcher
     {
         public static Action OnBuildStarted;

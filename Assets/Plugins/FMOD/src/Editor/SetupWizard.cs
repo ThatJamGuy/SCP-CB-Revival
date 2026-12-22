@@ -7,6 +7,7 @@ using UnityEditor.IMGUI.Controls;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_6000_2_OR_NEWER
 using TreeView = UnityEditor.IMGUI.Controls.TreeView<int>;
@@ -16,6 +17,7 @@ using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class SetupWizardWindow : EditorWindow
     {
         private static SetupWizardWindow instance;
@@ -218,7 +220,7 @@ Assets/Plugins/FMOD/**/Info.plist text eol=lf";
             }
         }
 
-        [MenuItem("FMOD/Setup Wizard")]
+        [MenuItem(EditorSettings.FMODMenu + "Setup Wizard")]
         public static void ShowAssistant()
         {
             instance = (SetupWizardWindow)GetWindow(typeof(SetupWizardWindow), true, L10n.Tr("FMOD Setup Wizard"));
@@ -1040,7 +1042,11 @@ Assets/Plugins/FMOD/**/Info.plist text eol=lf";
         private class AudioSourceItem : TreeViewItem
         {
             const string audioIcon = "AudioSource Icon";
+#if UNITY_6000_5_OR_NEWER
+            public AudioSourceItem(AudioSource source) : base(source.GetEntityId().GetHashCode())
+#else
             public AudioSourceItem(AudioSource source) : base(source.GetHashCode())
+#endif
             {
                 displayName = (source.clip ? source.clip.name : "None");
                 icon = (Texture2D)EditorGUIUtility.IconContent(audioIcon).image;
@@ -1055,7 +1061,11 @@ Assets/Plugins/FMOD/**/Info.plist text eol=lf";
             const string prefabModelIcon = "PrefabModel Icon";
             const string prefabVariantIcon = "PrefabVariant Icon";
 
+#if UNITY_6000_5_OR_NEWER
+            public ParentItem(GameObject go) : base(go.GetEntityId().GetHashCode(), 0, go.name)
+#else
             public ParentItem(GameObject go) : base(go.GetHashCode(), 0, go.name)
+#endif
             {
                 gameObject = go;
                 var foundAudio = gameObject.GetComponents<AudioSource>();
@@ -1111,7 +1121,11 @@ Assets/Plugins/FMOD/**/Info.plist text eol=lf";
                 AudioSource audioSource = audioSources[i];
 
                 GameObject obj = audioSource.gameObject;
+#if UNITY_6000_5_OR_NEWER
+                var sourceItem = FindItem(obj.GetEntityId().GetHashCode(), root);
+#else
                 var sourceItem = FindItem(obj.GetHashCode(), root);
+#endif
                 if (sourceItem == null)
                 {
                     List<GameObject> gameObjects = new List<GameObject>();
@@ -1132,7 +1146,11 @@ Assets/Plugins/FMOD/**/Info.plist text eol=lf";
 
                     foreach (var go in gameObjects)
                     {
+#if UNITY_6000_5_OR_NEWER
+                        var objItem = FindItem(go.GetEntityId().GetHashCode(), root);
+#else
                         var objItem = FindItem(go.GetHashCode(), root);
+#endif
                         if (objItem == null)
                         {
                             objItem = new ParentItem(go);

@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
-
+using Unity.Scripting.LifecycleManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -68,8 +68,9 @@ namespace FMODUnity
 
         [SerializeField]
         [FormerlySerializedAs("outputType")]
-        internal string OutputTypeName;
+        internal string OutputTypeName = "";
 
+        [NoAutoStaticsCleanup]
         private static List<ThreadAffinityGroup> StaticThreadAffinities = new List<ThreadAffinityGroup>();
 
         [SerializeField]
@@ -646,7 +647,7 @@ namespace FMODUnity
         {
             get
             {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if DEBUG
                 return LiveUpdate != TriStateBool.Disabled;
 #else
                 return LiveUpdate == TriStateBool.Enabled;
@@ -658,7 +659,7 @@ namespace FMODUnity
         {
             get
             {
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
+#if DEBUG
                 return Overlay != TriStateBool.Disabled;
 #else
                 return Overlay == TriStateBool.Enabled;
@@ -852,6 +853,7 @@ namespace FMODUnity
         public PlatformCallbackHandler CallbackHandler { get { return PropertyAccessors.CallbackHandler.Get(this); } }
 
         // These accessors provide full access to properties.
+        [NoAutoStaticsCleanup]
         internal static class PropertyAccessors
         {
             public static readonly PropertyAccessor<TriStateBool> LiveUpdate
@@ -985,6 +987,7 @@ namespace FMODUnity
 
         internal virtual List<CodecChannelCount> DefaultCodecChannels { get { return staticCodecChannels; } }
 
+        [NoAutoStaticsCleanup]
         private static List<CodecChannelCount> staticCodecChannels = new List<CodecChannelCount>()
         {
             new CodecChannelCount { format = CodecType.FADPCM, channels = 32 },

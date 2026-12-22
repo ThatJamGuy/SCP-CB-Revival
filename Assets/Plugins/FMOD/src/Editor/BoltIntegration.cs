@@ -18,7 +18,7 @@ namespace FMODUnity
 {
     public class BoltIntegration : MonoBehaviour
     {
-        [MenuItem("FMOD/Generate Visual Scripting Units")]
+        [MenuItem(EditorSettings.FMODMenu + "Generate Visual Scripting Units")]
         public static void GenerateBoltUnitOptions()
         {
 #if (UNITY_BOLT_EXIST || UNITY_VISUALSCRIPTING_EXIST)
@@ -29,7 +29,7 @@ namespace FMODUnity
         }
 
 #if !(UNITY_BOLT_EXIST || UNITY_VISUALSCRIPTING_EXIST)
-        [MenuItem("FMOD/Generate Visual Scripting Units", true)]
+        [MenuItem(EditorSettings.FMODMenu + "Generate Visual Scripting Units", true)]
         private static bool IsBoltPresent()
         {
             Assembly ludiqCoreRuntimeAssembly = null;

@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 /// <summary>
@@ -20,7 +22,6 @@ public class OptionsMenu : MonoBehaviour {
     public static UnityEvent<bool> OnBloomChanged = new UnityEvent<bool>();
     public static UnityEvent<bool> OnSSRChanged = new UnityEvent<bool>();
     public static UnityEvent<bool> OnSSAOChanged = new UnityEvent<bool>();
-    public static UnityEvent<int> OnStatueModelChanged = new UnityEvent<int>();
 
     [Header("Graphics Settings")]
     [SerializeField] private TMP_Dropdown resolutionDropdown;
@@ -28,7 +29,6 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private Toggle vSyncToggle;
     [SerializeField] private Toggle fpsCounterToggle;
     [SerializeField] private TMP_Dropdown qualityDropdown;
-    [SerializeField] private TMP_Dropdown textureDropdown;
     [SerializeField] private TMP_Dropdown antiAliasingDropdown;
     [SerializeField] private TMP_Dropdown shadowQualityDropdown;
     [SerializeField] private Slider brightnessSlider;
@@ -49,10 +49,7 @@ public class OptionsMenu : MonoBehaviour {
     [SerializeField] private TextMeshProUGUI lookSensText;
     [SerializeField] private Slider lookSmoothSlider;
     [SerializeField] private TextMeshProUGUI lookSmoothText;
-    [SerializeField] private TMP_Dropdown hudPresetDropdown;
-    [SerializeField] private TMP_Dropdown hudDesignDropdown;
-    [SerializeField] private TMP_Dropdown hudFunctionDropdown;
-    [SerializeField] private TMP_Dropdown scp173ModelDropdown;
+    [SerializeField] private TMP_Dropdown langDropdown;
 
     [Header("Advanced Settings")]
     [SerializeField] private Toggle consoleToggle;
@@ -64,8 +61,6 @@ public class OptionsMenu : MonoBehaviour {
 
     private Vector2Int[] resolutions;
     private FullScreenMode[] windowModes;
-
-    private int lastHudPreset = -1;
 
     #region Unity Lifecycle
 
@@ -79,10 +74,14 @@ public class OptionsMenu : MonoBehaviour {
 
         // TEMPORARY: Just to make sure nobody has their FPS stuck at low, manually put it to 9999
         // Will remove this when a new target FPS implementation is ready, maybe along with resolution scaling
+
+        // Also resets the texture mipmap limit in case anyone had lowered the value before setting removal
         if (Application.targetFrameRate != 9999) Application.targetFrameRate = 9999;
+        if (QualitySettings.globalTextureMipmapLimit != 0) QualitySettings.globalTextureMipmapLimit = 0;
 
         PopulateResolutions();
         PopulateWindowModes();
+        PopulateAndInitLangDropdown();
         InitializeSettingsUI();
     }
 
@@ -111,7 +110,6 @@ public class OptionsMenu : MonoBehaviour {
         vSyncToggle.SetIsOnWithoutNotify(localSettings.vSync);
         fpsCounterToggle.SetIsOnWithoutNotify(localSettings.fpsCounter);
         qualityDropdown.SetValueWithoutNotify(localSettings.qualityLevel);
-        textureDropdown.SetValueWithoutNotify(localSettings.globalTextureMipmapLimit);
         antiAliasingDropdown.SetValueWithoutNotify(localSettings.antiAliasingMode);
         shadowQualityDropdown.SetValueWithoutNotify(localSettings.shadowQualityMode);
         brightnessSlider.SetValueWithoutNotify((localSettings.brightness * 25f) + 50f);
@@ -129,22 +127,9 @@ public class OptionsMenu : MonoBehaviour {
         // Gameplay Settings
         lookSensSlider.SetValueWithoutNotify(localSettings.mouseSensitivity);
         lookSmoothSlider.SetValueWithoutNotify(localSettings.mouseSmoothing);
-        hudDesignDropdown.SetValueWithoutNotify(localSettings.hudDesign);
-        hudFunctionDropdown.SetValueWithoutNotify(localSettings.hudFunctionality);
-        scp173ModelDropdown.SetValueWithoutNotify(localSettings.scp173Model);
 
         // Refresh most sliders (Audio settings don't have displayed values atm)
         RefreshSliderTexts();
-
-        int presetValue;
-
-        if (hudDesignDropdown.value != hudFunctionDropdown.value) presetValue = 0; // Custom
-        else if (hudDesignDropdown.value == 0) presetValue = 1; // Revival
-        else if (hudDesignDropdown.value == 1) presetValue = 2; // Legacy
-        else presetValue = 0;
-
-        hudPresetDropdown.SetValueWithoutNotify(presetValue);
-        lastHudPreset = presetValue;
 
         // Advanced settings
         consoleToggle.SetIsOnWithoutNotify(localSettings.consoleEnabled);
@@ -154,7 +139,7 @@ public class OptionsMenu : MonoBehaviour {
         QualitySettings.vSyncCount = localSettings.vSync ? 1 : 0;
     }
 
-    /// <summary>Cool thing that automatically fills the res dropdown based what your monitor supports.</summary>
+    // PURPOSE: Cool thing that automatically fills the res dropdown based what your monitor supports
     private void PopulateResolutions() {
         HashSet<Vector2Int> seen = new HashSet<Vector2Int>();
         List<Vector2Int> uniqueResolutions = new List<Vector2Int>();
@@ -205,6 +190,28 @@ public class OptionsMenu : MonoBehaviour {
         windowModeDropdown.AddOptions(options);
     }
 
+    // PURPOSE: Populates the language dropdown automatically based on available locales
+    // Also I think it's funny because Init is easier to type than initialize but it sounds so british
+    // NOTE: WILL CAUSE AN ERROR WHEN THE DEFAULT LANGUAGE IS ANYTHING OTHER THAN ENGLISH FOR SOME REASON
+    // BUT IT DOESN'T SEEM TO BREAK THE LOCALIZATION FUNCTIONALITY SO TOO BAD
+    private void PopulateAndInitLangDropdown() {
+        List<Locale> locales = LocalizationSettings.AvailableLocales.Locales;
+
+        langDropdown.ClearOptions();
+
+        // Add each found locale to the dropdown
+        foreach (Locale locale in locales) {
+            langDropdown.options.Add(new TMP_Dropdown.OptionData(locale.LocaleName));
+        }
+
+        // Subscribe the selected locale to this dropdown so it updates automatically
+        langDropdown.onValueChanged.AddListener(i => LocalizationSettings.SelectedLocale = locales[i]);
+
+        // Set the default value to the one in the settings file (0 by default)
+        langDropdown.value = localSettings.lang;
+    }
+
+    // PURPOSE: What do you think
     private void RefreshSliderTexts() {
         brightnessText.text = brightnessSlider.value.ToString();
         lookSensText.text = lookSensSlider.value.ToString();
@@ -267,19 +274,7 @@ public class OptionsMenu : MonoBehaviour {
 
     public void SetOverallQuality(int value) {
         QualitySettings.SetQualityLevel(value, true);
-
         RevivalRuntimeEngine.SaveSettingsData();
-    }
-
-    public void SetTextureQuality(int value) {
-        // Key in case I forget
-        // 0 = Superb - Full Res
-        // 1 = High - Half Res
-        // 2 = Medium - Quarter Res
-        // 3 = Low - 1/8 Res (I think, I forgot at this point)
-        // 4 = Potato - Something really dogshit
-
-        QualitySettings.globalTextureMipmapLimit = value;
     }
 
     public void SetResolution(int index) {
@@ -327,34 +322,8 @@ public class OptionsMenu : MonoBehaviour {
         RevivalRuntimeEngine.SaveSettingsData();
     }
 
-    public void ApplyHudSettings() {
-        int newPresetValue = hudPresetDropdown.value;
-
-        if (newPresetValue != lastHudPreset) {
-            if (newPresetValue == 1) { // Revival
-                hudDesignDropdown.SetValueWithoutNotify(0);
-                hudFunctionDropdown.SetValueWithoutNotify(0);
-            } else if (newPresetValue == 2) { // Legacy
-                hudDesignDropdown.SetValueWithoutNotify(1);
-                hudFunctionDropdown.SetValueWithoutNotify(1);
-            }
-        }
-
-        localSettings.hudDesign = hudDesignDropdown.value;
-        localSettings.hudFunctionality = hudFunctionDropdown.value;
-
-        if (hudDesignDropdown.value != hudFunctionDropdown.value) hudPresetDropdown.SetValueWithoutNotify(0); // Custom
-        else if (hudDesignDropdown.value == 0) hudPresetDropdown.SetValueWithoutNotify(1); // Revival
-        else if (hudDesignDropdown.value == 1) hudPresetDropdown.SetValueWithoutNotify(2); // Legacy
-
-        lastHudPreset = hudPresetDropdown.value;
-
-        RevivalRuntimeEngine.SaveSettingsData();
-    }
-
-    public void ApplyStatueModel(int newModel) {
-        localSettings.scp173Model = newModel;
-        OnStatueModelChanged.Invoke(newModel);
+    public void ApplyGeneralSettings() {
+        localSettings.lang = langDropdown.value;
         RevivalRuntimeEngine.SaveSettingsData();
     }
 

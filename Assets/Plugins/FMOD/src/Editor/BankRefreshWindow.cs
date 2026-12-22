@@ -1,8 +1,10 @@
 ﻿using UnityEditor;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class BankRefreshWindow : EditorWindow
     {
         private static BankRefreshWindow instance = null;

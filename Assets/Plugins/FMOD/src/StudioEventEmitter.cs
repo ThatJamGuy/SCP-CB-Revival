@@ -1,12 +1,13 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
     [AddComponentMenu("FMOD Studio/FMOD Studio Event Emitter")]
+    [NoAutoStaticsCleanup]
     public class StudioEventEmitter : EventHandler
     {
         public EventReference EventReference;
@@ -50,6 +51,12 @@ namespace FMODUnity
         private List<ParamRef> cachedParams = new List<ParamRef>();
 
         private static List<StudioEventEmitter> activeEmitters = new List<StudioEventEmitter>();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void OnBeforeSceneLoad()
+        {
+            activeEmitters = new List<StudioEventEmitter>();
+        }
 
         private const string SnapshotString = "snapshot";
 
@@ -294,20 +301,17 @@ namespace FMODUnity
                 // Only want to update if we need to set 3D attributes
                 if (is3D)
                 {
-                    var transform = GetComponent<Transform>();
 #if UNITY_PHYSICS_EXIST
-                    if (GetComponent<Rigidbody>())
+                    if (TryGetComponent(out Rigidbody rigidBody))
                     {
-                        Rigidbody rigidBody = GetComponent<Rigidbody>();
                         instance.set3DAttributes(RuntimeUtils.To3DAttributes(gameObject, rigidBody));
                         RuntimeManager.AttachInstanceToGameObject(instance, gameObject, rigidBody);
                     }
                     else
 #endif
 #if UNITY_PHYSICS2D_EXIST
-                    if (GetComponent<Rigidbody2D>())
+                    if (TryGetComponent(out Rigidbody2D rigidBody2D))
                     {
-                        var rigidBody2D = GetComponent<Rigidbody2D>();
                         instance.set3DAttributes(RuntimeUtils.To3DAttributes(gameObject, rigidBody2D));
                         RuntimeManager.AttachInstanceToGameObject(instance, gameObject, rigidBody2D);
                     }

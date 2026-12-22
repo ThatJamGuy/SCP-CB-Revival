@@ -6,10 +6,12 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
     [InitializeOnLoad]
+    [NoAutoStaticsCleanup]
     public class EditorSettings : IEditorSettings
     {
         static EditorSettings()
@@ -18,6 +20,8 @@ namespace FMODUnity
         }
 
         public const string DownloadURL = "https://www.fmod.com/download";
+
+        public const string FMODMenu = "Tools/FMOD/";
 
         // This is used to find the platform that implements the current Unity build target.
         private Dictionary<BuildTarget, Platform> PlatformForBuildTarget = new Dictionary<BuildTarget, Platform>();
@@ -45,7 +49,7 @@ namespace FMODUnity
 
         public Settings RuntimeSettings { get; set; }
 
-        [MenuItem("FMOD/Edit Settings", priority = 0)]
+        [MenuItem(FMODMenu + "Edit Settings", priority = 0)]
         public static void EditSettings()
         {
             Selection.activeObject = Settings.Instance;
@@ -513,6 +517,10 @@ namespace FMODUnity
                 if (importer != null)
                 {
                     importer.SetCompatibleWithPlatform(target, binaryCompatibilitiesBeforeBuild[path]);
+
+                    EditorUtility.SetDirty(importer);
+                    importer.SaveAndReimport();
+
                 }
             }
         }
@@ -592,6 +600,9 @@ namespace FMODUnity
 
                     importer.SetCompatibleWithPlatform(target, true);
 
+                    EditorUtility.SetDirty(importer);
+                    importer.SaveAndReimport();
+
                     enabledPaths.Add(path);
 
                     message += string.Format("\n- Enabled {0}", path);
@@ -610,6 +621,9 @@ namespace FMODUnity
 
                         importer.SetCompatibleWithPlatform(target, false);
 
+                        EditorUtility.SetDirty(importer);
+                        importer.SaveAndReimport();
+
                         message += string.Format("\n- Disabled {0}", path);
                     }
                 }
@@ -626,16 +640,29 @@ namespace FMODUnity
 
             public void OnPreprocessBuild(BuildReport report)
             {
-                Platform.BinaryType binaryType;
+                Platform.BinaryType binaryType = Platform.BinaryType.Release;
 
-                if ((report.summary.options & BuildOptions.Development) == BuildOptions.Development
-                    || EditorSettings.Instance.ForceLoggingBinaries)
+                if (EditorSettings.Instance.ForceLoggingBinaries)
                 {
                     binaryType = Platform.BinaryType.Logging;
                 }
                 else
                 {
-                    binaryType = Platform.BinaryType.Release;
+#if UNITY_6000_6_OR_NEWER
+                    BuildTargetGroup buildTargetGroup = BuildPipeline.GetBuildTargetGroup(report.summary.platform);
+                    NamedBuildTarget namedBuildTarget = NamedBuildTarget.FromBuildTargetGroup(buildTargetGroup);
+                    ManagedCodeVariant managedCodeVariant = PlayerSettings.GetManagedCodeVariant(namedBuildTarget);
+
+                    if (managedCodeVariant != ManagedCodeVariant.Release)
+                    {
+                        binaryType = Platform.BinaryType.Logging;
+                    }
+#else
+                    if ((report.summary.options & BuildOptions.Development) == BuildOptions.Development)
+                    {
+                        binaryType = Platform.BinaryType.Logging;
+                    }
+#endif
                 }
 
                 string error;

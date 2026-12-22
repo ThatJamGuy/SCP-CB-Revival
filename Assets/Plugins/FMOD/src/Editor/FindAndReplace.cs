@@ -19,7 +19,7 @@ namespace FMODUnity
 
         private bool first = true;
 
-        [MenuItem("FMOD/Find and Replace", priority = 2)]
+        [MenuItem(EditorSettings.FMODMenu + "Find and Replace", priority = 2)]
         private static void ShowFindAndReplace()
         {
             var window = CreateInstance<FindAndReplace>();

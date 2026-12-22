@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 using System.IO;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_6000_2_OR_NEWER
 using TreeViewHelper = UnityEditor.IMGUI.Controls.TreeView<int>;
@@ -17,6 +18,7 @@ using TreeViewHelper = UnityEditor.IMGUI.Controls.TreeView;
 
 namespace FMODUnity
 {
+    [NoAutoStaticsCleanup]
     public class EventBrowser : EditorWindow, ISerializationCallbackReceiver
     {
         [SerializeField]
@@ -52,7 +54,7 @@ namespace FMODUnity
 
         public static FMOD.Studio.EventInstance PreviewEventInstance { get; private set; }
 
-        [MenuItem("FMOD/Event Browser", priority = 2)]
+        [MenuItem(EditorSettings.FMODMenu + "Event Browser", priority = 2)]
         public static void ShowWindow()
         {
             EventBrowser eventBrowser = GetWindow<EventBrowser>("FMOD Events");
@@ -107,6 +109,7 @@ namespace FMODUnity
             treeView.Reload();
         }
 
+        [NoAutoStaticsCleanup]
         private class TreeView : TreeViewHelper
         {
             private static readonly Texture2D folderOpenIcon = EditorUtils.LoadImage("FolderIconOpen.png");

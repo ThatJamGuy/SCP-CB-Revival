@@ -3,10 +3,12 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEditor;
+using Unity.Scripting.LifecycleManagement;
 
 namespace FMODUnity
 {
     [CustomPropertyDrawer(typeof(EventReference))]
+    [NoAutoStaticsCleanup]
     public class EventReferenceDrawer : PropertyDrawer
     {
         private static readonly Texture RepairIcon = EditorUtils.LoadImage("Wrench.png");
@@ -411,6 +413,7 @@ namespace FMODUnity
 #pragma warning disable 0618 // Suppress the warning about using the obsolete EventRefAttribute class
     [CustomPropertyDrawer(typeof(EventRefAttribute))]
 #pragma warning restore 0618
+    [NoAutoStaticsCleanup]
     public class LegacyEventRefDrawer : PropertyDrawer
     {
         private GUIStyle RichTextStyle;

@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
 using UnityEngine;
+using Unity.Scripting.LifecycleManagement;
 
 #if UNITY_6000_2_OR_NEWER
 using TreeView = UnityEditor.IMGUI.Controls.TreeView<int>;
@@ -14,9 +15,10 @@ using TreeViewState = UnityEditor.IMGUI.Controls.TreeViewState<int>;
 
 namespace FMODUnity
 {
-    public class FileReorganizer : EditorWindow, ISerializationCallbackReceiver
+    [NoAutoStaticsCleanup]
+    public partial class FileReorganizer : EditorWindow, ISerializationCallbackReceiver
     {
-        public const string ReorganizerMenuItemPath = "FMOD/Reorganize Plugin Files";
+        public const string ReorganizerMenuItemPath = EditorSettings.FMODMenu + "Reorganize Plugin Files";
 
         [SerializeField]
         private List<Task> tasks = new List<Task>();
@@ -658,7 +660,8 @@ namespace FMODUnity
             }
         }
 
-        private class Resources
+        [AutoStaticsCleanup]
+        private partial class Resources
         {
             private static GUIStyle statusColumnStyle;
 
@@ -922,6 +925,7 @@ namespace FMODUnity
             ProcessNextTask();
         }
 
+        [NoAutoStaticsCleanup]
         private struct TaskGenerator
         {
             private const string AssetsFolder = "Assets";
