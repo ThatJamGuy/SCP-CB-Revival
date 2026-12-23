@@ -2,6 +2,7 @@ using Discord.Sdk;
 using System;
 using UnityEngine;
 
+// PURPOSE: Handles Rich Presence for Discord and eventually Steam
 public class RPCHandler : MonoBehaviour {
     public static RPCHandler Instance { get; private set; }
 
@@ -12,6 +13,8 @@ public class RPCHandler : MonoBehaviour {
 
     private const ulong DISCORD_APP_ID = 1450277986178830448; // Discord app token. Hopefully leaving this here isn't a security vulernability :)
     private ulong m_startTimestamp;
+
+    #region Unity Lifecycle
 
     private void Awake() {
         if (Instance == null) Instance = this;
@@ -30,6 +33,8 @@ public class RPCHandler : MonoBehaviour {
         m_discordClient.ClearRichPresence();
         m_discordClient.Disconnect();
     }
+
+    #endregion
 
     private void UpdateDiscordRPC() {
         Activity activity = new Activity();

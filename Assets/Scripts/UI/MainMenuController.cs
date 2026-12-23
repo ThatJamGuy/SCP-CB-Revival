@@ -74,6 +74,8 @@ public class MainMenuController : MonoBehaviour {
         }
     }
 
+    #region Preset Seeds
+
     // Chooses a random preset seed and sets the seed input box to it
     private void ProvidePresetSeed() {
         string[] presetSeeds = new string[] {
@@ -142,6 +144,8 @@ public class MainMenuController : MonoBehaviour {
 
         seedInputField.text = presetSeeds[Random.Range(0, presetSeeds.Length)];
     }
+
+    #endregion
 
     private void LoadSessionEnvironments() {
         SceneController.instance

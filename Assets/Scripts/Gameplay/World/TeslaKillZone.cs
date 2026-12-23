@@ -10,8 +10,10 @@ public class TeslaKillZone : MonoBehaviour {
         }
 
         if (!other.CompareTag("NPC")) return;
-        if (other.TryGetComponent(out SCP_106_New scp106)) scp106.DespawnTesla();
+        if (other.TryGetComponent(out SCP_106_New scp106)) {
+            scp106.DespawnTesla();
 
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_tesla");
+            RevivalRuntimeEngine.Instance.GiveAchievement("achv_tesla");
+        }
     }
 }
