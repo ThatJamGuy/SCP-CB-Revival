@@ -27,19 +27,13 @@ public class CanvasInstance : MonoBehaviour {
     public Button resumeButton;
 
     [Header("HUD")]
-    public GameObject revivalBarStyleParent;
-    public GameObject legacyBarStyleParent;
-    public Slider revivalBlinkSlider;
-    public Slider revivalSprintSlider;
-    public Slider legacyBlinkSlider;
-    public Slider legacySprintSlider;
+    public Slider BlinkSlider;
+    public Slider SprintSlider;
     public Sprite revivalInteractIcon;
     public Sprite legacyInteractIcon;
     public CanvasGroup sprintCanvasRevivalGroup;
 
     public Image interactIcon;
-    [HideInInspector] public Slider currBlinkSlider;
-    [HideInInspector] public Slider currSprintSlider;
 
     [Header("Canvas References")]
     public Canvas screensCanvas;

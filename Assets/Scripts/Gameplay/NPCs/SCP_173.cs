@@ -23,6 +23,8 @@ public class SCP_173 : MonoBehaviour {
     private const float REPATH_DISTANCE_SQR = 0.25f;
     private const int MAX_DOOR_COLLIDERS = 32;
     private const int SAMPLE_COUNT = 3;
+    private const float MIN_CREAK_TIME = 5;
+    private const float MAX_CREAK_TIME = 15;
 
     [Header("Status")]
     public bool isVisibleByPlayer;
@@ -53,8 +55,6 @@ public class SCP_173 : MonoBehaviour {
     [SerializeField] private EventReference neckBreakSound;
     [SerializeField] private EventReference idleCreakSound;
     [SerializeField] private float horrorSoundResetDelay = 1f;
-    [SerializeField] private float minCreakTime;
-    [SerializeField] private float maxCreakTime;
 
     private readonly Plane[] frustumPlanes = new Plane[6];
     private readonly Collider[] doorColliders = new Collider[MAX_DOOR_COLLIDERS];
@@ -76,7 +76,9 @@ public class SCP_173 : MonoBehaviour {
     private bool horrorSoundReady = true;
     private bool hasPlayedDistanceHorrorSound = false;
     private int currentDoorBang;
-    private float idleCreakWaitTime;
+
+    private float m_idleCreakTimer;
+    private float m_idleCraekWaitTime;
 
     #region Unity Lifecycle
 
@@ -109,11 +111,11 @@ public class SCP_173 : MonoBehaviour {
         playerTransform = Player.Instance.transform;
         roamTimer = ROAM_INTERVAL;
 
-        idleCreakWaitTime = Random.Range(minCreakTime, maxCreakTime);
+        // Hard coded to be 5-15 seconds because I'm locked tf in
+        m_idleCraekWaitTime = Random.Range(MIN_CREAK_TIME, MAX_CREAK_TIME - 1);
 
         InvokeRepeating(nameof(CheckForDoors), doorCheckInterval, doorCheckInterval);
         InvokeRepeating(nameof(PlayRandomPose), 0.05f, 0.05f);
-        InvokeRepeating(nameof(HandleIdleCreaks), idleCreakWaitTime, idleCreakWaitTime);
     }
 
     private void Update() {
@@ -125,6 +127,7 @@ public class SCP_173 : MonoBehaviour {
 
         HandleHorrorSoundReset();
         HandleMoving();
+        HandleIdleCreaks();
 
         if (hasTarget && !Player.Instance.isDead) AttemptToKillPlayer();
     }
@@ -152,7 +155,8 @@ public class SCP_173 : MonoBehaviour {
             navMeshAgent.speed = currentChaseSpeed;
             navMeshAgent.acceleration = currentChaseSpeed;
             SetDestinationIfChanged(target.position);
-        } else {
+        }
+        else {
             navMeshAgent.speed = ROAM_SPEED;
             navMeshAgent.acceleration = ROAM_SPEED;
             Roam();
@@ -266,7 +270,8 @@ public class SCP_173 : MonoBehaviour {
         if (nearestDoor && Random.value < doorOpenChance && !nearestDoor.isOpen && !nearestDoor.requiresKeycard && !nearestDoor.isLocked && !isVisibleByPlayer && !nearestDoor.disableNPCUseage) {
             nearestDoor.OpenDoor();
             AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.doorOpen173, nearestDoor.transform.position);
-        } else if (nearestDoor && !nearestDoor.isOpen && EntitySystem.Instance.cached173Entity.chasingPlayer && !isVisibleByPlayer && !nearestDoor.disableNPCUseage) {
+        }
+        else if (nearestDoor && !nearestDoor.isOpen && EntitySystem.Instance.cached173Entity.chasingPlayer && !isVisibleByPlayer && !nearestDoor.disableNPCUseage) {
 
             currentDoorBang++;
 
@@ -399,7 +404,8 @@ public class SCP_173 : MonoBehaviour {
             if (notVisibleTimer >= horrorSoundResetDelay) {
                 horrorSoundReady = true;
             }
-        } else {
+        }
+        else {
             notVisibleTimer = 0f;
         }
     }
@@ -409,7 +415,8 @@ public class SCP_173 : MonoBehaviour {
 
         if (dist < HORROR_SOUND_DISTANCE_THRESHOLD) {
             AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.statueHorrorNear);
-        } else {
+        }
+        else {
             if (!hasPlayedDistanceHorrorSound) {
                 AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.statueHorrorFar);
                 hasPlayedDistanceHorrorSound = true;
@@ -417,9 +424,15 @@ public class SCP_173 : MonoBehaviour {
         }
     }
 
+    // PURPOSE: Play a random creak sound every 5-15 seconds
     private void HandleIdleCreaks() {
-        AudioManager.PlayOneShot(idleCreakSound, transform.position);
-        idleCreakWaitTime = Random.Range(minCreakTime, maxCreakTime);
+        m_idleCreakTimer += Time.deltaTime;
+        if (m_idleCreakTimer >= m_idleCraekWaitTime) {
+            AudioManager.PlayOneShot(idleCreakSound, transform.position);
+
+            m_idleCraekWaitTime = Random.Range(MIN_CREAK_TIME, MAX_CREAK_TIME - 1);
+            m_idleCreakTimer = 0;
+        }
     }
 
     #endregion

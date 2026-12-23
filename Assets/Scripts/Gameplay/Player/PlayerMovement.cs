@@ -99,7 +99,7 @@ public class PlayerMovement : MonoBehaviour {
         crouchSpeed = player.crouchSpeed;
 
         // Default the slider to the chosen one in CanvasInstance based on the players settings
-        currStaminaSlider = CanvasInstance.Instance.currSprintSlider;
+        currStaminaSlider = CanvasInstance.Instance.SprintSlider;
 
         // caches default camera height
         if (playerCameraRoot != null) {
@@ -186,10 +186,7 @@ public class PlayerMovement : MonoBehaviour {
     }
 
     private void HandleStamina() {
-        // make sure the stamina slider design is up to date with the chosen one in the player settings during runtime
-        if (currStaminaSlider != CanvasInstance.Instance.currSprintSlider)
-            currStaminaSlider = CanvasInstance.Instance.currSprintSlider;
-
+        currStaminaSlider = CanvasInstance.Instance.SprintSlider;
         currStaminaSlider.value = currentStamina / MAX_STAMINA;
 
         // If the player is moving, sprinting, and not sprint locked then do the stuff in this if statement

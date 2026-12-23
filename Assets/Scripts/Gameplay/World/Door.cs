@@ -19,6 +19,7 @@ public class Door : MonoBehaviour, ISaveable {
     public bool noBusting;
     public bool requiresKeycard;
     public bool disableNPCUseage;
+    public bool convexOnBreak;
     public int requiredKeyLevel;
 
     [SerializeField] private float openSpeed = 1.5f;
@@ -218,6 +219,9 @@ public class Door : MonoBehaviour, ISaveable {
     }
 
     private Rigidbody AddRigidbody(GameObject part) {
+        // Mostly for the HCZ doors since having convex by default worsens vis detection
+        if (convexOnBreak) part.GetComponent<MeshCollider>().convex = true;
+
         Rigidbody rb = part.AddComponent<Rigidbody>();
 
         rb.mass = 8;

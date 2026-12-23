@@ -11,7 +11,7 @@ public class RPCHandler : MonoBehaviour {
 
     private Client m_discordClient;
 
-    private const ulong DISCORD_APP_ID = 1450277986178830448; // Discord app token. Hopefully leaving this here isn't a security vulernability :)
+    private const ulong DISCORD_APP_ID = 1450277986178830448; // hopefully not insecure to put here
     private ulong m_startTimestamp;
 
     #region Unity Lifecycle

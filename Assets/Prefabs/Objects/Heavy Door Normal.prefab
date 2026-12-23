@@ -112,7 +112,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3923034241963341724, guid: 2ac8c2b78f325154db82b290b7e51752, type: 3}
 --- !u!208 &6077424531376500768
@@ -460,6 +460,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.2
   buttonPressSound:
@@ -490,6 +491,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 1060909303433979040}
   buttonAnimator: {fileID: 7348686331042197253}
 --- !u!1 &2344551716662685105
@@ -543,8 +550,11 @@ MonoBehaviour:
   isOpen: 0
   isLocked: 0
   isBroken: 0
+  isBusted: 0
   noBusting: 0
   requiresKeycard: 0
+  disableNPCUseage: 0
+  convexOnBreak: 0
   requiredKeyLevel: 0
   openSpeed: 1
   openDistance: 1.5
@@ -570,7 +580,6 @@ MonoBehaviour:
   moveAxis: 0
   doorPart01: {fileID: 2835984700542900279}
   doorPart02: {fileID: 379043150808977083}
-  occlusionPortal: {fileID: 0}
 --- !u!65 &8563172039320174319
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -794,7 +803,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8410892411681454704, guid: 2ac8c2b78f325154db82b290b7e51752, type: 3}
 --- !u!208 &6150958769424479938
@@ -972,6 +981,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::I_ButtonDoor
   isKeycardButton: 0
+  isDisabled: 0
   requireLCZLockLift: 0
   interactionCooldown: 0.2
   buttonPressSound:
@@ -1002,6 +1012,12 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  OnButtonPressedImmediate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnButtonPressedPassed:
+    m_PersistentCalls:
+      m_Calls: []
   linkedDoor: {fileID: 1060909303433979040}
   buttonAnimator: {fileID: 8122655521714497706}
 --- !u!1 &6085612456350020222

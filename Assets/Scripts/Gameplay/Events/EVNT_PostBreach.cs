@@ -2,24 +2,33 @@ using AOT;
 using FMOD.Studio;
 using FMODUnity;
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class EVNT_PostBreach : MonoBehaviour {
     [SerializeField] private EventReference alarm2;
     [SerializeField] private EventReference alarm2SkipIntro;
+    [SerializeField] private EventReference commotionEvent;
 
-    private readonly System.Collections.Generic.Queue<string> markerQueue = new System.Collections.Generic.Queue<string>();
+    private readonly Queue<string> markerQueue = new Queue<string>();
 
     private EventInstance eventInstance;
     private GCHandle callbackHandle;
+
+    // always set this 1 less than the ammount of commotion sounds
+    private const int MAX_COMMOTION_INDEX = 41;
+
+    private float m_elapsedCommotionTime;
+    private int m_currentCommotionIndex = 100; // Forcing this really high so that I can force it to 0 later
+                                               // Prevents it from playing all the commotions when loading a game
 
     private void OnDisable() {
         if (eventInstance.isValid()) {
             eventInstance.setUserData(IntPtr.Zero);
             eventInstance.setCallback(null);
 
-            eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            eventInstance.stop(STOP_MODE.IMMEDIATE);
             eventInstance.release();
             eventInstance.clearHandle();
         }
@@ -33,6 +42,19 @@ public class EVNT_PostBreach : MonoBehaviour {
             while (markerQueue.Count > 0)
                 HandleMarker(markerQueue.Dequeue());
         }
+
+        // Play a commotion sound once every 10 seconds
+        // Uses the scatterer but it's kind of a weird implementation
+        // cuz idk if you can get scatters to progress through each
+        // sound until it's gone through all in which it stops
+        if (m_currentCommotionIndex > MAX_COMMOTION_INDEX || AudioManager.Instance == null) return;
+
+        m_elapsedCommotionTime += Time.deltaTime;
+        if (m_elapsedCommotionTime >= 10) {
+            AudioManager.PlayOneShot(commotionEvent);
+            m_currentCommotionIndex++;
+            m_elapsedCommotionTime = 0;
+        }
     }
 
     private void EnqueueMarker(string marker) {
@@ -45,10 +67,11 @@ public class EVNT_PostBreach : MonoBehaviour {
         RevivalSessionEngine.SetZone(1, true, false); // Set zone to LCZ, ignoring the music because look down VVV
         MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Breach);
 
-        if (!skipIntro)
-            eventInstance = RuntimeManager.CreateInstance(alarm2);
-        else
-            eventInstance = RuntimeManager.CreateInstance(alarm2SkipIntro);
+        if (!skipIntro) eventInstance = RuntimeManager.CreateInstance(alarm2);
+        else eventInstance = RuntimeManager.CreateInstance(alarm2SkipIntro);
+
+        // Since the player started a new game I can now force this to 0 to play commotion
+        m_currentCommotionIndex = 0;
 
         callbackHandle = GCHandle.Alloc(this);
         eventInstance.setUserData(GCHandle.ToIntPtr(callbackHandle));
@@ -66,7 +89,6 @@ public class EVNT_PostBreach : MonoBehaviour {
     }
 
     public void ChangeMusicToLCZ() {
-        //MusicManager.Instance.SetTrack(MusicManager.MusicTrack.LCZ);
         RevivalSessionEngine.SetGlobalAudioBasedOnZone();
     }
 
