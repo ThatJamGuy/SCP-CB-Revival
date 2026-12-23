@@ -17,8 +17,8 @@ public class MainMenuController : MonoBehaviour {
 
     [Header("Menu Shakes")]
     [SerializeField] private bool enableMenuShakes;
-    [SerializeField] private float minShakeTime = 25;
-    [SerializeField] private float maxShakeTime = 40f;
+    [SerializeField] private float minShakeTime;
+    [SerializeField] private float maxShakeTime;
     [SerializeField] private EventReference bigBooms;
     [SerializeField] private GameObject shakeDebris;
 
@@ -27,7 +27,7 @@ public class MainMenuController : MonoBehaviour {
     [SerializeField] private StudioEventEmitter menuClick;
     [SerializeField] private TextMeshProUGUI loadGameText;
 
-    private const string CHARACTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private const string CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
     #region Unity Lifecycle
 
@@ -45,7 +45,7 @@ public class MainMenuController : MonoBehaviour {
 
     private void Start() {
         MusicManager.Instance.SetTrack(MusicManager.MusicTrack.Menu);
-        RevivalRuntimeEngine.Instance.ChangeDiscordStatus("In the Main Menu");
+        RPCHandler.SetDiscordRPC("In the Main Menu");
         versionText.text = "v" + Application.version;
 
         AutomaticallyDefineSeed();
@@ -68,7 +68,8 @@ public class MainMenuController : MonoBehaviour {
 
         if (seedTypeChance <= 7) {
             seedInputField.text = GenerateRandomString(5);
-        } else {
+        }
+        else {
             ProvidePresetSeed();
         }
     }
@@ -134,30 +135,12 @@ public class MainMenuController : MonoBehaviour {
             "youloveteslagates",
             "weloveteslagates",
             "Clanker Free Game",
-            "No Gen-AI Here",
-            "Made by a human"
+            "Made by a human",
+            "steamworks",
+            "DONTBLINK"
         };
 
         seedInputField.text = presetSeeds[Random.Range(0, presetSeeds.Length)];
-    }
-
-    // As the name implies, occasionally shakes the panoramic main menu camera for cool things and stuff reasons
-    private IEnumerator PeriodicMenuShake() {
-        if (!enableMenuShakes) StopCoroutine(PeriodicMenuShake());
-
-        yield return new WaitForSeconds(Random.Range(minShakeTime, maxShakeTime));
-
-        if (!enableMenuShakes) StopCoroutine(PeriodicMenuShake());
-
-        shakeDebris.SetActive(true);
-        RevivalRuntimeEngine.Instance.ShakeCamera(0.02f, 0f, 4);
-        AudioManager.PlayOneShot(bigBooms);
-
-        yield return new WaitForSeconds(5);
-
-        shakeDebris.SetActive(false);
-
-        if (enableMenuShakes) StartCoroutine(PeriodicMenuShake());
     }
 
     private void LoadSessionEnvironments() {
@@ -178,14 +161,37 @@ public class MainMenuController : MonoBehaviour {
 
     #endregion
 
-    #region Private Utilities
+    #region Private Coroutines
+
+    // As the name implies, occasionally shakes the panoramic main menu camera for cool things and stuff reasons
+    private IEnumerator PeriodicMenuShake() {
+        if (!enableMenuShakes) StopCoroutine(PeriodicMenuShake());
+
+        yield return new WaitForSeconds(Random.Range(minShakeTime, maxShakeTime));
+
+        if (!enableMenuShakes) StopCoroutine(PeriodicMenuShake());
+
+        shakeDebris.SetActive(true);
+        RevivalRuntimeEngine.Instance.ShakeCamera(0.02f, 0f, 4);
+        AudioManager.PlayOneShot(bigBooms);
+
+        yield return new WaitForSeconds(5);
+
+        shakeDebris.SetActive(false);
+
+        if (enableMenuShakes) StartCoroutine(PeriodicMenuShake());
+    }
+
+    #endregion
+
+    #region Private Utils
 
     // Generates a random string based on the defined length
     private static string GenerateRandomString(int stringLength) {
         StringBuilder randomString = new StringBuilder();
 
         for (int i = 0; i < stringLength; i++) {
-            char randomChar = CHARACTERS[Random.Range(0, CHARACTERS.Length)];
+            char randomChar = CHARS[Random.Range(0, CHARS.Length)];
             randomString.Append(randomChar);
         }
 
@@ -204,8 +210,10 @@ public class MainMenuController : MonoBehaviour {
     #region Public Methods
 
     public void StartGame() {
-        if (string.IsNullOrEmpty(nameInputField.text)) return;
-        if (!SaveGameEngine.NewGame(nameInputField.text, seedInputField.text, GetDifficulty(), skipIntroToggle.isOn)) return;
+        if (string.IsNullOrEmpty(nameInputField.text)
+            || !SaveGameEngine.NewGame(nameInputField.text, seedInputField.text,
+                GetDifficulty(),
+                skipIntroToggle.isOn)) return;
 
         LoadSessionEnvironments();
     }
@@ -243,6 +251,11 @@ public class MainMenuController : MonoBehaviour {
 
     public void OpenAchievementsMenu() {
         RevivalRuntimeEngine.ToggleAchievementsMenu(true);
+    }
+
+    public void OpenCreditsMenu(bool open) {
+        if (open) RPCHandler.SetDiscordRPC("Watching the Credits");
+        else RPCHandler.SetDiscordRPC("In the Main Menu");
     }
 
     public void OpenLink(string link) {

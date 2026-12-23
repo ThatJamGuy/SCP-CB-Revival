@@ -5925,7 +5925,6 @@ GameObject:
   - component: {fileID: 981519937}
   - component: {fileID: 981519940}
   - component: {fileID: 981519939}
-  - component: {fileID: 981519938}
   m_Layer: 5
   m_Name: MapSeedTitle
   m_TagString: Untagged
@@ -5952,20 +5951,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.00012207031, y: 0}
   m_SizeDelta: {x: 175.04, y: 50}
   m_Pivot: {x: 0, y: 1}
---- !u!114 &981519938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 981519936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
-  m_VerticalFit: 0
 --- !u!114 &981519939
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7103,7 +7088,6 @@ GameObject:
   - component: {fileID: 1037938784}
   - component: {fileID: 1037938786}
   - component: {fileID: 1037938785}
-  - component: {fileID: 1037938787}
   m_Layer: 5
   m_Name: SaveNameTitle
   m_TagString: Untagged
@@ -7230,20 +7214,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1037938783}
   m_CullTransparentMesh: 1
---- !u!114 &1037938787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037938783}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
-  m_VerticalFit: 0
 --- !u!1 &1039365377
 GameObject:
   m_ObjectHideFlags: 0
@@ -8565,7 +8535,7 @@ MonoBehaviour:
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 5
-  m_fontSizeMax: 50
+  m_fontSizeMax: 30
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 4096
@@ -9831,6 +9801,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 224901095}
+    - target: {fileID: 3604705926204306796, guid: fc5d49922b411486680fe533c9d8604a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 612142159}
     - target: {fileID: 5020440571545392225, guid: fc5d49922b411486680fe533c9d8604a, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -9949,7 +9923,6 @@ GameObject:
   - component: {fileID: 1567262525}
   - component: {fileID: 1567262528}
   - component: {fileID: 1567262527}
-  - component: {fileID: 1567262526}
   m_Layer: 5
   m_Name: DifficultyTitle
   m_TagString: Untagged
@@ -9976,20 +9949,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0.00012207031, y: 0}
   m_SizeDelta: {x: 205.05, y: 50}
   m_Pivot: {x: 0, y: 1}
---- !u!114 &1567262526
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1567262524}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
-  m_VerticalFit: 0
 --- !u!114 &1567262527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12266,6 +12225,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1562656946}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 612142159}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
+        m_MethodName: OpenCreditsMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

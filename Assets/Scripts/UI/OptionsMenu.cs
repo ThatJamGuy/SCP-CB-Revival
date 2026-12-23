@@ -216,7 +216,7 @@ public class OptionsMenu : MonoBehaviour {
         langDropdown.AddOptions(options);
 
         int index = localSettings.lang;
-        bool needsDefault = (uint)index >= (uint)count;
+        bool needsDefault = index < 0 || index >= count;
         if (needsDefault) index = GetDefaultLocaleIndex(locales);
 
         langDropdown.SetValueWithoutNotify(index);

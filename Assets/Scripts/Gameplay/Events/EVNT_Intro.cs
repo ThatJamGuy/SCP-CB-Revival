@@ -109,7 +109,7 @@ public class EVNT_Intro : MonoBehaviour {
             SetupPostBreach();
             SpawnPlayerFromSave();
             RoomManager.Instance.UpdateRegistry();
-            RevivalRuntimeEngine.Instance.ChangeDiscordStatus("Roaming the facility");
+            RPCHandler.SetDiscordRPC("Roaming the facility");
             RevivalSessionEngine.SetGlobalAudioBasedOnZone(); // Restores ambience + music for the saved zone
 
             return;
@@ -118,7 +118,7 @@ public class EVNT_Intro : MonoBehaviour {
         if (!skipIntro) {
             RevivalSessionEngine.SetZone(0, true, false);
             MusicManager.Instance.StopAllMusic();
-            RevivalRuntimeEngine.Instance.ChangeDiscordStatus("In the intro sequence");
+            RPCHandler.SetDiscordRPC("In the intro sequence");
             MenuManager.Instance.disableMenuToggling = true;
             EntitySystem.Instance.cached106Entity.disabled = true;
 
@@ -129,11 +129,13 @@ public class EVNT_Intro : MonoBehaviour {
                 Player.Instance.disableLooking = true;
 
                 StartCoroutine(IntroVideoDelay());
-            } else {
+            }
+            else {
                 introCanvas.SetActive(false);
                 StartCoroutine(EscortEnd());
             }
-        } else {
+        }
+        else {
             // Intro skipping on a new game
             SetupPostBreach();
             skipIntroCanvas.SetActive(true);

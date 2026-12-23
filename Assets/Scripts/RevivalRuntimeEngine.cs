@@ -1,4 +1,3 @@
-using Discord.Sdk;
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,10 +21,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
     [Header("Input")]
     [SerializeField] private InputActionAsset inputActions;
 
-    [Header("Default RPC Settings")]
-    public string details = "";
-    public string state = "";
-
     [Header("Achievement Settings")]
     [SerializeField] private AchievementData[] achievements;
     [SerializeField] private EventReference achievementUnlockStinger;
@@ -39,13 +34,9 @@ public class RevivalRuntimeEngine : MonoBehaviour {
 
     public bool anyMenuOpen { get; private set; }
 
-    private const ulong APPLICATION_ID = 1450277986178830448; // Discord app token. Hopefully leaving this here isn't a security vulernability :)
     private const string SETTINGS_FILE_NAME = "settings.json"; // File name for the JSON settings file. This is where the settings are saved and loaded from.
     private const string ACHIEVMENTS_FILE_NAME = "achievements.json"; // Similar to the settings, but housng a list of achievement identifiers the player has unlocked.
 
-    private ulong startTimestamp;
-
-    private Client client;
     private Coroutine shakeCoroutine;
     private AchievementFile achievementFileData;
     private GameObject currentAchievementItem = null;
@@ -60,14 +51,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
         else { Destroy(gameObject); return; }
 
         SettingsData = DataSaver.Load<SettingsData>(SETTINGS_FILE_NAME);
-        client = new Client();
-
-        // Do some black magic shit to set the RPC timestamp to the 0:00 mark
-        startTimestamp = (ulong)System.DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-
-        // Set the log utility to the OnLog method and set the application ID to applicationID. Then update RPC. 
-        client.SetApplicationId(APPLICATION_ID);
-        UpdateRichPresence();
     }
 
     private void OnEnable() {
@@ -76,14 +59,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
 
     private void OnDisable() {
         inputActions.Disable();
-    }
-
-    private void OnDestroy() {
-        if (Instance != this || client == null) return;
-
-        // Cleanup
-        client.ClearRichPresence();
-        client.Disconnect();
     }
 
     private void Start() {
@@ -120,28 +95,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
     #endregion
 
     #region Private Methods
-
-    // Purely for result logging. Recently added stuff back in here because RPC doesn't want to work anymore.
-    private static void OnUpdateRichPresence(ClientResult result) {
-        if (!result.Successful()) Debug.LogError("Rich presence failed: " + result.Error());
-    }
-
-    private void UpdateRichPresence() {
-        var activity = new Activity();
-
-        // Set the state to something like "Playing SCP - CB Revival, details, state"
-        activity.SetType(ActivityTypes.Playing);
-        if (!string.IsNullOrEmpty(details)) activity.SetDetails(details);
-        if (!string.IsNullOrEmpty(state)) activity.SetState(state);
-
-        // Set the timestamp back to 0:00 since we changed stuff
-        var activityTimestamp = new ActivityTimestamps();
-        activityTimestamp.SetStart(startTimestamp);
-        activity.SetTimestamps(activityTimestamp);
-
-        // Actually update the rich presence and run the method that prints the output to the console
-        client.UpdateRichPresence(activity, OnUpdateRichPresence);
-    }
 
     private void SaveAchievementsToFile() {
         string[] names = new string[obtainedAchievementNames.Count];
@@ -206,18 +159,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
     }
 
     public static void SaveSettingsData() => DataSaver.Save<SettingsData>(SettingsData, SETTINGS_FILE_NAME);
-
-    /// <summary>
-    /// Publicly available method to change the discord RPC to whatever (USE WISELY, OTHER SCRIPTS KNOW THIS GUY)
-    /// </summary>
-    /// <param name="newDetails">New details the RPC will use (Subtext 1)</param>
-    /// <param name="newState">New state of that detail the RPC will use (Subtext 2)</param>
-    public void ChangeDiscordStatus(string newDetails, string newState = "") {
-        details = newDetails;
-        state = newState;
-
-        UpdateRichPresence();
-    }
 
     /// <summary>
     /// Is the achievement associated with the provided identifier unlocked? Returns true or false based on this question.
