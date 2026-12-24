@@ -24,7 +24,6 @@ public class SCP_914 : MonoBehaviour {
     private const int MAX_COLLIDERS = 10;
     private const float LIGHT_FLICKER_DURATION = 1.7f;
     private const float REFINEMENT_TIME = 13.6f;
-    private const string ACHV_TO_GIVE = "achv_914";
 
     private bool isRefining;
     public bool IsRefining => isRefining;
@@ -44,8 +43,7 @@ public class SCP_914 : MonoBehaviour {
 
         StartCoroutine(RefinementProcess());
 
-        if (RevivalRuntimeEngine.Instance != null)
-            RevivalRuntimeEngine.Instance.GiveAchievement(ACHV_TO_GIVE);
+        AchievementHandler.GiveAchievement("achv_914");
     }
 
     #endregion
@@ -95,7 +93,7 @@ public class SCP_914 : MonoBehaviour {
             return inputItem;
         }
 
-        return recipe.GetOutput(mode, RevivalSessionEngine.otherDifficultyFactor);
+        return recipe.GetOutput(mode, Session.Difficulty);
     }
 
     #endregion

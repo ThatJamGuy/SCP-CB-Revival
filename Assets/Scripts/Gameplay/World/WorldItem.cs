@@ -22,7 +22,7 @@ public class WorldItem : MonoBehaviour, IInteractable {
         InventorySystem.Instance.AddItemToInventory(associatedItemData.itemIdentifier);
         AudioManager.PlayOneShot(pickupSound, transform.position);
 
-        if (giveAchievementOnPickup) RevivalRuntimeEngine.Instance.GiveAchievement(achievementId);
+        if (giveAchievementOnPickup) AchievementHandler.GiveAchievement(achievementId);
 
         OnItemPickedUp?.Invoke();
 

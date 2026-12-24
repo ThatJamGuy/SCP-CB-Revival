@@ -324,7 +324,7 @@ public class SCP_049 : MonoBehaviour {
         wanderTimer += Time.deltaTime;
 
         if (wanderTimer >= wanderingTime) {
-            Vector3 newPos = RandomNavSphere(transform.position, wanderingRadius, -1);
+            Vector3 newPos = RevivalSessionEngine.GetRandomNavPosition(transform.position, wanderingRadius);
             WalkTo(newPos);
             wanderTimer = 0;
         }
@@ -365,20 +365,12 @@ public class SCP_049 : MonoBehaviour {
         AudioManager.PlayOneShot(spottedPlayerStinger);
         EntitySystem.Instance.cached049Entity.chasingPlayer = true;
         MusicManager.Instance.RequestChaseTrack(this, 2, MusicManager.MusicTrack.SCP_049, 1);
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_049");
+        AchievementHandler.GiveAchievement("achv_049");
     }
 
     #endregion
 
     #region Private Utilities
-
-    public static Vector3 RandomNavSphere(Vector3 origin, float distance, int layerMask) {
-        Vector3 randomDirection = Random.insideUnitSphere * distance;
-        randomDirection += origin;
-        NavMeshHit navHit;
-        NavMesh.SamplePosition(randomDirection, out navHit, distance, layerMask);
-        return navHit.position;
-    }
 
     private bool CanSeePlayer() {
         if (sqrDistanceToPlayer > visibilityRangeSqr) return false;

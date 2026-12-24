@@ -34,9 +34,9 @@ public class PauseMenu : MonoBehaviour {
     private void Start() {
         // If a GameManager is present, set the gameManager to that instance and grab the current difficulty
         if (RevivalSessionEngine.Instance != null) {
-            currentSaveNameText.text = $"<color=grey>Save Name: </color>{RevivalSessionEngine.saveName}";
+            currentSaveNameText.text = $"<color=grey>Save Name: </color>{Session.SaveName}";
 
-            currentDifficulty = RevivalSessionEngine.currentDifficulty;
+            currentDifficulty = Session.Difficulty;
         }
 
         // Give the current difficulty the appropriate color when displaying it in the pause menu
@@ -50,10 +50,12 @@ public class PauseMenu : MonoBehaviour {
         // If the MapGenerator is present, display the proper seed. Otherwise, use the dev default
         if (MapGenerator.Instance != null) {
             mapGenerator = MapGenerator.Instance;
-        } else return;
+        }
+        else return;
         if (mapGenerator.useRandomSeed) {
             currentSeedText.text = "<color=grey>Map Seed: </color>" + mapGenerator.currentSeed;
-        } else {
+        }
+        else {
             currentSeedText.text = "<color=grey>Map Seed: </color>" + mapGenerator.seed;
         }
     }
@@ -75,16 +77,13 @@ public class PauseMenu : MonoBehaviour {
         if (saveData == null) saveData = SaveGameEngine.Get<SaveData>();
         if (saveData == null) return false;
 
-        // Check if the current difficulty is Keter
-        bool isKeter = RevivalSessionEngine.currentDifficulty == 2;
-
         Player player = Player.Instance;
 
         // If the difficulty is Keter and the player is dead or doesn't exist return false
-        if (isKeter && (player == null || !player.isDead)) return false;
+        if (Session.Difficulty == 2 && (player == null || !player.isDead)) return false;
 
         // Is the player dead and also on Keter difficulty
-        bool playerDeadOnKeter = isKeter && player.isDead;
+        bool playerDeadOnKeter = Session.Difficulty == 2 && player.isDead;
 
         return saveData.introCompleted && !playerDeadOnKeter;
     }
@@ -101,7 +100,7 @@ public class PauseMenu : MonoBehaviour {
     public void ReturnToMenu() {
         // Delete the save if the intro was not completed or if the player died on Keter mode
         if (!saveData.introCompleted
-            || (RevivalSessionEngine.currentDifficulty == 2 && Player.Instance.isDead))
+            || (Session.Difficulty == 2 && Player.Instance.isDead))
             SaveGameEngine.DeleteSave("SaveFile");
 
         // Kind of resume game as to not get stuck before attempting to load the main menu

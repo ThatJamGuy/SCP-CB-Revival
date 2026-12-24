@@ -42,7 +42,7 @@ public class DoorButton : MonoBehaviour, IInteractable {
         }
 
         // Player uses any keycard, but LCZ is on lockdown so it won't work regardless
-        if (InventorySystem.Instance.currentlyHeldItem.chosenBehavior == PresetBehavior.Key && requireLCZLockLift && !RevivalSessionEngine.lczUnlocked) {
+        if (InventorySystem.Instance.currentlyHeldItem.chosenBehavior == PresetBehavior.Key && requireLCZLockLift && !Session.LCZUnlocked) {
             RevivalSessionEngine.Instance.NotifyPlayer("The keycard was inserted into the slot, but nothing happend. The checkpoint monitor implies a lockdown is in effect.");
             AudioManager.PlayOneShot(keycardFailedEvent, transform.position);
 

@@ -19,17 +19,20 @@ public class EVNT_SL : MonoBehaviour {
     }
 
     public void DisableLCZLockdown() {
-        RevivalSessionEngine.lczUnlocked = true;
+        Session.LCZUnlocked = true;
         MusicManager.Instance.StopAllMusic();
         AudioManager.PlayOneShot(taskComplete);
 
         downDoor.OpenDoor();
         upDoor.CloseDoor();
+
+        // TODO: Maybe put an event here that things can sub to?
+        // Would have to make it work with the save system...
     }
 
     // To be called via OnOpening on upDoorNew for the temp 049 spawn scare
     public void TempSpawn049() {
-        if (RevivalSessionEngine.event049Triggered || !RevivalSessionEngine.lczUnlocked) return;
+        if (Session.Event049Triggered || !Session.LCZUnlocked) return;
 
         //EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached173Entity, temp049Spawn);
         //EntitySystem.Instance.SpawnEntity(EntitySystem.Instance.cached049Entity, temp049Spawn);
@@ -38,17 +41,16 @@ public class EVNT_SL : MonoBehaviour {
         upDoor.isBroken = true;
         downDoor.isBroken = true;
 
-        RevivalSessionEngine.event049Triggered = true;
+        Session.Event049Triggered = true;
     }
 
     // Method called from external sources! Disables lockdown and enables SCP-049 spawning
     public static void DisableLCZLockdownViaCMD() {
-        if (RevivalSessionEngine.lczUnlocked == false) {
-            RevivalSessionEngine.lczUnlocked = true;
-            RevivalSessionEngine.event049Triggered = true;
+        if (Session.LCZUnlocked == false) {
+            Session.LCZUnlocked = true;
+            Session.Event049Triggered = true;
             //EntitySystem.Instance.cached049Entity.disabled = false;
             Debug.Log("<color=#00ffff>Light Containment Zone lockdown has been lifted.</color>");
         }
-
     }
 }

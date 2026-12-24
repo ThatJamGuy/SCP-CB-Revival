@@ -14,17 +14,19 @@ public class SCP_173 : MonoBehaviour {
     private const int EUCLID_DOOR_BASH_AMOUNT = 10;
     private const int KETER_DOOR_BASH_AMOUNT = 5;
 
-    private const float ROAM_SPEED = 5f;
-    private const float ROAM_INTERVAL = 3f;
+    private const float ROAM_SPEED = 10f;
+    private const float ROAM_INTERVAL = 5f;
     private const float ROAM_RADIUS = 10f;
     private const float DOOR_CHECK_RADIUS = 2f;
     private const float CHASE_SPEED = 200f;
     private const float HORROR_SOUND_DISTANCE_THRESHOLD = 5f;
     private const float REPATH_DISTANCE_SQR = 0.25f;
     private const int MAX_DOOR_COLLIDERS = 32;
-    private const int SAMPLE_COUNT = 3;
     private const float MIN_CREAK_TIME = 5;
     private const float MAX_CREAK_TIME = 15;
+    private const int VIS_ROWS = 5;
+    private const int VIS_COLUMS = 5;
+    private const int VIS_DEPTH = 3;
 
     [Header("Status")]
     public bool isVisibleByPlayer;
@@ -46,8 +48,7 @@ public class SCP_173 : MonoBehaviour {
     [SerializeField] private float maxVisibilityRange = 20f;
     [SerializeField] private LayerMask obstructionMask;
     [SerializeField] private float visibilityCheckInterval = 0.1f;
-    [SerializeField] private Vector3 eyeOffset = new Vector3(0, 1.5f, 0);
-    [SerializeField] private float lowSampleHeight = 0.3f;
+    [SerializeField] private float scaryVisPadding;
 
     [Header("Audio")]
     [SerializeField] private GameObject movementSource;
@@ -58,13 +59,13 @@ public class SCP_173 : MonoBehaviour {
 
     private readonly Plane[] frustumPlanes = new Plane[6];
     private readonly Collider[] doorColliders = new Collider[MAX_DOOR_COLLIDERS];
-    private readonly Vector3[] samplePoints = new Vector3[SAMPLE_COUNT];
     private int[] poseAnimationHashes;
     private Vector3 lastRequestedDestination;
 
+    private BoxCollider m_visBox;
+
     private Camera playerCamera;
     private NavMeshAgent navMeshAgent;
-    private SkinnedMeshRenderer meshRenderer;
     private Transform playerTransform;
     private Animator animator;
 
@@ -84,8 +85,11 @@ public class SCP_173 : MonoBehaviour {
 
     private void Awake() {
         navMeshAgent = GetComponent<NavMeshAgent>();
-        meshRenderer = GetComponentInChildren<SkinnedMeshRenderer>();
         animator = GetComponent<Animator>();
+
+        // Get visibility box and disable it immediately jtbs because only it's values are needed
+        m_visBox = GetComponent<BoxCollider>();
+        m_visBox.enabled = false;
 
         poseAnimationHashes = new int[poseAnimations.Length];
         for (int i = 0; i < poseAnimations.Length; i++)
@@ -155,6 +159,12 @@ public class SCP_173 : MonoBehaviour {
             navMeshAgent.speed = currentChaseSpeed;
             navMeshAgent.acceleration = currentChaseSpeed;
             SetDestinationIfChanged(target.position);
+
+            // Force look at the target since nav mesh turning is too slow
+            // Taken from the intro sequence since transform.LookAt() was causing problems
+            Vector3 targetPos = target.position;
+            targetPos.y = transform.position.y;
+            transform.LookAt(targetPos, Vector3.up);
         }
         else {
             navMeshAgent.speed = ROAM_SPEED;
@@ -167,7 +177,10 @@ public class SCP_173 : MonoBehaviour {
 
     private float GetChaseSpeed() {
         float speed = CHASE_SPEED;
+
+        speed *= Session.Difficulty + 1;
         if (Player.isBlinking) speed *= 2.7f;
+
         return speed;
     }
 
@@ -219,16 +232,15 @@ public class SCP_173 : MonoBehaviour {
     private void Roam() {
         roamTimer -= Time.deltaTime;
         if (roamTimer <= 0f) {
-            roamDestination = GetRandomNavMeshPosition(transform.position, ROAM_RADIUS);
+            // Infrequent chance to pick the player as a free roam target based on difficulty (S-1/15, E-1/13, K-1/9)
+            int pathToPlayerChance = Random.Range(0, 16 - (Session.Difficulty * 2));
+            if (pathToPlayerChance == 1) roamDestination = Player.Instance.transform.position;
+            else roamDestination = RevivalSessionEngine.GetRandomNavPosition(transform.position, ROAM_RADIUS);
+
             roamTimer = ROAM_INTERVAL;
         }
-        SetDestinationIfChanged(roamDestination);
-    }
 
-    private Vector3 GetRandomNavMeshPosition(Vector3 origin, float radius) {
-        var randomDir = Random.insideUnitSphere * radius + origin;
-        return NavMesh.SamplePosition(randomDir, out var hit, radius, NavMesh.AllAreas) ?
-            hit.position : origin;
+        SetDestinationIfChanged(roamDestination);
     }
 
     #endregion
@@ -277,9 +289,9 @@ public class SCP_173 : MonoBehaviour {
 
             // Difficulty is Euclid and the door was banged on 10 times during the chase, so bust it down OR
             // Difficulty is Keter and the door was banged on 5 times during the chase, so bust it down
-            if (RevivalSessionEngine.currentDifficulty == 0 && currentDoorBang >= SAFE_DOOR_BASH_AMOUNT ||
-                (RevivalSessionEngine.currentDifficulty == 1 && currentDoorBang >= EUCLID_DOOR_BASH_AMOUNT) ||
-                (RevivalSessionEngine.currentDifficulty == 2 && currentDoorBang >= KETER_DOOR_BASH_AMOUNT)) {
+            if (Session.Difficulty == 0 && currentDoorBang >= SAFE_DOOR_BASH_AMOUNT ||
+                (Session.Difficulty == 1 && currentDoorBang >= EUCLID_DOOR_BASH_AMOUNT) ||
+                (Session.Difficulty == 2 && currentDoorBang >= KETER_DOOR_BASH_AMOUNT)) {
 
                 nearestDoor.ExplodeDoor(transform, 80);
 
@@ -298,43 +310,7 @@ public class SCP_173 : MonoBehaviour {
 
     private void CheckPlayerVisibility() {
         bool wasVisible = isVisibleByPlayer;
-        isVisibleByPlayer = false;
-
-        if (!Player.isBlinking) {
-            Bounds bounds = meshRenderer.bounds;
-
-            Matrix4x4 worldToProjectionMatrix = playerCamera.projectionMatrix * playerCamera.worldToCameraMatrix;
-            GeometryUtility.CalculateFrustumPlanes(worldToProjectionMatrix, frustumPlanes);
-
-            if (GeometryUtility.TestPlanesAABB(frustumPlanes, bounds)) {
-                Transform camTransform = playerCamera.transform;
-                Vector3 origin = camTransform.position;
-                Vector3 pos = transform.position;
-                Vector3 toCenter = pos + eyeOffset - origin;
-                if (toCenter.sqrMagnitude > maxVisibilityRange * maxVisibilityRange) return;
-
-                Vector3 mid = pos + eyeOffset * 0.5f;
-                samplePoints[0] = pos + eyeOffset;
-                samplePoints[1] = mid;
-                samplePoints[2] = pos + new Vector3(0f, lowSampleHeight, 0f);
-
-                for (int i = 0; i < SAMPLE_COUNT; i++) {
-                    Vector3 dir = samplePoints[i] - origin;
-                    float dist = dir.magnitude;
-
-                    if (dist < 0.0001f) {
-                        isVisibleByPlayer = true;
-                        break;
-                    }
-
-                    if (!Physics.Raycast(origin, dir / dist, out RaycastHit hit, dist, obstructionMask) ||
-                        hit.transform.IsChildOf(transform)) {
-                        isVisibleByPlayer = true;
-                        break;
-                    }
-                }
-            }
-        }
+        isVisibleByPlayer = !Player.isBlinking && BoxVisible();
 
         if (isVisibleByPlayer && !wasVisible) OnBecameVisibleToPlayer();
     }
@@ -358,7 +334,7 @@ public class SCP_173 : MonoBehaviour {
             horrorSoundReady = false;
         }
 
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_173");
+        AchievementHandler.GiveAchievement("achv_173");
     }
 
     private void AcquireTarget(Transform newTarget) {
@@ -368,6 +344,83 @@ public class SCP_173 : MonoBehaviour {
     }
 
     public void SetVisibleByNPC(bool visible) => isVisibleByAnyNPC = visible;
+
+    // I still fucking hate visibility detection my god this is ugly
+    // Anyway it now divides the capsule coll into a grid thing to check each point individually
+    // While now less threatening SCP-713 is far more reliable and accurate to what he's SUPPOSED to do
+    // at the cost of this being the worst fucking script in this entire game aside from maybe map gen
+    private bool BoxVisible() {
+        Transform boxTransform = m_visBox.transform;
+        Vector3 center = boxTransform.TransformPoint(m_visBox.center);
+
+        Vector3 origin = playerCamera.transform.position;
+        Vector3 toCenter = center - origin;
+        if (toCenter.sqrMagnitude > maxVisibilityRange * maxVisibilityRange) return false;
+
+        // Half-axes of the box in world space, slightly inset to avoid grazing the floor
+        // Shit out here looking like a rotation matrix
+        Vector3 half = m_visBox.size * (0.5f * 0.95f);
+        Vector3 axisX = boxTransform.TransformVector(half.x, 0f, 0f);
+        Vector3 axisY = boxTransform.TransformVector(0f, half.y, 0f);
+        Vector3 axisZ = boxTransform.TransformVector(0f, 0f, half.z);
+
+        // Point of the box reaching furthest into each screen edge
+        GeometryUtility.CalculateFrustumPlanes(playerCamera, frustumPlanes);
+
+        for (int i = 0; i < 4; i++) {
+            Vector3 normal = frustumPlanes[i].normal;
+            Vector3 edgePoint = center
+                + (Vector3.Dot(normal, axisX) > 0f ? axisX : -axisX)
+                + (Vector3.Dot(normal, axisY) > 0f ? axisY : -axisY)
+                + (Vector3.Dot(normal, axisZ) > 0f ? axisZ : -axisZ);
+
+            if (PointVisible(origin, edgePoint, edgePoint)) return true;
+        }
+
+        // Grid over the box surface for partial cover
+        Vector3 right = Vector3.Cross(Vector3.up, toCenter).normalized;
+        if (right == Vector3.zero) right = playerCamera.transform.right;
+
+        float reach = Mathf.Abs(Vector3.Dot(right, axisX)) +
+                      Mathf.Abs(Vector3.Dot(right, axisY)) +
+                      Mathf.Abs(Vector3.Dot(right, axisZ));
+        float paddingScale = scaryVisPadding / Mathf.Max(reach, 0.0001f);
+
+        for (int row = 0; row < VIS_ROWS; row++) {
+            Vector3 offsetY = axisY * Mathf.Lerp(-1f, 1f, row / (VIS_ROWS - 1f));
+
+            for (int column = 0; column < VIS_COLUMS; column++) {
+                Vector3 offsetX = axisX * Mathf.Lerp(-1f, 1f, column / (VIS_COLUMS - 1f));
+
+                for (int depth = 0; depth < VIS_DEPTH; depth++) {
+                    // Skip points inside the box
+                    if (row > 0 && row < VIS_ROWS - 1 &&
+                        column > 0 && column < VIS_COLUMS - 1 &&
+                        depth > 0 && depth < VIS_DEPTH - 1) continue;
+
+                    Vector3 offset = offsetX + offsetY + axisZ * Mathf.Lerp(-1f, 1f, depth / (VIS_DEPTH - 1f));
+                    Vector3 bodyPoint = center + offset;
+                    Vector3 sightPoint = bodyPoint + right * (Vector3.Dot(offset, right) * paddingScale);
+
+                    if (PointVisible(origin, bodyPoint, sightPoint)) return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    // PURPOSE: Checks if an individual point is visible. Part of the shitty vis detection
+    private bool PointVisible(Vector3 origin, Vector3 bodyPoint, Vector3 sightPoint) {
+        Vector3 viewport = playerCamera.WorldToViewportPoint(bodyPoint);
+
+        if (viewport.z < playerCamera.nearClipPlane ||
+            viewport.x < 0f || viewport.x > 1f ||
+            viewport.y < 0f || viewport.y > 1f) return false;
+
+        return !Physics.Linecast(origin, sightPoint, out RaycastHit hit, obstructionMask, QueryTriggerInteraction.Ignore) ||
+               hit.transform.IsChildOf(transform);
+    }
 
     #endregion
 

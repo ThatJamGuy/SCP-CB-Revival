@@ -96,7 +96,7 @@ public class EntitySystem : MonoBehaviour {
     // (IE. on Keter for 173 it would be 15 (def spawnRate) - 3 (Keter ODF) = 12 Final spawnRate)
     private void HandleAutoSpawning(Entity entity, ref float timer, float minSqr, float maxSqr) {
         timer += Time.deltaTime;
-        if (timer < (entity.spawnRate - RevivalSessionEngine.otherDifficultyFactor)) return;
+        if (timer < (entity.spawnRate - Session.Difficulty)) return;
 
         timer = 0;
 
@@ -276,7 +276,8 @@ public class EntitySystem : MonoBehaviour {
 
         if (entity.latestActiveInstance != null) {
             if (entity.latestAgent != null) entity.latestAgent.Warp(spawnPoint.position);
-        } else SpawnEntity(entity, spawnPoint);
+        }
+        else SpawnEntity(entity, spawnPoint);
 
         return true;
     }

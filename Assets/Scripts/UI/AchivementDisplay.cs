@@ -30,7 +30,7 @@ public class AchivementDisplay : MonoBehaviour {
 
     public void DisplayAchievementValues(AchievementData achievementData) {
         if (cachedAchievementData == null) cachedAchievementData = achievementData;
-        unlocked = RevivalRuntimeEngine.Instance.AchievementUnlocked(achievementData.achievementIdentifier);
+        unlocked = AchievementHandler.AchievementIsUnlocked(achievementData.achievementIdentifier);
 
         if (unlocked) {
             // Set references for if the achievement is achieved
@@ -39,7 +39,8 @@ public class AchivementDisplay : MonoBehaviour {
             achievementDescription.text = achievementData.achievementDescription;
 
             achievementBox.color = achievementUnlockedColor;
-        } else {
+        }
+        else {
             // Set references for if the achievement is not achieved
             achievementIcon.sprite = achievementLockedIcon;
             achievementTitle.text = "Achievement Locked";

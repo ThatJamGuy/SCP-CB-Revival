@@ -24,7 +24,7 @@ public class EVNT_Tesla : MonoBehaviour {
 
         // Every 5 seconds check if the lockdown has been lifted and disable already enabled tesla if so
         if (checkLockdownTimeElapsed >= 5) {
-            if (RevivalSessionEngine.lczUnlocked && blastDoorClosed) SetTeslaActive(false);
+            if (Session.LCZUnlocked && blastDoorClosed) SetTeslaActive(false);
             checkLockdownTimeElapsed = 0;
         }
     }
@@ -41,7 +41,7 @@ public class EVNT_Tesla : MonoBehaviour {
 
         // If lockdown is disabled then don't close the big door
         // If the doors is currently closed then open it back up again
-        if (RevivalSessionEngine.lczUnlocked) {
+        if (Session.LCZUnlocked) {
             if (blastDoorClosed == true) {
                 teslaDoor.Play("TeslaDoor_Open");
                 blastDoorClosed = false;

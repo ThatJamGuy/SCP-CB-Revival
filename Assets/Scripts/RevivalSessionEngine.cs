@@ -2,19 +2,10 @@ using EditorAttributes;
 using PrimeTween;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     public static RevivalSessionEngine Instance { get; private set; }
-
-    public static string saveName = "DefaultSaveName";
-    public static string mapSeed = "DefaultSeed";
-    public static int currentDifficulty = 0;
-    public static int otherDifficultyFactor = 0;
-    public static int currentZone = 1;
-    public static bool lczUnlocked;
-    public static bool skipIntro;
-    public static bool event049Triggered;
-    public static bool nukeRoomEntered;
 
     [Header("Heads Up Display")]
     [SerializeField] private TextMeshProUGUI infoText;
@@ -29,22 +20,20 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     #region Unity Lifecycle
 
     private void Awake() {
-        if (Instance != null) { Destroy(gameObject); return; }
-        Instance = this;
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
 
         SaveGameEngine.Register(this);
         saveData = SaveGameEngine.Get<SaveData>();
 
-        saveName = saveData.saveName;
-        mapSeed = saveData.mapSeed;
-        currentDifficulty = saveData.difficulty;
-        skipIntro = saveData.skipIntro;
-        currentZone = saveData.currentZone;
-        lczUnlocked = saveData.lczUnlocked;
-        event049Triggered = saveData.event049Triggered;
-        nukeRoomEntered = saveData.enteredNukeRoom;
-
-        otherDifficultyFactor = currentDifficulty;
+        Session.SaveName = saveData.saveName;
+        Session.MapSeed = saveData.mapSeed;
+        Session.Difficulty = saveData.difficulty;
+        Session.SkipIntro = saveData.skipIntro;
+        Session.CurrentZone = saveData.currentZone;
+        Session.LCZUnlocked = saveData.lczUnlocked;
+        Session.Event049Triggered = saveData.event049Triggered;
+        Session.EnteredNukeRoom = saveData.enteredNukeRoom;
     }
 
     private void Start() {
@@ -95,9 +84,9 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     // for getting the current zone and applying audio changes
     // Automatically called by SetZone()
     public static void SetGlobalAudioBasedOnZone(int zone = -1, bool setAmbience = true, bool setMusic = true, bool bypassChaseCheck = false) {
-        int targetZone = zone == -1 ? currentZone : zone;
+        int targetZone = zone == -1 ? Session.CurrentZone : zone;
 
-        if (zone != -1) currentZone = targetZone; // only update if explicitly setting
+        if (zone != -1) Session.CurrentZone = targetZone; // only update if explicitly setting
 
         // Skip the scan entirely when music is already off or the check is bypassed
         if (setMusic && !bypassChaseCheck && (MusicManager.Instance.IsChaseActive || EntitySystem.AnyEntityChasingPlayer())) setMusic = false;
@@ -130,7 +119,7 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     /// <param name="setAmbience">Whether to update ambience audio when changing the zone.</param>
     /// <param name="setMusic">Whether to update music playback when changing the zone.</param>
     public static void SetZone(int zone, bool setAmbience = true, bool setMusic = true) {
-        currentZone = zone;
+        Session.CurrentZone = zone;
         SaveGameEngine.Get<SaveData>().currentZone = zone;
         SetGlobalAudioBasedOnZone(zone, setAmbience, setMusic);
     }
@@ -159,9 +148,17 @@ public class RevivalSessionEngine : MonoBehaviour, ISaveable {
     }
 
     public void PrepareSaveableValues() {
-        saveData.currentZone = currentZone;
-        saveData.lczUnlocked = lczUnlocked;
-        saveData.event049Triggered = event049Triggered;
-        saveData.enteredNukeRoom = nukeRoomEntered;
+        saveData.currentZone = Session.CurrentZone;
+        saveData.lczUnlocked = Session.LCZUnlocked;
+        saveData.event049Triggered = Session.Event049Triggered;
+        saveData.enteredNukeRoom = Session.EnteredNukeRoom;
+    }
+
+    // Decided to put this here since some of the NPCs reuse this exact functionality
+    // Get's a random point inside a sphere radius and returns it
+    public static Vector3 GetRandomNavPosition(Vector3 origin, float distance) {
+        Vector3 randomDir = Random.insideUnitSphere * distance + origin;
+        return NavMesh.SamplePosition(randomDir, out NavMeshHit hit, distance, -1) ?
+            hit.position : origin;
     }
 }

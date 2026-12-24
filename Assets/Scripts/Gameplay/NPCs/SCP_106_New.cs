@@ -192,7 +192,7 @@ public class SCP_106_New : MonoBehaviour {
         nextLaughTime = now;
 
         EntitySystem.Instance.cached106Entity.chasingPlayer = true;
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_106");
+        AchievementHandler.GiveAchievement("achv_106");
 
         ResumeChasing();
     }

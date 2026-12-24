@@ -112,9 +112,9 @@ public class MusicManager : MonoBehaviour {
 
         if (zoneAmbienceInitialized) {
             // Make sure ambience for the right zone is playing; Only does it once to prevent zone ambience call spam
-            if (RevivalSessionEngine.Instance != null && currentZoneAmbience != RevivalSessionEngine.currentZone) {
-                SetZoneAmbience(RevivalSessionEngine.currentZone);
-                currentZoneAmbience = RevivalSessionEngine.currentZone;
+            if (RevivalSessionEngine.Instance != null && currentZoneAmbience != Session.CurrentZone) {
+                SetZoneAmbience(Session.CurrentZone);
+                currentZoneAmbience = Session.CurrentZone;
             }
 
             RepositionAmbienceEmitter();
@@ -267,44 +267,44 @@ public class MusicManager : MonoBehaviour {
 
         switch (stingerState) {
             case StingerState.FadingOut: {
-                    musicVolume = STINGER_FADE_OUT_TIME > 0f ? Mathf.MoveTowards(musicVolume, 0f, dt / STINGER_FADE_OUT_TIME) : 0f;
-                    musicInstance.setVolume(musicVolume);
+                musicVolume = STINGER_FADE_OUT_TIME > 0f ? Mathf.MoveTowards(musicVolume, 0f, dt / STINGER_FADE_OUT_TIME) : 0f;
+                musicInstance.setVolume(musicVolume);
 
-                    if (musicVolume <= 0f) {
-                        musicInstance.setPaused(true);
-                        BeginStingerPlayback();
-                    }
-
-                    break;
+                if (musicVolume <= 0f) {
+                    musicInstance.setPaused(true);
+                    BeginStingerPlayback();
                 }
+
+                break;
+            }
 
             case StingerState.Playing: {
-                    stingerInstance.getPlaybackState(out PLAYBACK_STATE state);
-                    if (state != PLAYBACK_STATE.STOPPED) break;
+                stingerInstance.getPlaybackState(out PLAYBACK_STATE state);
+                if (state != PLAYBACK_STATE.STOPPED) break;
 
-                    stingerInstance.release();
+                stingerInstance.release();
 
-                    if (stingerHasNextTrack) {
-                        currentTrackIndex = stingerNextTrack;
-                        currentIntensity = stingerNextIntensity;
-                    }
-
-                    // Music is still at volume 0 here, so the track change is inaudible
-                    musicInstance.setPaused(false);
-                    ApplyCurrentTrack();
-                    stingerState = StingerState.FadingIn;
-                    break;
+                if (stingerHasNextTrack) {
+                    currentTrackIndex = stingerNextTrack;
+                    currentIntensity = stingerNextIntensity;
                 }
+
+                // Music is still at volume 0 here, so the track change is inaudible
+                musicInstance.setPaused(false);
+                ApplyCurrentTrack();
+                stingerState = StingerState.FadingIn;
+                break;
+            }
 
             case StingerState.FadingIn: {
-                    musicVolume = STINGER_FADE_IN_TIME > 0f
-                        ? Mathf.MoveTowards(musicVolume, 1f, dt / STINGER_FADE_IN_TIME)
-                        : 1f;
-                    musicInstance.setVolume(musicVolume);
+                musicVolume = STINGER_FADE_IN_TIME > 0f
+                    ? Mathf.MoveTowards(musicVolume, 1f, dt / STINGER_FADE_IN_TIME)
+                    : 1f;
+                musicInstance.setVolume(musicVolume);
 
-                    if (musicVolume >= 1f) stingerState = StingerState.None;
-                    break;
-                }
+                if (musicVolume >= 1f) stingerState = StingerState.None;
+                break;
+            }
         }
     }
 

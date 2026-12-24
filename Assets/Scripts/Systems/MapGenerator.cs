@@ -78,11 +78,8 @@ public class MapGenerator : MonoBehaviour {
     }
 
     private void Start() {
-        // Request the current map seed from RevivalSessionEngine, but generate a random one if that doesn't work
-        if (RevivalSessionEngine.Instance != null) {
-            seed = RevivalSessionEngine.mapSeed;
-            useRandomSeed = string.IsNullOrEmpty(seed);
-        }
+        seed = Session.MapSeed;
+        useRandomSeed = string.IsNullOrEmpty(seed);
 
         StartCoroutine(GenerateMapSequence());
     }

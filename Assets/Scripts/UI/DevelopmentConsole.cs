@@ -113,7 +113,8 @@ public class DevelopmentConsole : MonoBehaviour {
                 string[] args = new string[parts.Length - 1];
                 System.Array.Copy(parts, 1, args, 0, args.Length);
                 cmd.Handler(args);
-            } else {
+            }
+            else {
                 AddLine("<color=red>Unknown command: " + parts[0] + "</color>");
             }
         }
@@ -134,7 +135,8 @@ public class DevelopmentConsole : MonoBehaviour {
         if (poolCount < logPool.Length) {
             item = Instantiate(logItemPrefab, scrollViewContent).GetComponent<TextMeshProUGUI>();
             logPool[poolCount++] = item;
-        } else {
+        }
+        else {
             // Recycle the oldest line instead of instantiating/destroying
             item = logPool[poolHead];
             poolHead = (poolHead + 1) % logPool.Length;
@@ -192,7 +194,8 @@ public class DevelopmentConsole : MonoBehaviour {
         if (nextIndex >= commandHistory.Count) {
             historyBrowseIndex = -1;
             consoleInput.text = historyDraft;
-        } else {
+        }
+        else {
             historyBrowseIndex = nextIndex;
             consoleInput.text = commandHistory[historyBrowseIndex];
         }
@@ -249,7 +252,7 @@ public class DevelopmentConsole : MonoBehaviour {
     }
 
     private void CMD_PrintLockdown(string[] args) {
-        Debug.Log($"<color=#00ffff>Current LCZ unlocked state: {RevivalSessionEngine.lczUnlocked}</color>");
+        Debug.Log($"<color=#00ffff>Current LCZ unlocked state: {Session.LCZUnlocked}</color>");
     }
 
     private void CMD_DisableLockdown(string[] args) {

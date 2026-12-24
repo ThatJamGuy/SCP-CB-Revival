@@ -3465,6 +3465,7 @@ GameObject:
   - component: {fileID: 1012775355667606885}
   - component: {fileID: 3810614493155417246}
   - component: {fileID: 1436979727139596733}
+  - component: {fileID: 3541701742316632877}
   m_Layer: 0
   m_Name: RevivalRuntimeEngine
   m_TagString: Untagged
@@ -3503,30 +3504,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevivalRuntimeEngine
   inputActions: {fileID: -944628639613478452, guid: 35845fe01580c41289b024647b1d1c53, type: 3}
-  achievements:
-  - {fileID: 11400000, guid: b10ee0b9ba5074245a0cd87aabd2891d, type: 2}
-  - {fileID: 11400000, guid: eba21242cc192284493e6c6e32e1dc2e, type: 2}
-  - {fileID: 11400000, guid: 3466efbf57e677245881bb0438c0a6dd, type: 2}
-  - {fileID: 11400000, guid: 4c605f2f4fe3e64448c6625befa82a92, type: 2}
-  - {fileID: 11400000, guid: e63d87a18e695994c9a6010349cdf2e9, type: 2}
-  - {fileID: 11400000, guid: 07430979aedb6a2459374f7312ca564e, type: 2}
-  - {fileID: 11400000, guid: fc954b4266a094c428db2c03b698d8bf, type: 2}
-  - {fileID: 11400000, guid: 90f250b117a21bd46bb791b603bdac70, type: 2}
-  - {fileID: 11400000, guid: 6dfde13adb831b74fb24d305455bf502, type: 2}
-  - {fileID: 11400000, guid: 2331e5932e0df8d4881d92d278c648cb, type: 2}
-  - {fileID: 11400000, guid: ae792d8b4680ac54aa1769aefa712b76, type: 2}
-  - {fileID: 11400000, guid: 35c4b990043595445879a23663cb6ee8, type: 2}
-  - {fileID: 11400000, guid: 9f66fc6726b34384f86d305fdcd3c267, type: 2}
-  - {fileID: 11400000, guid: 70ffbcbe7a644f846a72840e45b4d3f7, type: 2}
-  achievementUnlockStinger:
-    Guid:
-      Data1: 1908715798
-      Data2: 1294948846
-      Data3: -1920812642
-      Data4: -1415960339
-    Path: event:/Music/One Shots/OS-Get_Achievement
-  achievementItemPrefab: {fileID: 1390795821418007667, guid: 8193e4947acdf7d41955df9d0c3ac489, type: 3}
-  achievementContainer: {fileID: 4976627518166138115}
   achievementsScreen: {fileID: 3164000874389355041}
   optionsScreen: {fileID: 5523972872802485637}
   fpsDisplay: {fileID: 8847559213506615647}
@@ -3741,6 +3718,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPCHandler
   Details: 
   State: 
+--- !u!114 &3541701742316632877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995541503601438493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3d1f4c0e8db5c74897440f83ec961f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementHandler
+  achievements:
+  - {fileID: 11400000, guid: b10ee0b9ba5074245a0cd87aabd2891d, type: 2}
+  - {fileID: 11400000, guid: eba21242cc192284493e6c6e32e1dc2e, type: 2}
+  - {fileID: 11400000, guid: 3466efbf57e677245881bb0438c0a6dd, type: 2}
+  - {fileID: 11400000, guid: 4c605f2f4fe3e64448c6625befa82a92, type: 2}
+  - {fileID: 11400000, guid: e63d87a18e695994c9a6010349cdf2e9, type: 2}
+  - {fileID: 11400000, guid: 07430979aedb6a2459374f7312ca564e, type: 2}
+  - {fileID: 11400000, guid: fc954b4266a094c428db2c03b698d8bf, type: 2}
+  - {fileID: 11400000, guid: 6dfde13adb831b74fb24d305455bf502, type: 2}
+  - {fileID: 11400000, guid: 9f66fc6726b34384f86d305fdcd3c267, type: 2}
+  - {fileID: 11400000, guid: 70ffbcbe7a644f846a72840e45b4d3f7, type: 2}
+  - {fileID: 11400000, guid: 2331e5932e0df8d4881d92d278c648cb, type: 2}
+  - {fileID: 11400000, guid: ae792d8b4680ac54aa1769aefa712b76, type: 2}
+  - {fileID: 11400000, guid: 35c4b990043595445879a23663cb6ee8, type: 2}
+  unlockSound:
+    Guid:
+      Data1: 1908715798
+      Data2: 1294948846
+      Data3: -1920812642
+      Data4: -1415960339
+    Path: event:/Music/One Shots/OS-Get_Achievement
+  achievementItemPrefab: {fileID: 1390795821418007667, guid: 8193e4947acdf7d41955df9d0c3ac489, type: 3}
+  achievementContainer: {fileID: 4976627518166138115}
 --- !u!1 &1072088373821808979
 GameObject:
   m_ObjectHideFlags: 0

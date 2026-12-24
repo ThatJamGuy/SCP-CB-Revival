@@ -1,6 +1,4 @@
-using FMODUnity;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,19 +11,9 @@ public class RevivalRuntimeEngine : MonoBehaviour {
     public static RevivalRuntimeEngine Instance { get; private set; }
     public static SettingsData SettingsData { get; set; }
     public static Vector3 ShakeOffset { get; private set; }
-    private static readonly HashSet<string> obtainedAchievementNames = new HashSet<string>();
-
-    public static int TotalAchievements { get; private set; }
-    public static int ObtainedAchievementsCount => obtainedAchievementNames.Count;
 
     [Header("Input")]
     [SerializeField] private InputActionAsset inputActions;
-
-    [Header("Achievement Settings")]
-    [SerializeField] private AchievementData[] achievements;
-    [SerializeField] private EventReference achievementUnlockStinger;
-    [SerializeField] private GameObject achievementItemPrefab;
-    [SerializeField] private Transform achievementContainer;
 
     [Header("Canvas References")]
     public GameObject achievementsScreen;
@@ -34,12 +22,10 @@ public class RevivalRuntimeEngine : MonoBehaviour {
 
     public bool anyMenuOpen { get; private set; }
 
-    private const string SETTINGS_FILE_NAME = "settings.json"; // File name for the JSON settings file. This is where the settings are saved and loaded from.
-    private const string ACHIEVMENTS_FILE_NAME = "achievements.json"; // Similar to the settings, but housng a list of achievement identifiers the player has unlocked.
+    // File name for the JSON settings file. This is where the settings are saved and loaded from
+    private const string SETTINGS_FILE_NAME = "settings.json";
 
     private Coroutine shakeCoroutine;
-    private AchievementFile achievementFileData;
-    private GameObject currentAchievementItem = null;
 
     private bool developerMode;
     private float shakeIntensity;
@@ -74,35 +60,13 @@ public class RevivalRuntimeEngine : MonoBehaviour {
                 .WithOverlay()
                 .Perform();
         }
-
-        achievementFileData = DataSaver.Load<AchievementFile>(ACHIEVMENTS_FILE_NAME);
-        TotalAchievements = achievements.Length;
-
-        // Fill the obtainedAchievementNames hashset with achievement names from the achievements file
-        if (achievementFileData?.obtainedAchievementIDs != null) {
-            foreach (string achievementID in achievementFileData.obtainedAchievementIDs) {
-                if (!string.IsNullOrEmpty(achievementID)) obtainedAchievementNames.Add(achievementID);
-            }
-        }
-
-        // Create the visual representations of each achievement and assign it's data accordingly
-        foreach (AchievementData achievementData in achievements) {
-            currentAchievementItem = Instantiate(achievementItemPrefab, achievementContainer);
-            currentAchievementItem.GetComponent<AchivementDisplay>().DisplayAchievementValues(achievementData);
-        }
     }
 
     #endregion
 
     #region Private Methods
 
-    private void SaveAchievementsToFile() {
-        string[] names = new string[obtainedAchievementNames.Count];
-        obtainedAchievementNames.CopyTo(names);
 
-        achievementFileData = new AchievementFile { obtainedAchievementIDs = names };
-        DataSaver.Save(achievementFileData, ACHIEVMENTS_FILE_NAME);
-    }
 
     // Generate random shake offset for the camera shake
     private void UpdateCameraShakeOffset(float intensity) {
@@ -160,43 +124,6 @@ public class RevivalRuntimeEngine : MonoBehaviour {
 
     public static void SaveSettingsData() => DataSaver.Save<SettingsData>(SettingsData, SETTINGS_FILE_NAME);
 
-    /// <summary>
-    /// Is the achievement associated with the provided identifier unlocked? Returns true or false based on this question.
-    /// </summary>
-    /// <param name="achievementIdentifier">The identifier of the achievement to check (IE. achv_173).</param>
-    /// <returns>True if the achievement is unlocked, false otherwise.</returns>
-    public bool AchievementUnlocked(string achievementIdentifier) {
-        if (obtainedAchievementNames.Contains(achievementIdentifier)) return true;
-        else return false;
-    }
-
-    public void GiveAchievement(string achievementIdentifier) {
-        if (achievements.Length > 0 && SettingsData.consoleEnabled) {
-            // Removed this for now because it kind of gets in the way when testing
-            //Debug.Log("<color=#ff0000>Tried to give you an achievement, but it looks like you have the console enabled!");
-            return;
-        }
-
-        if (obtainedAchievementNames.Contains(achievementIdentifier)) return;
-
-        foreach (var achievement in achievements) {
-            if (achievement.achievementIdentifier != achievementIdentifier) continue;
-
-            obtainedAchievementNames.Add(achievement.achievementIdentifier);
-            SaveAchievementsToFile();
-
-            CanvasInstance.Instance.achievementName.text = achievement.achievementName;
-            CanvasInstance.Instance.achievementDesc.text = achievement.achievementDescription;
-            CanvasInstance.Instance.achievementIcon.sprite = achievement.achievementIcon;
-            CanvasInstance.Instance.HUD_AchievementPopup.Play("HUD_AchievementPopup");
-            AudioManager.PlayOneShot(achievementUnlockStinger, transform.position);
-
-            return;
-        }
-
-        Debug.LogWarning($"No achievement found with name: " + achievementIdentifier);
-    }
-
     public void ShakeCamera(float startIntensity, float endIntensity, float duration) {
         if (shakeCoroutine != null) StopCoroutine(shakeCoroutine);
         shakeCoroutine = StartCoroutine(CameraShakeRoutine(startIntensity, endIntensity, duration));
@@ -212,10 +139,4 @@ public class RevivalRuntimeEngine : MonoBehaviour {
         Instance.optionsScreen.SetActive(active);
         Instance.anyMenuOpen = active;
     }
-}
-
-// If only this outcast knew how important he is right now 
-[System.Serializable]
-public class AchievementFile {
-    public string[] obtainedAchievementIDs;
 }

@@ -19,18 +19,20 @@ public class EVNT_NukeRoom : MonoBehaviour {
         yield return new WaitForSeconds(1);
 
         MusicManager.Instance.PlayStinger(enterRoomStinger);
-        RevivalSessionEngine.nukeRoomEntered = true;
+        Session.EnteredNukeRoom = true;
     }
 
     private IEnumerator LeaveNukeRoomEvent() {
         yield return new WaitForSeconds(10);
 
         RevivalSessionEngine.Instance.NotifyPlayer("You've reached the temporary end of the SCP:CBR Demo! Feel free to continue playing, or leave a review on Steam!", 10, 3);
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_demo");
+        AchievementHandler.GiveAchievement("achv_demo");
 
         yield return new WaitForSeconds(5);
 
-        if (RevivalSessionEngine.currentDifficulty == 2) RevivalRuntimeEngine.Instance.GiveAchievement("achv_demo_keter");
+        if (Session.Difficulty == 2) {
+            AchievementHandler.GiveAchievement("achv_demo_keter");
+        }
     }
 
     private IEnumerator TemporarilyDisableLevers() {
@@ -50,7 +52,7 @@ public class EVNT_NukeRoom : MonoBehaviour {
     }
 
     public void OnUsedElevatorToEnter() {
-        if (RevivalSessionEngine.nukeRoomEntered) return;
+        if (Session.EnteredNukeRoom) return;
 
         StartCoroutine(EnterNukeRoomEvent());
     }

@@ -97,7 +97,7 @@ public class EVNT_Intro : MonoBehaviour {
             Instantiate(sessionEngine);
         }
 
-        if (RevivalSessionEngine.Instance != null) skipIntro = RevivalSessionEngine.skipIntro;
+        skipIntro = Session.SkipIntro;
     }
 
     private void Start() {
@@ -214,8 +214,8 @@ public class EVNT_Intro : MonoBehaviour {
         SaveData state = SaveGameEngine.Get<SaveData>();
 
         state.introCompleted = true;
-        state.currentZone = RevivalSessionEngine.currentZone;
-        state.lczUnlocked = RevivalSessionEngine.lczUnlocked;
+        state.currentZone = Session.CurrentZone;
+        state.lczUnlocked = Session.LCZUnlocked;
         SaveGameEngine.Save<SaveData>();
 
         // Establish a usable fallback checkpoint immediately after the intro
@@ -337,7 +337,7 @@ public class EVNT_Intro : MonoBehaviour {
         yield return new WaitForSeconds(1);
         AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.chamberStingerB);
         yield return new WaitForSeconds(1);
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_173");
+        AchievementHandler.GiveAchievement("achv_173");
         yield return new WaitForSeconds(1.5f);
         AudioManager.PlayOneShot(franklinA, "LocalEventIndex", 0);
         yield return new WaitForSeconds(5);
@@ -375,7 +375,7 @@ public class EVNT_Intro : MonoBehaviour {
 
             AudioManager.PlayOneShot(AudioManager.Instance.globalAudioContainer.p90Oneshot, balconyGuardGunTip.position);
             Player.Instance.KillPlayer(1, 0.4f, 0.1f, "Subject D-9341. Cause of death: Gunshot wound to the head after failure to comply with testing procedures.");
-            RevivalRuntimeEngine.Instance.GiveAchievement("achv_intro");
+            AchievementHandler.GiveAchievement("achv_intro");
             yield break;
         }
 
@@ -423,8 +423,6 @@ public class EVNT_Intro : MonoBehaviour {
         elecSparks.Play();
         lightToTurnOff.SetActive(false);
         lightToFlicker.SetActive(true);
-
-        //MusicManager.Instance.SetTrack(MusicManager.MusicTrack.SCP_173, 0);
 
         yield return new WaitForSeconds(0.5f);
 

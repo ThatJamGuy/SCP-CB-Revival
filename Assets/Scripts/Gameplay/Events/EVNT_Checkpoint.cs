@@ -15,7 +15,7 @@ public class EVNT_Checkpoint : MonoBehaviour {
     private bool lockroomStopped;
 
     private void Update() {
-        if (RevivalSessionEngine.lczUnlocked && !lockroomStopped) {
+        if (Session.LCZUnlocked && !lockroomStopped) {
             lockdownAlert.Stop();
             lockroomStopped = true;
             screenLCZ.SetActive(false);

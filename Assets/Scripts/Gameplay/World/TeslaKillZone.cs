@@ -13,7 +13,7 @@ public class TeslaKillZone : MonoBehaviour {
         if (other.TryGetComponent(out SCP_106_New scp106)) {
             scp106.DespawnTesla();
 
-            RevivalRuntimeEngine.Instance.GiveAchievement("achv_tesla");
+            AchievementHandler.GiveAchievement("achv_tesla");
         }
     }
 }

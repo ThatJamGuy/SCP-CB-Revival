@@ -10,8 +10,8 @@ public class ITM_714 : WearableBehavior {
     }
 
     public override void OnPlayerEquipped() {
-        RevivalRuntimeEngine.Instance.GiveAchievement("achv_714");
         RevivalSessionEngine.Instance.NotifyPlayer("You slipped SCP-714 onto your finger.");
+        AchievementHandler.GiveAchievement("achv_714");
     }
 
     public override void OnPlayerRemoved() {

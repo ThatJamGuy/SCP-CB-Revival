@@ -34,9 +34,9 @@ public class SCP_914_Recipe : ScriptableObject {
         private static readonly int[] DifficultyBaseMultipliers = { 3, 4, 5 }; // HARDCODED PROBABLY FOREVER
 
         private static int ComputeAchievementRange(int difficultyFactor, int maxAchievements, int currentAchievements) {
-            var clampedFactor = Mathf.Clamp(difficultyFactor, 0, DifficultyBaseMultipliers.Length - 1);
-            var baseRange = (maxAchievements - 1) * DifficultyBaseMultipliers[clampedFactor];
-            var achievementOffset = (currentAchievements - 1) * AchievementOffsetMultiplier;
+            int clampedFactor = Mathf.Clamp(difficultyFactor, 0, DifficultyBaseMultipliers.Length - 1);
+            int baseRange = (maxAchievements - 1) * DifficultyBaseMultipliers[clampedFactor];
+            int achievementOffset = (currentAchievements - 1) * AchievementOffsetMultiplier;
 
             return Mathf.Max(1, baseRange - achievementOffset);
         }
@@ -44,15 +44,15 @@ public class SCP_914_Recipe : ScriptableObject {
         // Returns true if this output succeeds its chance roll.
         public bool RollChance(int difficultyFactor) {
             if (useAchievementStats) {
-                var maxAchievements = RevivalRuntimeEngine.TotalAchievements;
-                var currAchievements = RevivalRuntimeEngine.ObtainedAchievementsCount;
+                int maxAchievements = AchievementHandler.TotalAchievements;
+                int currAchievements = AchievementHandler.ObtainedAchievementsCount;
 
-                var range = ComputeAchievementRange(difficultyFactor, maxAchievements, currAchievements);
+                int range = ComputeAchievementRange(difficultyFactor, maxAchievements, currAchievements);
                 return UnityEngine.Random.Range(0, range) == 0;
             }
 
-            var min = chanceMin;
-            var max = chanceMax;
+            int min = chanceMin;
+            int max = chanceMax;
 
             if (useOtherDiffFactors) {
                 switch (difficultyFactor) {
@@ -126,7 +126,8 @@ public class SCP_914_Recipe : ScriptableObject {
     private void BuildModeLookup() {
         if (modeLookup == null || modeLookup.Length != ModeCount) {
             modeLookup = new ModeRecipe[ModeCount];
-        } else {
+        }
+        else {
             Array.Clear(modeLookup, 0, modeLookup.Length);
         }
 

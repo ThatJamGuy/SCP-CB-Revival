@@ -9,10 +9,10 @@ public class EVNT_Trigger_Achv : MonoBehaviour {
 
     public void GiveAchivement() {
         if (achievementToGive == null) return;
-        if (gameModeExclusive && RevivalSessionEngine.currentDifficulty != requiredDifficulty) {
+        if (gameModeExclusive && Session.Difficulty != requiredDifficulty) {
             return;
         }
 
-        RevivalRuntimeEngine.Instance.GiveAchievement(achievementToGive);
+        AchievementHandler.GiveAchievement(achievementToGive);
     }
 }

@@ -112,6 +112,7 @@ GameObject:
   - component: {fileID: 1122994404874656936}
   - component: {fileID: 4770502282531191508}
   - component: {fileID: 6641338790082918912}
+  - component: {fileID: 4598932224935570897}
   - component: {fileID: 6082540291444094696}
   m_Layer: 0
   m_Name: SCP_173
@@ -174,8 +175,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 192
   visibilityCheckInterval: 0.01
-  eyeOffset: {x: 0, y: 1.5, z: 0}
-  lowSampleHeight: 0.3
+  scaryVisPadding: 0.1
   movementSource: {fileID: 6966754038930803977}
   tensionEmitter: {fileID: 2325474077968224635}
   neckBreakSound:
@@ -193,8 +193,6 @@ MonoBehaviour:
       Data4: 1623265056
     Path: event:/SFX/SCP/173/173-IdleCreaks
   horrorSoundResetDelay: 0.2
-  minCreakTime: 5
-  maxCreakTime: 15
 --- !u!95 &1122994404874656936
 Animator:
   serializedVersion: 7
@@ -226,7 +224,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 538570090455416849}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.5
+  m_Radius: 0.7
   m_Speed: 5
   m_Acceleration: 8
   avoidancePriority: 1
@@ -249,7 +247,7 @@ CapsuleCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -262,6 +260,27 @@ CapsuleCollider:
   m_Height: 3
   m_Direction: 1
   m_Center: {x: 0, y: 1.5, z: 0}
+--- !u!65 &4598932224935570897
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538570090455416849}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 1, y: 3.1543949, z: 1}
+  m_Center: {x: 0, y: 1.5771974, z: 0}
 --- !u!54 &6082540291444094696
 Rigidbody:
   m_ObjectHideFlags: 0
