@@ -27,6 +27,7 @@ public class SettingsData {
     public float mouseSensitivity = 25f;
     public float mouseSmoothing = 85f;
     public int lang = -1; // Edit: nvmd it's in alphabetical order so I'm setting this to -1 now
+    public int statueModel;
 
     // Advanced
     public bool consoleEnabled = false;

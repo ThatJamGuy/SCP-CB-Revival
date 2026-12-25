@@ -28,6 +28,9 @@ public class SCP_173 : MonoBehaviour {
     private const int VIS_COLUMS = 5;
     private const int VIS_DEPTH = 3;
 
+    [Header("Appearance")]
+    [SerializeField] private int chosenModel;
+
     [Header("Status")]
     public bool isVisibleByPlayer;
     public bool disableKilling;
@@ -96,20 +99,6 @@ public class SCP_173 : MonoBehaviour {
             poseAnimationHashes[i] = Animator.StringToHash(poseAnimations[i]);
     }
 
-    private void OnDestroy() {
-        MusicManager music = MusicManager.Instance;
-        if (music != null) music.ReleaseChaseTrack(this);
-
-        EntitySystem system = EntitySystem.Instance;
-        if (system == null) return;
-
-        Entity entity = system.cached173Entity;
-        if (entity == null) return;
-
-        if (hasTarget) entity.chasingPlayer = false;
-        system.UnregisterEntity(entity, gameObject);
-    }
-
     private void Start() {
         playerCamera = Player.Instance.playerCamera;
         playerTransform = Player.Instance.transform;
@@ -117,6 +106,8 @@ public class SCP_173 : MonoBehaviour {
 
         // Hard coded to be 5-15 seconds because I'm locked tf in
         m_idleCraekWaitTime = Random.Range(MIN_CREAK_TIME, MAX_CREAK_TIME - 1);
+
+        // TODO: On start, set up the chosen model based on the settings
 
         InvokeRepeating(nameof(CheckForDoors), doorCheckInterval, doorCheckInterval);
         InvokeRepeating(nameof(PlayRandomPose), 0.05f, 0.05f);
@@ -134,6 +125,20 @@ public class SCP_173 : MonoBehaviour {
         HandleIdleCreaks();
 
         if (hasTarget && !Player.Instance.isDead) AttemptToKillPlayer();
+    }
+
+    private void OnDestroy() {
+        MusicManager music = MusicManager.Instance;
+        if (music != null) music.ReleaseChaseTrack(this);
+
+        EntitySystem system = EntitySystem.Instance;
+        if (system == null) return;
+
+        Entity entity = system.cached173Entity;
+        if (entity == null) return;
+
+        if (hasTarget) entity.chasingPlayer = false;
+        system.UnregisterEntity(entity, gameObject);
     }
 
     #endregion
@@ -179,7 +184,21 @@ public class SCP_173 : MonoBehaviour {
         float speed = CHASE_SPEED;
 
         speed *= Session.Difficulty + 1;
-        if (Player.isBlinking) speed *= 2.7f;
+
+        // Warning: Makes this mf mega dangerous on Euclid and Keter
+        if (Player.isBlinking) {
+            switch (Session.Difficulty) {
+                case 0:
+                    speed *= 2.7f;
+                    break;
+                case 1:
+                    speed *= 2;
+                    break;
+                case 2:
+                    speed *= 1.3f;
+                    break;
+            }
+        }
 
         return speed;
     }
