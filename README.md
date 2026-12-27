@@ -78,4 +78,6 @@ If you pass all these checks then welcome to the credits.
 If you are in the Discord server and have contributed, you will likely receive the Contributor role. If you had it prior but it was removed, this is only for cleanup due to the new crediting policy, but the fact that you had it prior probably means you will get it back when I finally get to using your contribution(s).
 
 ## Liscensing
-SCP - Containment Breach Revival's Assets are licensed under [Creative Commons Attribution-ShareAlike 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/). The source code may be borrowed or copied for other projects or for learning, but may not be redistributed in it's entirety under your name. A compiled build of the project may also not be passed off as your own, and if you made changes with the intent of creating a mod you may distribute with obvious clarifications. AI cloning is forbidden completely.
+SCP - Containment Breach Revival's assets are licensed under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). 
+
+SCP - Containment Breach Revival's source code is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
