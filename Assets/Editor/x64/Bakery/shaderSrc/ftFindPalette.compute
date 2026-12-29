@@ -1,0 +1,127 @@
+﻿#pragma kernel CSFind
+#pragma kernel CSFindFinal FINAL
+#pragma kernel CSClear CLEAR
+#pragma kernel CSUnsetBits
+
+Texture2D<float4> inputTex;
+RWTexture2D<int> outputTex;
+
+// will overflow with > 4096 textures!
+#ifdef CLEAR
+RWStructuredBuffer<uint4> kboundsIn;
+#else
+StructuredBuffer<uint4> kboundsIn;
+#endif
+
+RWStructuredBuffer<uint4> kboundsOut;
+RWStructuredBuffer<uint> usedBuff;
+Texture2D<float4> alphaTex;
+int lmid;
+//int width, height;
+
+#define PALETTESIZE 256
+
+void CSFindProc(uint3 id)
+{
+    //if (id.x >= width) return; // always power of two and >= 16 anyway
+    //if (id.y >= height) return;
+
+    float4 color = inputTex.Load(id);
+    uint4 pos = (uint4)(color*255);
+    //if (color.r == 1 && color.g == 1 && color.b == 1) return;
+    float3 fpos = pos.xyz;
+
+    // find closest centroid
+    float closestDist = 99999999;
+    int closestK = 0;
+    for(int i=0; i<PALETTESIZE; i++)
+    {
+        uint4 kbounds = kboundsIn[lmid*PALETTESIZE + i];
+        uint3 boundsCenter = kbounds.xyz / kbounds.w;
+        float3 delta = (int3)boundsCenter - (int3)pos;
+        float dist = dot(delta, delta);
+        if (dist < closestDist)
+        {
+            closestDist = dist;
+            closestK = i;
+        }
+    }
+
+    // only add this color to group if it wasn't already used
+    //kboundsOut[closestK] = uint4(pos.x, pos.y, pos.z, 1);
+    uint index = pos.x | (pos.y << 8) | (pos.z << 16);
+    uint intIndex = index >> 5;
+    uint checkBit = 1 << (index & 31);
+
+    uint prevMask;
+    InterlockedOr(usedBuff[intIndex], checkBit, prevMask);
+
+    if ((prevMask & checkBit) == 0)
+    {
+        InterlockedAdd(kboundsOut[lmid*PALETTESIZE + closestK].x, pos.x);
+        InterlockedAdd(kboundsOut[lmid*PALETTESIZE + closestK].y, pos.y);
+        InterlockedAdd(kboundsOut[lmid*PALETTESIZE + closestK].z, pos.z);
+        InterlockedAdd(kboundsOut[lmid*PALETTESIZE + closestK].w, 1);
+    }
+
+#ifdef FINAL
+    // pack roughness | specularColor palette ID
+    int r = pos.w | (closestK << 8);
+    outputTex[id.xy] = r;
+
+    // at least 1px output dilate
+    if (color.w < 0.99999f)
+    {
+        int3 ids = (int3)id;
+        for(int y=-1; y<=1; y++)
+        {
+            for(int x=-1; x<=1; x++)
+            {
+                int3 id2 = ids + int3(x,y,0);
+                if (alphaTex.Load(id2).a == 0)
+                {
+                    outputTex[id2.xy] = r;
+                }
+            }
+        }
+    }
+#endif
+}
+
+[numthreads(16,16,1)]
+void CSFind(uint3 id : SV_DispatchThreadID)
+{
+    CSFindProc(id);
+}
+
+#ifdef CLEAR
+[numthreads(256,1,1)]
+void CSClear(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= PALETTESIZE) return;
+
+    uint idx = lmid*PALETTESIZE + id.x;
+
+    // copy unmodified centroids
+    if (kboundsIn[idx].w == 0)
+    {
+        kboundsIn[idx] = kboundsOut[idx];
+    }
+
+    // zero previously read buffer, prepare for new InterlockedAdd
+    kboundsOut[idx] = uint4(0,0,0,0);
+}
+#endif
+
+[numthreads(16,16,1)]
+void CSFindFinal(uint3 id : SV_DispatchThreadID)
+{
+    CSFindProc(id);
+}
+
+[numthreads(256,1,1)]
+void CSUnsetBits(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (256*256*256)/32) return;
+    usedBuff[id.x] = 0;
+}

@@ -1,0 +1,777 @@
+2026-12-28
+Rendering UV GBuffer for GraphicsTest_LM0 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Rendering UV GBuffer for GraphicsTest_LMA1 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LMA1.lz4" 2 0 1 0
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1" 4 0 1 comp_1.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA10.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA11.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA12.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA13.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_final" 4 16 1 "gi_GraphicsTest_LMA14.bin" "GraphicsTest_LMA1_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 1024 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 734
+Collecting edges...
+2202 edges
+Sorting...
+Finding seams...X
+198 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" 512 0
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "1" "GraphicsTest_LMA1_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 16
+Collecting edges...
+48 edges
+Sorting...
+Finding seams...X
+0 seams
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_final.hdr" 64000 1
+Initializing D3D...
+Done
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 1024x1024: 1
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Rendering UV GBuffer for GraphicsTest_LMA1 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LMA1.lz4" 2 0 1 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_0" 4 0 0 batchpointlight_0_0_0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_1_0_0" 4 0 1 batchpointlight_1_0_0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1" 4 0 1 comp_1.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA10.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA11.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA12.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA13.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_final" 4 16 1 "gi_GraphicsTest_LMA14.bin" "GraphicsTest_LMA1_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 1024 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 734
+Collecting edges...
+2202 edges
+Sorting...
+Finding seams...X
+198 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" 512 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "1" "GraphicsTest_LMA1_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 16
+Collecting edges...
+48 edges
+Sorting...
+Finding seams...X
+0 seams
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 1024x1024: 1
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 50
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Rendering UV GBuffer for GraphicsTest_LMA1 50
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LMA1.lz4" 2 0 1 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_0" 4 0 0 batchpointlight_0_0_0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_1_0_0" 4 0 1 batchpointlight_1_0_0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1" 4 0 1 comp_1.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA10.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA11.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA12.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA13.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_final" 4 16 1 "gi_GraphicsTest_LMA14.bin" "GraphicsTest_LMA1_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 1024 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 734
+Collecting edges...
+2202 edges
+Sorting...
+Finding seams...X
+198 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" 512 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "1" "GraphicsTest_LMA1_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 16
+Collecting edges...
+48 edges
+Sorting...
+Finding seams...X
+0 seams
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 1024x1024: 1
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 50
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Rendering UV GBuffer for GraphicsTest_LMA1 50
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LMA1.lz4" 2 0 1 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_1" 4 0 0 batchpointlight_0_0_1.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_1_0_1" 4 0 1 batchpointlight_1_0_1.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1" 4 0 1 comp_1.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA10.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA11.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA12.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA13.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_final" 4 16 1 "gi_GraphicsTest_LMA14.bin" "GraphicsTest_LMA1_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 1024 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 734
+Collecting edges...
+2202 edges
+Sorting...
+Finding seams...X
+198 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" 512 0
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "1" "GraphicsTest_LMA1_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 3000, left 16
+Collecting edges...
+48 edges
+Sorting...
+Finding seams...X
+0 seams
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 1024x1024: 1
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Rendering UV GBuffer for GraphicsTest_LMA1 51
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LMA1.lz4" 2 0 1 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_1" 68 0 0 batchpointlight_0_0_1.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 diradd "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_lights_Dir.lz4" 64 0 0 dircomp_0.bin
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_1_0_1" 68 0 1 batchpointlight_1_0_1.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1" 4 0 1 comp_1.bin
+Running ftraceRTX9 diradd "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_lights_Dir.lz4" 64 0 1 dircomp_1.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA10.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA11.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA12.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_diffuse" 4 16 1 "gi_GraphicsTest_LMA13.bin" "GraphicsTest_LMA1_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgidir "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 68 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgidir "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LMA1_final" 68 16 1 "gi_GraphicsTest_LMA14.bin" "GraphicsTest_LMA1_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 D "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_Dir.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_Dir.lz4" 1024 0
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 1024 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4" "GraphicsTest_LM0_final_Dir.lz4
+Loading geometry...
+Tris filtered by LMID: was 70944, left 17720
+Collecting edges...
+41046 edges
+Sorting...
+Finding seams...X
+942 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running denoiserOIDN2 D "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_Dir.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_Dir.lz4" 512 0
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" 512 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "1" "GraphicsTest_LMA1_final_HDR.lz4" "GraphicsTest_LMA1_final_Dir.lz4
+Loading geometry...
+Tris filtered by LMID: was 70944, left 16
+Collecting edges...
+48 edges
+Sorting...
+Finding seams...X
+0 seams
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Running rgba2tga "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_Dir.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_dir.tga" 
+Done
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_final.hdr" 64000 1
+Initializing D3D...
+Done
+Running rgba2tga "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LMA1_final_Dir.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LMA1_dir.tga" 
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1413972, left 353493
+Collecting edges...
+530961 edges
+Sorting...
+Finding seams...X
+12017 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1413972, left 353493
+Collecting edges...
+530961 edges
+Sorting...
+Finding seams...X
+12038 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1413972, left 353493
+Collecting edges...
+530961 edges
+Sorting...
+Finding seams...X
+12038 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1380324, left 345081
+Collecting edges...
+530583 edges
+Sorting...
+Finding seams...X
+19218 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1380324, left 345081
+Collecting edges...
+530583 edges
+Sorting...
+Finding seams...X
+19218 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1369732, left 342433
+Collecting edges...
+516141 edges
+Sorting...
+Finding seams...X
+10225 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Num alphas of 512x256: 1
+Num alphas of 512x512: 1
+Num alphas of 1024x512: 1
+Num alphas of 2048x1024: 1
+Num alphas of 2048x2048: 2
+Done
+Rendering UV GBuffer for GraphicsTest_LM0 307
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV LOD...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_GraphicsTest_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 batchpointlightlegacy "C:\Users\sonic\AppData\Local\Temp\frender" "PointBatch_0_0_3" 4 0 0 batchpointlight_0_0_3.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM00.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM01.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM02.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_diffuse" 4 16 0 "gi_GraphicsTest_LM03.bin" "GraphicsTest_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "GraphicsTest_LM0_final" 4 16 0 "gi_GraphicsTest_LM04.bin" "GraphicsTest_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "GraphicsTest_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 1369732, left 342433
+Collecting edges...
+516141 edges
+Sorting...
+Finding seams...X
+10225 seams
+Generating mesh...
+Initializing D3D...
+Selected device: NVIDIA GeForce RTX 4070 SUPER
+Loaded vertex shader: seamfix.vso
+Loaded pixel shader: debugLines.pso
+Loading half-float lightmap...
+Rendering...
+Saving...
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/GraphicsTest_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/GraphicsTest_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Loaded vertex shader: quad.vso
+Loaded pixel shader: skyOutput.pso
+Loaded pixel shader: cookieOutput.pso
+initShaders done
+initScene done
+Done
+Rendering UV GBuffer for 4_PD_LM0 179
+RGBA32F...RGBA8...R8...RGBA8_SRGB...RGBA16F...states...
+Rendering UV normal...
+Rendering faceted UV normal...
+Rendering UV pos...
+Rendering smooth UV pos...
+Done
+Done
+Running ftraceRTX9 fixpos12 "C:\Users\sonic\AppData\Local\Temp\frender" "uvpos_4_PD_LM0.lz4" 2 0 0 0
+Running ftraceRTX9 skycubemap "C:\Users\sonic\AppData\Local\Temp\frender" "light_1_0" 4 0 0 sky0.bin
+Running ftraceRTX9 sun "C:\Users\sonic\AppData\Local\Temp\frender" "light_2_0" 4 0 0 direct0.bin
+Running ftraceRTX9 addmul "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0" 4 0 0 comp_0.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_diffuse" 4 16 0 "gi_4_PD_LM00.bin" "4_PD_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_diffuse" 4 16 0 "gi_4_PD_LM01.bin" "4_PD_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_diffuse" 4 16 0 "gi_4_PD_LM02.bin" "4_PD_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_diffuse" 4 16 0 "gi_4_PD_LM03.bin" "4_PD_LM0_diffuse0_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 texgi "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_final" 20 16 0 "gi_4_PD_LM04.bin" "4_PD_LM0_lights_HDR.lz4" vbTraceTex.bin
+Running ftraceRTX9 add "C:\Users\sonic\AppData\Local\Temp\frender" "4_PD_LM0_final_HDR.lz4" 4 0 0 comp_indirect0.bin
+Running denoiserOIDN2 c "C:\Users\sonic\AppData\Local\Temp\frender/4_PD_LM0_final_HDR.lz4" "C:\Users\sonic\AppData\Local\Temp\frender/4_PD_LM0_final_HDR.lz4" 2048 0
+Running seamfixer "C:\Users\sonic\AppData\Local\Temp\frender" "0" "4_PD_LM0_final_HDR.lz4"
+Loading geometry...
+Tris filtered by LMID: was 2097152, left 0
+Running halffloat2hdr "C:\Users\sonic\AppData\Local\Temp\frender/4_PD_LM0_final_HDR.lz4" "C:/Users/sonic/OneDrive/Documents/Projects/Unity/SCP-CB-Revival/Assets/BakeryLightmaps/4_PD_LM0_final.hdr" 64000 1
+Initializing D3D...
+Done
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
+Symbol file LoadedFromMemory is not a mono symbol file
