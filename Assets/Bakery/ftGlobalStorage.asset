@@ -37,7 +37,15 @@ MonoBehaviour:
   - Assets/GFX/Models/Props/Bench2.fbx
   - Assets/GFX/Models/Props/CB/Fire_Extinguisher.fbx
   - Assets/GFX/Models/Props/CB/CB_Cabinet_A.fbx
-  modifiedAssetPaddingHash: d6a958ff5468d58e0c022c4ae937ed040000000000000000bc4608c8000000000000000000000000000000000000000095c2a69300000000db4608c85bc2a69300000000be39803300000000c25031eef327c115d2f23a06i
+  - Assets/Packages/RPG_FPS_game_assets_industrial/Containers/Source/Cargo_container_v1.FBX
+  - Assets/Packages/RPG_FPS_game_assets_industrial/Other_props/Palets/Palet_v1/Source/Palet_v1.FBX
+  - Assets/Packages/Rocks and Boulders 2/Rocks/Source/Models/Rock1D.fbx
+  - Assets/Packages/Rocks and Boulders 2/Rocks/Source/Models/Rock1B.fbx
+  - Assets/Packages/Rocks and Boulders 2/Rocks/Source/Models/Rock1C.fbx
+  - Assets/Packages/Rocks and Boulders 2/Rocks/Source/Models/Rock1E.fbx
+  - Assets/Packages/Rocks and Boulders 2/Rocks/Source/Models/Rock3.fbx
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Tree_Dead_001/tree_dead_001.FBX
+  modifiedAssetPaddingHash: d6a958ff5468d58e0c022c4ae937ed040000000000000000bc4608c8000000000000000000000000000000000000000095c2a69300000000db4608c85bc2a6931004bfd0be39803300000000c25031eef327c115d2f23a0600000000000000002c5012cf5dc5d8902ba3ddde567e93639c50cf35da4608c83e3fd3d931dceca7i
   modifiedMeshList: []
   modifiedMeshPaddingList: 
   modifiedAssets:
@@ -492,8 +500,10 @@ MonoBehaviour:
     unwrapper: 00000000i
   - meshName:
     - Wooden_box_v1_LD2
-    padding: 30000000i
-    unwrapper: 00000000i
+    - Wooden_box_v1_LD1
+    - Wooden_box_v1_LD1square
+    padding: 300000003300000048000000i
+    unwrapper: 000000000000000000000000i
   - meshName:
     - TransportCart
     padding: 2d000000i
@@ -522,6 +532,48 @@ MonoBehaviour:
     - Cabinet_A
     padding: 2f000000i
     unwrapper: 00000000i
+  - meshName:
+    - Cargo_container_v1_LD1doorR
+    - Cargo_container_v1_LD1open
+    - Cargo_container_v1_LD1doorL
+    padding: 320000000a00000032000000i
+    unwrapper: 000000000000000000000000i
+  - meshName:
+    - Palet_v1_single
+    padding: 18000000i
+    unwrapper: 00000000i
+  - meshName:
+    - polySurface7
+    padding: f2000000i
+    unwrapper: 00000000i
+  - meshName:
+    - Rock1B:polySurface1
+    padding: 17000000i
+    unwrapper: 00000000i
+  - meshName:
+    - polySurface8
+    padding: c7000000i
+    unwrapper: 00000000i
+  - meshName:
+    - polySurface6
+    padding: d6000000i
+    unwrapper: 00000000i
+  - meshName:
+    - Rock3_LP_smooth:polySurface1
+    padding: 09000000i
+    unwrapper: 00000000i
+  - meshName:
+    - splinters_00
+    - splinters_01
+    - splinters_02
+    - branches_03
+    - branches_01
+    - branches_02
+    - branches_00
+    - tree_dead_LOD0
+    - tree_dead_LOD1
+    padding: 96000000990000000001000000010000f800000000010000000100001f00000020000000i
+    unwrapper: 000000000000000000000000000000000000000000000000000000000000000000000000i
   assetList:
   - Assets/Bakery/examples/content/sponza/bush.FBX
   - Assets/Bakery/examples/content/floor_lamp.FBX
@@ -594,7 +646,187 @@ MonoBehaviour:
   - Assets/GFX/Models/Props/RailGuard.fbx
   - Assets/GFX/Models/Rooms/LCZ/room3_scps01_lcz.fbx
   - Assets/GFX/Models/Props/planks.fbx
-  uvOverlapAssetList: 00000000ffffffff010100000000000001010000010100000000000000000000000000000101000001010000010100000101000001010000000000000101000000000000000000000101000000000000000000000000000001010000010100000000000000000000000000000000000001010000010100000101000001010000010100000101000001010000010100000000000001010000000000000101000000000000000000000101000000000000000000000000000001010000010100000101000000000000000000000101000001010000000000000101000001010000000000000000000001010000000000000101000000000000010100000101000000000000010100000101000001010000000000000000000001010000i
+  - Assets/Art/Environment/Hive_Tish/HE_bark_strukture_A05.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_006/pine_006_02.FBX
+  - Assets/Art/Environment/Phys_Objects/Pinecones_phys/pinecones_phys.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var1.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Log_M_qdtdP/Wood_log_qdtdP.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Log_qdhxa/Wood_Log_qdhxa.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var6.fbx
+  - Assets/Art/Environment/Ground/Roots/Roots_System_02.fbx
+  - Assets/Art/Environment/Ground/Roots/Roots_System_01.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var12.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Juniper_Bush_01/Juniper_Bush_01_Var3.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_005/Pine_005_02.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var6.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_006/pine_006_03.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/GrassGreen_qheqG2/GrassGreen_qheqG2_01.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_B.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var2.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_C.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Juniper_Bush_01/Juniper_Bush_01_Var4.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var6.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var2.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_S2_Conform.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var3.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_A.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Rocks/Rock_Granite_reFto/Rock_Granite_reFto.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Log_rhfdj/Wood_Log_rhfdj.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/GreenBush/GreenBush_Var01.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_L.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/PineGroundScatter_01/PineGroundScatter01_Var2.FBX
+  - Assets/Art/Environment/Cliffs/Rock_31/Rock_31_B.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_006/pine_006_01.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Branch_S_pcyeE/Wood_branch_S_pcyeE.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_3.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_005/Pine_005_01.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/PineDead_001/PineDead_03.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_1.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Rocks/Rock_Granite_rgAsy/Aset_rock_granite_M_rgAsy.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var1.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var11.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var5.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Branch_pjxuR/Wood_Branch_pjxuR.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Backdrop/ForestBackdrop_A.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/GrassGreen_qheqG2/GrassGreen_qheqG2_03.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Generic_Stump/Stump_04/Stump_04.FBX
+  - Assets/Art/Environment/Cliffs/Cave/Rock_Passagecave_A.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Bush_b/Bush_b1_6x8x6.FBX
+  - Assets/Art/Environment/Hive_Tish/HE_Portal_Modul_C.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var10.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var6.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_A.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_007/pine_007_RootStump.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var1.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Bush_qilgY2/Bush_qilgY2_2x2x4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var3.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Juniper_Bush_01/Juniper_Bush_01_Var2.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Rocks/Rock_Granite_rcCwC/Rock_Granite_rcCwC.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Bush_b/Bush_b1_4x4x4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var8.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Plant_Perennials/PH_Plant_Perennials_a4_1x1x0.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Juniper_Bush_01/Juniper_Bush_01_Var1.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var5.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Clover_01/Clover_01_Var2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var2_TestWind.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XXL.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var3.FBX
+  - Assets/Art/Environment/Phys_Objects/sticks_phys/sticks_02_phys_colliders.FBX
+  - Assets/Art/Environment/Cliffs/RockSlussen_01/RockSlussen_01.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var4.fbx
+  - Assets/Art/Environment/Cliffs/Rock_06/Rock_06.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Tree_Dead_001/tree_dead_001.FBX
+  - Assets/Art/Environment/Cliffs/SmallCliff_01/SmallCliff_A.FBX
+  - Assets/Art/Environment/Ground/Sticks_debris/sticks_debris_00.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Root_rkswd/Wood_Root_rkswd.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Clover_01/Clover_01_Var1.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/GrassGreen_qheqG2/GrassGreen_qheqG2_02.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Clover_01/Clover_01_Var3.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XL.FBX
+  - Assets/Art/Environment/Hive_Tish/HE_Flat_Torus_L_45_patch.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_B.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_007/pine_007_01.FBX
+  - Assets/Art/Environment/Cliffs/Rock_31/Rock_31.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Clover_01/Clover_01_Var4.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_006/pine_006_04.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Rocks/Rock_Sandstone_plras/Rock_Sandstone_plras.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BushTwig_01/Bush_Twig_01_Var4.FBX
+  - Assets/Art/Environment/Cliffs/FlatRock_01/FlatRock_01.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_U.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U2.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M3.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var7.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/PineGroundScatter_01/PineGroundScatter01_Var1.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Plant_03/Dead_Plant3_03_Var3.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Backdrop/ForestBackdrop_B.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BushTwig_01/Bush_Twig_01_Var3.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_5.FBX
+  - Assets/Art/Environment/Ground/Sticks_debris/sticks_debris_02.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/PineDead_001/PineDead_02.FBX
+  - Assets/Art/Environment/Ground/Sticks_debris/sticks_debris_01.FBX
+  - Assets/Art/Environment/Hive_Tish/HE_Portal_Modul_D.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var1.FBX
+  - Assets/Art/Environment/Hive_Tish/HE_bark_strukture_A02.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Bush_qilgP2/Bush_qilgP2_6x6x4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/Plant_Perennials/PH_Plant_Perennials_a2_1x1x2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var4.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_3_0.FBX
+  - Assets/Art/Environment/Cliffs/Rock_06/Rock_06_B.FBX
+  - Assets/Art/Environment/Cliffs/Yosemite_01/Cliff_01_UV2-transfer.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_S2.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_004_new/pine_004_6.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/RedBush/RedBush_Var1.FBX
+  - Assets/Art/Environment/Cliffs/Yosemite_01/Cliff_01_Curved_A.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Juniper_Bush_01/Juniper_Bush_01_Var5.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Dead_Grass_02/Dead_Grass_02_Var4.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Ferns/Fern_var03.FBX
+  - Assets/Art/Environment/Cliffs/SmallCliff_01/SmallCliff_01_partA.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Ferns/Fern_var02.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/Ferns/Fern_var01.FBX
+  - Assets/Art/Environment/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/BroadleafShrub_01/Broadleaf_Shrub_01_Var5.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Log_rfixH/Aset_wood_log_M_rfixH.fbx
+  - Assets/Art/Environment/Vegetation/Trees/DeadStump_02/Stump_FirestEncounter.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Plants/GrassGreen_qheqG2/GrassGreen_qheqG2_04.fbx
+  - Assets/Art/Environment/_ExternalContent/Quixel/Forest-quixel/MeadowGrass_01/Meadow_Grass_01_Var2.FBX
+  - Assets/Art/Environment/_ExternalContent/Quixel/Megascans/Wood/Wood_Log_rfgxx/wood_log_M_rfgxx.fbx
+  - Assets/Art/Environment/Vegetation/Trees/Generic_Stump/Stump_04/Stump_04_Base.FBX
+  - Assets/Art/BookOfTheDead/Phys_Objects/Pinecones_phys/pinecones_phys.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_005/Pine_005_02.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_B.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_C.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_A.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_L.FBX
+  - Assets/Art/BookOfTheDead/_ExternalContent/Quixel/Megascans/Rocks/Rock_Granite_rgAsy/Aset_rock_granite_M_rgAsy.fbx
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Generic_Stump/Stump_04/Stump_04.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_A.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XXL.FBX
+  - Assets/Art/BookOfTheDead/Phys_Objects/sticks_phys/sticks_02_phys_colliders.FBX
+  - Assets/Art/BookOfTheDead/Ground/Sticks_debris/sticks_debris_00.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XL.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_B.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_U.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U2.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M3.FBX
+  - Assets/Art/BookOfTheDead/Ground/Sticks_debris/sticks_debris_02.FBX
+  - Assets/Art/BookOfTheDead/Ground/Sticks_debris/sticks_debris_01.FBX
+  - Assets/Art/BookOfTheDead/_ExternalContent/Quixel/Megascans/Plants/Plant_Perennials/PH_Plant_Perennials_a2_1x1x2.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_3_0.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_S2.FBX
+  - Assets/Art/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M2.FBX
+  - Assets/Packages/BookOfTheDead/Phys_Objects/Pinecones_phys/pinecones_phys.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_005/Pine_005_02.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_B.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_C.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_A.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_L.FBX
+  - Assets/Packages/BookOfTheDead/_ExternalContent/Quixel/Megascans/Rocks/Rock_Granite_rgAsy/Aset_rock_granite_M_rgAsy.fbx
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Generic_Stump/Stump_04/Stump_04.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump02_A.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XXL.FBX
+  - Assets/Packages/BookOfTheDead/Phys_Objects/sticks_phys/sticks_02_phys_colliders.FBX
+  - Assets/Packages/BookOfTheDead/Ground/Sticks_debris/sticks_debris_00.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_XL.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_clump01_B.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_U.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_U2.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M3.FBX
+  - Assets/Packages/BookOfTheDead/Ground/Sticks_debris/sticks_debris_02.FBX
+  - Assets/Packages/BookOfTheDead/Ground/Sticks_debris/sticks_debris_01.FBX
+  - Assets/Packages/BookOfTheDead/_ExternalContent/Quixel/Megascans/Plants/Plant_Perennials/PH_Plant_Perennials_a2_1x1x2.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_004_new/pine_004_3_0.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_S2.FBX
+  - Assets/Packages/BookOfTheDead/Vegetation/Trees/Pines/Pine_002_new/Pine_002_M2.FBX
+  - Assets/GFX/Models/Props/Lighting/light_oil_handheld.fbx
+  uvOverlapAssetList: 00000000ffffffff010100000000000001010000010100000000000000000000000000000101000001010000010100000101000001010000000000000101000000000000000000000101000000000000000000000000000001010000010100000000000000000000000000000000000001010000010100000101000001010000010100000101000001010000010100000000000001010000000000000101000000000000000000000101000000000000000000000000000001010000010100000101000000000000000000000101000001010000000000000101000001010000000000000000000001010000000000000101000000000000010100000101000000000000010100000101000001010000000000000000000001010000010100000101000000000000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000000000000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000000000000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000000000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000000000000010100000101000001010000010100000101000001010000010100000101000001010000000000000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000000000000010100000101000001010000010100000101000001010000010100000101000001010000000000000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000010100000101000001010000i
   xatlasWarningShown: 0
   foundCompatibleSetup: 1
   gpuName_2: NVIDIA GeForce RTX 4070 SUPER
@@ -705,5 +937,5 @@ MonoBehaviour:
   renderSettingsCausticScatter: 1
   renderSettingsCausticBakeReflections: 0
   tagOverrides: []
-  modifiedMeshPaddingArray: 6f000000i
-  modifiedMeshUnwrapperArray: 00000000i
+  modifiedMeshPaddingArray: 96000000990000000001000000010000f800000000010000000100001f00000020000000i
+  modifiedMeshUnwrapperArray: 000000000000000000000000000000000000000000000000000000000000000000000000i
